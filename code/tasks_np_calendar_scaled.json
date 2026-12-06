@@ -1,0 +1,3532 @@
+{
+ "frozen": true,
+ "manifest_version": "np-cal-scaled-v1",
+ "frozen_date": "2026-11-05",
+ "source": "google-deepmind/natural-plan@ca76db3 data/calendar_scheduling.json",
+ "source_sha256": "4a03c6558e7aff629d2bc82e5bf4a7ae0cbe05fbbaf94e00f909ae8ea30fc2ee",
+ "sampling": "stratified 45/bin by num_people bin (2 | 3-4 | 5-7), seed 682, predeclared",
+ "bin_pools": {
+  "short": 500,
+  "medium": 200,
+  "long": 300
+ },
+ "gold_parse_failures": 0,
+ "predeclared_rules": [
+  "R1 single-item NP tasks: no label required; day+start+end must match exactly (parity with the official NATURAL PLAN evaluator verified by test_np_parity.py)",
+  "gold lead-in 'Here is the proposed time:' stripped before parsing (label-free gold)",
+  "E selection rule (Phase 7): canonical plurality vote, tie -> lowest sample index, logged as vote_tie; empty answers don't vote",
+  "same 45 tasks per horizon bin presented to every condition (paired design)"
+ ],
+ "tasks": [
+  {
+   "task_id": "NPC-calendar_scheduling_example_504",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Alexis and Logan for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAlexis has meetings on Monday during 11:00 to 11:30, 12:00 to 12:30, 14:30 to 15:00, 16:30 to 17:00; \nLogan is busy on Monday during 9:00 to 9:30, 11:30 to 12:30, 13:00 to 14:30, 15:00 to 17:00; \n\nAlexis would like to avoid more meetings on Monday before 11:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_506",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Evelyn and Jason for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nEvelynhas no meetings the whole day.\nJason has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:30 to 14:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_514",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Martha and Nathan for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nMartha is busy on Monday during 12:00 to 12:30, 14:30 to 15:00; \nNathan is busy on Monday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 13:30 to 14:00, 15:30 to 16:00; \n\nNathan would like to avoid more meetings on Monday after 11:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_520",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Patricia and Austin for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nPatricia has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 13:00 to 14:00, 14:30 to 15:00, 15:30 to 16:00; \nAustin has blocked their calendar on Monday during 9:30 to 10:00, 10:30 to 12:00, 13:00 to 14:00, 14:30 to 15:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:00",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:00 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:00",
+    "end is 13:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_526",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Harold and Nicholas for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nHarold is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 13:00 to 13:30, 15:30 to 16:00; \nNicholas has meetings on Monday during 9:00 to 10:00, 10:30 to 12:00, 12:30 to 13:30, 14:00 to 14:30, 15:00 to 17:00; \n\nNicholas would rather not meet on Monday after 14:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_533",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Alexis and Dorothy for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAlexis has blocked their calendar on Monday during 10:30 to 11:00, 13:30 to 14:00; \nDorothy has meetings on Monday during 9:30 to 10:00, 10:30 to 11:30, 12:30 to 13:30, 14:00 to 15:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_541",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Kayla and Rebecca for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKayla has blocked their calendar on Monday during 10:00 to 10:30, 14:30 to 16:00; \nRebecca has blocked their calendar on Monday during 9:00 to 13:00, 13:30 to 15:00, 15:30 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 17:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_585",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Adam and Frank for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAdam has meetings on Monday during 9:00 to 10:30, 16:00 to 16:30; \nFrank has blocked their calendar on Monday during 9:30 to 10:00, 10:30 to 11:30, 12:00 to 13:30, 14:00 to 14:30, 15:30 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_601",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Mark and Marie for half an hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nMark has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 12:30 to 13:00, 16:00 to 16:30, Tuesday during 9:00 to 10:00, 12:00 to 12:30, 14:00 to 14:30; \nMarie has meetings on Monday during 9:30 to 11:30, 12:00 to 17:00, Tuesday during 9:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_602",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Anna and Cheryl for half an hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nAnna has meetings on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 15:00, 15:30 to 16:30, Tuesday during 9:00 to 9:30, 10:00 to 10:30, 12:00 to 12:30, 14:30 to 15:00; \nCheryl is busy on Monday during 9:00 to 12:30, 13:00 to 16:30, Tuesday during 9:00 to 10:00, 11:00 to 13:00, 13:30 to 15:30, 16:00 to 17:00; \n\nCheryl would like to avoid more meetings on Monday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_619",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Sarah and Terry for half an hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nSarah is busy on Monday during 9:00 to 10:00, 11:30 to 12:00, 14:30 to 15:30, Tuesday during 9:00 to 9:30, 11:30 to 12:00, 15:00 to 15:30; \nTerry has meetings on Monday during 10:00 to 10:30, 11:30 to 14:00, 16:00 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 12:30, 13:00 to 17:00; \n\nSarah would like to avoid more meetings on Monday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_628",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Samantha and Joyce for one hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nSamantha has blocked their calendar on Tuesday during 12:00 to 12:30, 16:00 to 16:30; \nJoyce is busy on Monday during 10:00 to 11:00, 11:30 to 12:30, 13:00 to 16:00, 16:30 to 17:00, Tuesday during 9:00 to 11:00, 11:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 10:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_634",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jesse and Emily for half an hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nJesse has meetings on Monday during 16:00 to 16:30, Tuesday during 14:00 to 14:30; \nEmily is busy on Monday during 9:00 to 14:30, 15:00 to 15:30, 16:00 to 17:00, Tuesday during 9:30 to 15:00, 15:30 to 17:00; \n\nJesse do not want to meet on Tuesday after 10:00. Emily can not meet on Monday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_648",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Benjamin and Joe for half an hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nBenjamin has blocked their calendar on Monday during 9:30 to 10:00, 14:00 to 14:30, 15:30 to 16:00, Tuesday during 9:30 to 11:00; \nJoe has meetings on Monday during 10:00 to 10:30, 12:00 to 13:00, 14:30 to 15:00, 16:00 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 12:00, 13:00 to 14:30, 15:30 to 16:30; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_665",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 2,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Sophia and Laura for one hour between the work hours of 9:00 to 17:00 on either Monday or Tuesday. \n\nHere are the existing schedules for everyone during the days: \nSophia has blocked their calendar on Monday during 9:00 to 10:30, 11:30 to 12:00, 12:30 to 14:00, 16:30 to 17:00, Tuesday during 10:30 to 11:00, 12:30 to 14:00, 15:00 to 15:30, 16:30 to 17:00; \nLaura has blocked their calendar on Monday during 9:30 to 12:00, 12:30 to 15:00, 16:30 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 11:00, 12:00 to 14:00, 14:30 to 15:00, 15:30 to 17:00; \n\nLaura can not meet on Tuesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:00",
+     "end": "16:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:00 - 16:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:00",
+    "end is 16:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_702",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Robert and Ralph for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nRobert has meetings on Monday during 11:00 to 11:30, 14:00 to 14:30, 15:30 to 16:00, Tuesday during 10:30 to 11:00, 15:00 to 15:30, Wednesday during 10:00 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 13:30 to 14:00, 15:00 to 15:30, 16:00 to 16:30; \nRalph is busy on Monday during 10:00 to 13:30, 14:00 to 14:30, 15:00 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 14:00 to 15:30, 16:00 to 17:00, Wednesday during 10:30 to 11:00, 11:30 to 12:00, 13:00 to 14:30, 16:30 to 17:00; \n\nRobert would like to avoid more meetings on Monday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_712",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Gerald and Adam for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nGerald has blocked their calendar on Monday during 10:00 to 10:30, 12:00 to 12:30, 14:30 to 15:00, 16:30 to 17:00, Tuesday during 12:00 to 12:30, 14:30 to 15:00, 15:30 to 16:30, Wednesday during 9:00 to 9:30, 11:30 to 12:00; \nAdam has blocked their calendar on Monday during 9:00 to 17:00, Tuesday during 9:00 to 10:30, 11:00 to 15:00, 16:00 to 17:00, Wednesday during 9:00 to 13:00, 14:30 to 15:30, 16:30 to 17:00; \n\nAdam can not meet on Wednesday after 14:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "13:00",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 13:00 - 14:00",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 13:00",
+    "end is 14:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_713",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Martha and Carol for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nMartha has meetings on Monday during 11:30 to 12:00, Tuesday during 13:30 to 14:00, 14:30 to 15:00, Wednesday during 9:00 to 9:30; \nCarol has meetings on Monday during 9:30 to 12:00, 12:30 to 13:00, 13:30 to 15:00, 15:30 to 17:00, Tuesday during 9:00 to 9:30, 12:30 to 13:00, 15:00 to 15:30, 16:30 to 17:00, Wednesday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:00 to 14:30, 15:30 to 16:30; \n\nMartha can not meet on Tuesday. Wednesday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_734",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Nancy and Tyler for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nNancy is busy on Monday during 10:00 to 10:30, 12:30 to 13:00, 13:30 to 14:30, Tuesday during 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:00, Wednesday during 9:30 to 10:00, 11:30 to 12:00, 14:00 to 14:30, 16:00 to 17:00; \nTyler has blocked their calendar on Monday during 9:30 to 13:00, 14:00 to 15:00, 15:30 to 16:00, Tuesday during 12:00 to 13:00, 13:30 to 14:00, 15:00 to 15:30, Wednesday during 9:00 to 10:30, 11:30 to 12:00, 12:30 to 14:00, 14:30 to 17:00; \n\nTyler would rather not meet on Tuesday. Wednesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 17:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_770",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Arthur and Eric for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nArthur is busy on Monday during 9:30 to 10:00, 10:30 to 11:30, 13:00 to 14:00, Tuesday during 9:00 to 12:30, 13:00 to 14:00, 15:30 to 17:00, Wednesday during 10:00 to 10:30, 11:30 to 12:00, 14:00 to 14:30; \nEric has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 13:00, 13:30 to 14:00, 15:00 to 17:00, Tuesday during 9:30 to 10:00, 10:30 to 12:30, 13:00 to 15:30, 16:30 to 17:00, Wednesday during 9:30 to 11:00, 11:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 15:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_797",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 3,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Margaret and Tyler for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday or Wednesday. \n\nHere are the existing schedules for everyone during the days: \nMargaret has blocked their calendar on Monday during 10:00 to 10:30, 11:30 to 12:30, 13:30 to 14:00, 14:30 to 17:00, Tuesday during 11:00 to 11:30, 15:30 to 16:30, Wednesday during 9:00 to 9:30, 10:30 to 11:00; \nTyler has blocked their calendar on Monday during 10:00 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 13:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:00, 13:00 to 13:30, 14:00 to 14:30, 15:00 to 15:30, 16:30 to 17:00, Wednesday during 10:00 to 12:30, 14:00 to 15:00; \n\nTyler can not meet on Monday. The group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "12:00",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 12:00 - 13:00",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 12:00",
+    "end is 13:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_803",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Elijah and Gary for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nElijah has meetings on Monday during 9:00 to 9:30, 11:30 to 12:00, 15:30 to 16:30, Tuesday during 13:00 to 13:30, 15:30 to 16:00, Wednesday during 10:30 to 11:30, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 16:30, Thursday during 11:00 to 11:30, 13:30 to 14:00, 14:30 to 15:00; \nGary is busy on Monday during 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:30, 16:00 to 16:30, Tuesday during 10:30 to 11:00, 12:00 to 13:30, 14:00 to 15:00, 15:30 to 17:00, Wednesday during 9:30 to 10:00, 11:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00, Thursday during 9:00 to 9:30, 10:00 to 12:30, 14:00 to 15:30, 16:00 to 16:30; \n\nElijah can not meet on Tuesday. Gary do not want to meet on Monday before 11:30. Thursday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_813",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Brenda and Justin for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nBrendahas no meetings the whole week.\nJustin has blocked their calendar on Monday during 9:30 to 10:00, 11:00 to 12:00, 13:00 to 14:00, 14:30 to 15:30, 16:00 to 17:00, Tuesday during 9:30 to 10:00, 10:30 to 11:00, 12:30 to 14:30, 15:00 to 15:30, 16:30 to 17:00, Wednesday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:30 to 13:00, 14:00 to 15:30, 16:30 to 17:00, Thursday during 9:00 to 10:00, 10:30 to 11:00, 12:30 to 14:00, 15:00 to 15:30; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 11:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_815",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Sarah and Timothy for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nSarah's calendar is wide open the entire week.\nTimothy is busy on Monday during 10:00 to 10:30, 11:30 to 12:00, 12:30 to 13:00, 13:30 to 15:30, 16:30 to 17:00, Tuesday during 10:00 to 10:30, 11:00 to 13:00, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 16:30, Wednesday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 13:00, 13:30 to 14:00, 14:30 to 15:30, 16:00 to 16:30, Thursday during 9:00 to 10:00, 10:30 to 12:00, 13:00 to 13:30, 15:00 to 16:30; \n\nTimothy would rather not meet on Tuesday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 10:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_833",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Frances and Hannah for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nFrances has blocked their calendar on Monday during 11:30 to 12:00, 13:00 to 13:30, 14:30 to 15:00, Tuesday during 9:30 to 10:00, 10:30 to 11:00, 12:30 to 14:30, 15:00 to 17:00, Wednesday during 10:30 to 11:30, 13:00 to 14:00, 14:30 to 15:00, 15:30 to 16:30, Thursday during 9:00 to 10:00, 12:30 to 13:00, 13:30 to 14:00; \nHannah has meetings on Monday during 9:30 to 10:00, 10:30 to 11:30, 12:00 to 13:00, 14:00 to 16:00, 16:30 to 17:00, Tuesday during 9:30 to 10:00, 10:30 to 11:00, 12:00 to 12:30, 13:00 to 13:30, 14:30 to 16:00, Wednesday during 9:00 to 17:00, Thursday during 9:00 to 10:00, 10:30 to 17:00; \n\nFrances do not want to meet on Monday after 15:00. Tuesday. Hannah can not meet on Thursday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_838",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Laura and Marie for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nLaura is busy on Monday during 14:30 to 15:00, Wednesday during 12:00 to 12:30; \nMarie has blocked their calendar on Monday during 9:00 to 10:00, 11:00 to 15:30, 16:00 to 17:00, Tuesday during 9:00 to 9:30, 11:30 to 12:00, 12:30 to 15:30, 16:00 to 16:30, Wednesday during 9:00 to 9:30, 10:30 to 11:30, 12:30 to 14:00, 14:30 to 15:00, 15:30 to 16:30, Thursday during 9:00 to 9:30, 10:00 to 11:30, 12:00 to 15:30, 16:00 to 17:00; \n\nLaura can not meet on Monday. Tuesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "09:30",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 9:30 - 10:30",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 09:30",
+    "end is 10:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_842",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Ashley and Gloria for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nAshley has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:30, 13:30 to 14:00, 15:00 to 15:30, 16:00 to 16:30, Tuesday during 9:30 to 11:00, 14:00 to 14:30, 16:30 to 17:00, Wednesday during 9:00 to 10:00, 11:00 to 12:30, 13:00 to 13:30, 14:30 to 15:00, 15:30 to 16:30, Thursday during 9:00 to 10:00, 12:30 to 13:30, 14:30 to 15:00; \nGloria has blocked their calendar on Monday during 9:00 to 17:00, Tuesday during 10:00 to 11:00, 11:30 to 12:00, 13:00 to 16:00, 16:30 to 17:00, Wednesday during 9:00 to 10:00, 11:00 to 11:30, 12:00 to 12:30, 13:30 to 16:30, Thursday during 9:00 to 11:00, 12:00 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "12:00",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 12:00 - 13:00",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 12:00",
+    "end is 13:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_884",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jason and Lori for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nJason is busy on Monday during 9:00 to 10:30, 13:00 to 13:30, 15:00 to 15:30, 16:00 to 16:30, Tuesday during 10:00 to 15:00, Wednesday during 9:30 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 13:30 to 14:00, Thursday during 10:30 to 11:00, 12:30 to 13:00, 14:30 to 15:00, 15:30 to 16:00; \nLori has meetings on Monday during 10:30 to 11:00, 12:00 to 12:30, 13:30 to 14:00, 16:00 to 16:30, Tuesday during 10:00 to 12:00, 12:30 to 14:30, 15:00 to 17:00, Wednesday during 9:00 to 9:30, 10:00 to 11:00, 13:00 to 13:30, 14:00 to 14:30, 15:30 to 16:30, Thursday during 9:00 to 12:00, 12:30 to 13:30, 15:30 to 17:00; \n\nLori can not meet on Wednesday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_894",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Lisa and Jean for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nLisa is busy on Monday during 9:00 to 10:30, Tuesday during 10:30 to 11:00, 11:30 to 12:00, Wednesday during 13:00 to 13:30, 15:00 to 15:30, Thursday during 9:00 to 9:30, 12:30 to 13:00, 13:30 to 14:00, 16:00 to 17:00; \nJean has blocked their calendar on Monday during 9:00 to 15:30, 16:30 to 17:00, Tuesday during 9:00 to 17:00, Wednesday during 9:00 to 13:30, 14:30 to 17:00, Thursday during 9:00 to 17:00; \n\nJean do not want to meet on Monday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_898",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 4,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for William and Carol for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday or Thursday. \n\nHere are the existing schedules for everyone during the days: \nWilliam has meetings on Monday during 12:00 to 12:30, 14:30 to 15:00, Tuesday during 9:00 to 9:30, 16:30 to 17:00, Wednesday during 9:00 to 9:30, 12:00 to 12:30, 13:00 to 13:30, 16:00 to 16:30, Thursday during 9:00 to 9:30, 10:30 to 11:00; \nCarol is busy on Monday during 9:00 to 11:30, 12:00 to 13:00, 13:30 to 15:30, 16:00 to 17:00, Tuesday during 9:30 to 10:00, 10:30 to 17:00, Wednesday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 13:30, 14:00 to 16:00, 16:30 to 17:00, Thursday during 9:30 to 10:00, 10:30 to 11:30, 13:30 to 16:30; \n\nWilliam do not want to meet on Thursday. Carol would rather not meet on Monday. Wednesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_912",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Dorothy and Lawrence for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nDorothy has blocked their calendar on Monday during 12:00 to 12:30, 13:30 to 14:00, 15:30 to 16:00, 16:30 to 17:00, Tuesday during 9:30 to 10:30, 11:00 to 11:30, 13:00 to 13:30, Wednesday during 9:30 to 10:30, 11:00 to 12:00, 13:00 to 14:00, 16:30 to 17:00, Thursday during 9:00 to 9:30, 14:00 to 14:30, 15:00 to 15:30, Friday during 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 13:30 to 14:30, 15:00 to 15:30; \nLawrence is busy on Monday during 9:00 to 17:00, Tuesday during 9:00 to 17:00, Wednesday during 9:00 to 17:00, Thursday during 9:00 to 17:00, Friday during 9:30 to 10:30, 11:00 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \n\nLawrence can not meet on Friday before 11:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "friday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Friday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is friday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_918",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Cheryl and Brittany for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nCheryl has blocked their calendar on Monday during 13:30 to 14:00, Wednesday during 10:00 to 10:30, 14:30 to 15:00, Thursday during 10:00 to 10:30, Friday during 11:00 to 12:00; \nBrittany is busy on Monday during 9:00 to 10:00, 11:00 to 12:00, 12:30 to 13:00, 14:00 to 15:00, 15:30 to 16:00, 16:30 to 17:00, Tuesday during 9:30 to 10:00, 10:30 to 17:00, Wednesday during 10:00 to 10:30, 12:00 to 13:00, 13:30 to 14:30, 16:30 to 17:00, Thursday during 10:00 to 10:30, 13:00 to 13:30, 16:30 to 17:00, Friday during 9:00 to 10:00, 11:00 to 11:30, 12:30 to 13:00, 13:30 to 15:00, 15:30 to 16:00; \n\nCheryl would rather not meet on Wednesday. Brittany do not want to meet on Monday. The group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "thursday",
+     "start": "09:00",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Thursday, 9:00 - 10:00",
+   "evaluation_checklist": [
+    "day is thursday",
+    "start is 09:00",
+    "end is 10:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_923",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Kyle and Sharon for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nKyle has meetings on Monday during 10:30 to 11:00, Tuesday during 10:00 to 11:00, 12:00 to 12:30, 13:30 to 14:00, Wednesday during 10:00 to 10:30, 12:00 to 12:30, 13:30 to 14:00, Thursday during 14:30 to 15:00, Friday during 10:00 to 10:30, 13:00 to 13:30, 16:30 to 17:00; \nSharon has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 12:30 to 14:30, 15:00 to 15:30, Tuesday during 9:00 to 10:00, 10:30 to 11:00, 11:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 16:30 to 17:00, Wednesday during 9:00 to 11:30, 12:00 to 14:30, 15:00 to 17:00, Thursday during 9:30 to 15:30, 16:00 to 17:00, Friday during 9:00 to 10:00, 10:30 to 11:30, 12:30 to 13:00, 13:30 to 14:30, 15:00 to 17:00; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_926",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Thomas and Jennifer for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nThomas has blocked their calendar on Monday during 13:00 to 14:00, 16:30 to 17:00, Tuesday during 14:00 to 14:30, 16:30 to 17:00, Wednesday during 10:00 to 10:30, 11:00 to 11:30, 14:00 to 14:30, 16:00 to 16:30, Thursday during 10:00 to 10:30, 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:00, 15:30 to 16:00, Friday during 10:30 to 11:00, 12:30 to 13:30, 16:00 to 16:30; \nJennifer is busy on Monday during 9:00 to 17:00, Tuesday during 9:00 to 17:00, Wednesday during 9:00 to 15:00, 15:30 to 16:00, 16:30 to 17:00, Thursday during 9:00 to 12:00, 12:30 to 13:30, 15:00 to 16:30, Friday during 9:00 to 12:00, 12:30 to 17:00; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_937",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jesse and Lori for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nJesse is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 13:00 to 15:30, 16:00 to 17:00, Tuesday during 10:00 to 11:00, 12:00 to 13:00, 14:30 to 15:00, 15:30 to 16:00, Wednesday during 11:30 to 12:00, 14:00 to 15:00, Thursday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 12:00, 13:00 to 15:30, 16:00 to 16:30, Friday during 9:30 to 10:00, 10:30 to 11:30, 12:00 to 12:30, 13:30 to 14:00, 15:30 to 16:30; \nLori has blocked their calendar on Monday during 9:00 to 10:30, 11:00 to 13:00, 13:30 to 14:00, 15:00 to 15:30, 16:00 to 17:00, Tuesday during 9:00 to 9:30, 10:30 to 11:30, 12:00 to 12:30, 14:00 to 16:00, Wednesday during 9:00 to 10:00, 12:00 to 12:30, 13:00 to 14:00, 14:30 to 15:00, Thursday during 9:30 to 11:00, 11:30 to 12:30, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 16:30, Friday during 9:30 to 10:00, 11:00 to 12:30, 13:00 to 15:00, 16:00 to 16:30; \n\nJesse can not meet on Tuesday. Friday. Lori can not meet on Monday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_943",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Janice and Richard for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nJanice has blocked their calendar on Monday during 11:30 to 12:00, Tuesday during 9:30 to 10:00, 14:30 to 15:00, Wednesday during 11:00 to 11:30, 13:30 to 14:00, Thursday during 15:30 to 16:00, Friday during 13:30 to 14:00, 16:00 to 16:30; \nRichard has blocked their calendar on Monday during 9:00 to 10:30, 12:30 to 13:30, 14:00 to 14:30, 15:00 to 15:30, Tuesday during 9:30 to 10:00, 10:30 to 11:00, 12:00 to 13:00, 14:00 to 14:30, 15:30 to 16:00, 16:30 to 17:00, Wednesday during 9:00 to 12:00, 13:00 to 13:30, 14:00 to 16:00, Thursday during 9:00 to 10:00, 10:30 to 11:30, 12:00 to 12:30, 13:00 to 14:30, 15:00 to 15:30, 16:00 to 17:00, Friday during 9:00 to 17:00; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_951",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Nicholas and Melissa for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nNicholas is busy on Monday during 10:00 to 10:30, 12:30 to 13:00, 14:30 to 15:00, 15:30 to 16:00, Tuesday during 10:00 to 10:30, 16:00 to 16:30, Wednesday during 9:30 to 10:00, 14:00 to 15:00, 15:30 to 16:30, Thursday during 11:00 to 11:30, 12:00 to 12:30, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 16:30, Friday during 11:30 to 12:00, 13:00 to 13:30, 15:00 to 15:30, 16:30 to 17:00; \nMelissa has blocked their calendar on Monday during 9:00 to 14:00, 14:30 to 15:30, 16:00 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 12:30, 13:00 to 14:00, 14:30 to 15:00, 16:00 to 17:00, Wednesday during 9:30 to 10:00, 10:30 to 11:00, 12:00 to 13:00, 13:30 to 14:30, 15:30 to 16:30, Thursday during 9:00 to 9:30, 10:00 to 13:00, 13:30 to 16:30, Friday during 9:00 to 10:00, 10:30 to 16:30; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_958",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Gerald and Jeremy for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nGerald is busy on Monday during 12:00 to 12:30, Tuesday during 11:30 to 12:00, Thursday during 10:00 to 10:30, Friday during 11:00 to 11:30, 12:00 to 12:30, 14:00 to 14:30; \nJeremy is busy on Monday during 9:00 to 10:30, 11:30 to 12:30, 13:00 to 14:00, 14:30 to 17:00, Tuesday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 12:30, 13:30 to 14:30, 15:30 to 17:00, Wednesday during 9:00 to 11:30, 12:00 to 14:30, 15:00 to 16:00, Thursday during 9:00 to 11:00, 11:30 to 13:00, 13:30 to 15:00, 15:30 to 17:00, Friday during 9:30 to 12:00, 13:00 to 15:30, 16:00 to 16:30; \n\nGerald do not want to meet on Monday. Tuesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "16:00",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 16:00 - 17:00",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 16:00",
+    "end is 17:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_970",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Shirley and Sophia for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nShirley is busy on Monday during 13:00 to 13:30, Wednesday during 14:30 to 15:00, Thursday during 13:00 to 13:30, Friday during 11:30 to 12:00; \nSophia is busy on Monday during 10:00 to 12:00, 12:30 to 13:00, 13:30 to 14:30, 15:00 to 16:00, Tuesday during 9:00 to 9:30, 10:30 to 12:00, 12:30 to 13:00, 13:30 to 14:30, 15:30 to 17:00, Wednesday during 9:00 to 10:00, 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:00, 16:00 to 17:00, Thursday during 9:00 to 9:30, 10:30 to 11:30, 12:00 to 13:00, 15:30 to 16:00, 16:30 to 17:00, Friday during 9:00 to 10:00, 10:30 to 11:00, 11:30 to 12:00, 13:00 to 14:30, 15:00 to 15:30, 16:00 to 16:30; \n\nShirley can not meet on Friday. Sophia do not want to meet on Monday. Tuesday. Wednesday after 13:00. Thursday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "wednesday",
+     "start": "10:00",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Wednesday, 10:00 - 11:00",
+   "evaluation_checklist": [
+    "day is wednesday",
+    "start is 10:00",
+    "end is 11:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_972",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Kelly and Michelle for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nKelly has meetings on Monday during 9:00 to 10:00, 10:30 to 14:30, 16:00 to 17:00, Tuesday during 9:00 to 10:00, 10:30 to 11:00, 11:30 to 12:00, 15:00 to 15:30, 16:30 to 17:00, Wednesday during 9:00 to 9:30, 11:00 to 11:30, 12:00 to 12:30, 14:00 to 14:30, 15:00 to 16:00, Thursday during 11:00 to 12:30, 13:30 to 14:00, 15:00 to 15:30, 16:00 to 17:00, Friday during 11:00 to 12:00, 13:00 to 13:30, 14:30 to 15:30; \nMichelle has blocked their calendar on Monday during 9:00 to 10:00, 11:00 to 13:00, 13:30 to 15:30, 16:00 to 16:30, Tuesday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 17:00, Wednesday during 9:00 to 17:00, Thursday during 9:00 to 17:00, Friday during 9:00 to 16:30; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_982",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Emma and Jason for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nEmma is busy on Monday during 9:00 to 9:30, 15:00 to 15:30, Tuesday during 11:30 to 12:00, 12:30 to 13:00, Wednesday during 9:00 to 9:30, 11:00 to 11:30, 13:30 to 14:30, 16:00 to 16:30, Thursday during 11:00 to 11:30, 12:00 to 12:30, 16:30 to 17:00, Friday during 10:30 to 11:00, 12:00 to 12:30; \nJason is busy on Monday during 9:00 to 17:00, Tuesday during 9:00 to 11:30, 12:00 to 17:00, Wednesday during 10:00 to 11:30, 12:00 to 13:00, 13:30 to 15:30, 16:00 to 17:00, Thursday during 9:00 to 11:30, 12:30 to 13:00, 13:30 to 15:00, 15:30 to 17:00, Friday during 9:30 to 12:30, 13:30 to 16:30; \n\nJason can not meet on Wednesday. Thursday after 14:00. Friday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "thursday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Thursday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is thursday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_984",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Jesse and Terry for one hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nJesse has meetings on Tuesday during 15:30 to 16:00, Wednesday during 13:00 to 13:30, Thursday during 16:00 to 16:30, Friday during 12:30 to 13:00; \nTerry is busy on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 13:00, 13:30 to 14:30, 16:00 to 16:30, Tuesday during 9:00 to 10:00, 10:30 to 11:30, 12:00 to 16:30, Wednesday during 9:00 to 10:00, 10:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:30, Thursday during 9:30 to 11:00, 11:30 to 12:00, 13:00 to 14:00, 15:30 to 17:00, Friday during 9:00 to 10:30, 11:00 to 16:30; \n\nJesse can not meet on Thursday after 14:00. Terry would rather not meet on Monday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "thursday",
+     "start": "12:00",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Thursday, 12:00 - 13:00",
+   "evaluation_checklist": [
+    "day is thursday",
+    "start is 12:00",
+    "end is 13:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_987",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Shirley and Tyler for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nShirley has meetings on Tuesday during 9:30 to 10:30, 16:00 to 16:30, Wednesday during 14:30 to 15:00, Thursday during 9:30 to 10:00, Friday during 11:30 to 12:00; \nTyler has meetings on Monday during 9:30 to 11:30, 13:00 to 13:30, 14:00 to 16:00, 16:30 to 17:00, Tuesday during 9:00 to 9:30, 10:00 to 12:00, 12:30 to 13:00, 13:30 to 14:30, 16:00 to 17:00, Wednesday during 9:00 to 9:30, 10:30 to 11:00, 12:00 to 12:30, 14:00 to 15:30, 16:00 to 16:30, Thursday during 9:00 to 13:30, 14:00 to 17:00, Friday during 9:00 to 17:00; \n\nShirley would rather not meet on Monday. You would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "tuesday",
+     "start": "12:00",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Tuesday, 12:00 - 12:30",
+   "evaluation_checklist": [
+    "day is tuesday",
+    "start is 12:00",
+    "end is 12:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_991",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Diana and Andrea for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nDiana is busy on Monday during 11:00 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:30, Tuesday during 10:30 to 11:30, 12:00 to 12:30, 15:00 to 15:30, Wednesday during 9:30 to 10:00, 11:30 to 12:00, 12:30 to 15:30, 16:30 to 17:00, Thursday during 9:00 to 9:30, 12:00 to 13:00, 14:00 to 16:30, Friday during 9:30 to 10:00, 11:00 to 11:30, 12:00 to 13:30, 16:00 to 16:30; \nAndrea has blocked their calendar on Monday during 9:00 to 12:30, 13:00 to 17:00, Tuesday during 9:00 to 10:30, 11:30 to 16:00, Wednesday during 9:00 to 12:30, 13:00 to 17:00, Thursday during 9:00 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 14:00 to 16:30, Friday during 9:00 to 11:30, 12:00 to 14:00, 15:30 to 16:00; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_992",
+   "family": "np_calendar",
+   "horizon": "short",
+   "num_people": 2,
+   "num_days": 5,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Walter and Grace for half an hour between the work hours of 9:00 to 17:00 on either Monday, Tuesday, Wednesday, Thursday or Friday. \n\nHere are the existing schedules for everyone during the days: \nWalter has meetings on Monday during 9:30 to 10:00, 10:30 to 13:00, 13:30 to 14:00, Tuesday during 9:00 to 10:30, 12:00 to 13:30, 16:30 to 17:00, Wednesday during 11:30 to 13:00, 14:00 to 14:30, 16:30 to 17:00, Thursday during 9:30 to 11:30, 12:00 to 12:30, 14:00 to 15:00, 16:30 to 17:00, Friday during 9:00 to 9:30, 11:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:00; \nGrace has meetings on Monday during 9:00 to 10:00, 11:30 to 15:30, 16:00 to 16:30, Tuesday during 9:00 to 13:30, 14:00 to 15:00, 15:30 to 16:00, 16:30 to 17:00, Wednesday during 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 14:00 to 16:00, 16:30 to 17:00, Thursday during 10:30 to 11:30, Friday during 9:00 to 10:30, 11:00 to 12:30, 13:00 to 15:00, 15:30 to 17:00; \n\nWalter would like to avoid more meetings on Monday. Tuesday. Thursday before 14:30. Friday. Grace would like to avoid more meetings on Wednesday. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "thursday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Thursday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is thursday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_103",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Diane, Jack, Eugene and Patricia for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nDiane has blocked their calendar on Monday during 9:30 to 10:00, 14:30 to 15:00; \nJack has blocked their calendar on Monday during 13:30 to 14:00, 14:30 to 15:00; \nEugene has blocked their calendar on Monday during 9:00 to 10:00, 10:30 to 11:30, 12:00 to 14:30, 15:00 to 16:30; \nPatricia has blocked their calendar on Monday during 9:30 to 10:30, 11:00 to 12:00, 12:30 to 14:00, 15:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:30",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:30 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:30",
+    "end is 17:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_105",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jason, William, Frances and Rachel for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJason has meetings on Monday during 9:00 to 10:00, 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 14:00 to 14:30; \nWilliam is busy on Monday during 9:00 to 9:30, 11:30 to 12:00, 14:00 to 14:30, 16:30 to 17:00; \nFrances has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:30, 13:30 to 16:00; \nRachel has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_11",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Alexander, Elizabeth and Walter for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAlexander is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 12:30 to 13:00, 14:30 to 15:00, 16:00 to 17:00; \nElizabeth is busy on Monday during 9:00 to 9:30, 11:30 to 12:30, 13:00 to 14:30; \nWalter is busy on Monday during 9:00 to 14:30, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_119",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Scott, Laura, Marilyn and Natalie for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nScott has meetings on Monday during 9:00 to 9:30, 10:30 to 11:30, 13:30 to 14:00, 14:30 to 15:30; \nLaura has blocked their calendar on Monday during 10:00 to 10:30, 14:30 to 15:00; \nMarilyn has meetings on Monday during 9:00 to 9:30, 10:00 to 15:00, 15:30 to 17:00; \nNatalie has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:00, 12:30 to 16:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_121",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jerry, Benjamin, Andrew and Anna for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJerry has meetings on Monday during 11:30 to 12:00, 16:00 to 16:30; \nBenjamin's calendar is wide open the entire day.\nAndrew has meetings on Monday during 9:30 to 10:30, 11:30 to 12:30, 13:00 to 13:30, 14:00 to 15:30; \nAnna has meetings on Monday during 9:00 to 11:30, 12:00 to 12:30, 13:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_124",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Michael, Hannah, Brenda and Anthony for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nMichael is busy on Monday during 16:00 to 17:00; \nHannah is busy on Monday during 9:30 to 10:30, 12:00 to 12:30, 13:30 to 14:00, 15:30 to 16:00, 16:30 to 17:00; \nBrenda has blocked their calendar on Monday during 9:30 to 11:30, 12:00 to 13:00, 13:30 to 14:30, 15:00 to 17:00; \nAnthony has meetings on Monday during 9:00 to 11:00, 12:00 to 12:30, 13:30 to 14:00, 15:30 to 16:30; \n\nHannah do not want to meet on Monday before 14:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_125",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jesse, Alan, Elijah and Amy for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJesse has meetings on Monday during 12:30 to 13:00, 15:00 to 15:30; \nAlan has blocked their calendar on Monday during 9:00 to 9:30, 16:00 to 16:30; \nElijah is busy on Monday during 9:00 to 12:00, 12:30 to 13:00, 14:00 to 15:00, 15:30 to 17:00; \nAmy is busy on Monday during 9:00 to 9:30, 10:30 to 12:00, 13:00 to 13:30, 14:00 to 15:00, 16:00 to 16:30; \n\nJesse do not want to meet on Monday before 12:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_129",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jacqueline, Adam, Gerald and Wayne for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJacqueline has meetings on Monday during 10:00 to 10:30, 11:00 to 11:30, 12:30 to 13:00, 14:00 to 15:00, 16:00 to 16:30; \nAdamhas no meetings the whole day.\nGerald has blocked their calendar on Monday during 9:00 to 11:00, 11:30 to 12:00, 14:00 to 15:00, 15:30 to 17:00; \nWayne is busy on Monday during 9:00 to 10:00, 10:30 to 11:30, 13:00 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:00",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:00 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:00",
+    "end is 12:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_136",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Diana, Gerald, Timothy and Julie for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nDiana has blocked their calendar on Monday during 10:30 to 11:00, 11:30 to 12:00, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 17:00; \nGerald has meetings on Monday during 9:30 to 10:00, 12:30 to 13:00, 15:00 to 15:30, 16:00 to 16:30; \nTimothy is busy on Monday during 10:00 to 12:00, 12:30 to 14:00, 14:30 to 15:00, 16:00 to 17:00; \nJulie has meetings on Monday during 9:30 to 10:00, 10:30 to 11:00, 11:30 to 15:30, 16:00 to 17:00; \n\nDiana can not meet on Monday before 9:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:30",
+     "end": "16:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:30 - 16:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:30",
+    "end is 16:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_141",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Linda, Samantha, Ralph and Katherine for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nLinda has blocked their calendar on Monday during 10:00 to 11:30, 12:00 to 12:30, 13:00 to 14:00; \nSamantha is busy on Monday during 10:30 to 11:00, 16:00 to 16:30; \nRalph has meetings on Monday during 9:00 to 10:00, 10:30 to 12:00, 12:30 to 13:30, 14:00 to 15:00, 16:30 to 17:00; \nKatherine has blocked their calendar on Monday during 10:00 to 12:30, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_146",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Anna, Dennis, Zachary and Bobby for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAnna has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:00, 12:00 to 12:30, 14:30 to 15:00, 16:00 to 17:00; \nDennis has meetings on Monday during 12:00 to 13:30, 15:00 to 15:30; \nZachary has meetings on Monday during 9:00 to 10:30, 12:00 to 12:30, 13:00 to 17:00; \nBobby has meetings on Monday during 9:30 to 11:00, 11:30 to 12:00, 12:30 to 14:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_15",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Joyce, Christine and Alexander for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJoyce has meetings on Monday during 11:00 to 11:30, 13:30 to 14:00, 14:30 to 16:30; \nChristinehas no meetings the whole day.\nAlexander has meetings on Monday during 9:00 to 11:00, 12:00 to 12:30, 13:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \n\nChristine can not meet on Monday before 12:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_152",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Aaron, Sarah, Martha and Heather for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAaron has blocked their calendar on Monday during 9:00 to 9:30, 11:30 to 12:00, 12:30 to 14:00, 15:30 to 16:00; \nSarah is busy on Monday during 10:30 to 11:30, 12:30 to 13:00, 13:30 to 14:30, 16:00 to 16:30; \nMartha is busy on Monday during 9:00 to 9:30, 10:30 to 12:00, 12:30 to 13:30, 14:00 to 14:30, 15:30 to 17:00; \nHeather has meetings on Monday during 9:00 to 10:00, 11:30 to 12:00, 13:00 to 14:30, 15:00 to 15:30, 16:00 to 16:30; \n\nSarah would rather not meet on Monday before 13:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_155",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Jean, Dennis, Ruth and Eugene for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJean is free the entire day.\nDennis has blocked their calendar on Monday during 10:30 to 11:00, 12:00 to 12:30, 14:30 to 15:00, 16:00 to 16:30; \nRuth is busy on Monday during 9:30 to 12:00, 12:30 to 13:30, 15:00 to 16:30; \nEugene has blocked their calendar on Monday during 9:00 to 9:30, 11:00 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_159",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Theresa, Nathan, Virginia and Paul for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nTheresa is free the entire day.\nNathanhas no meetings the whole day.\nVirginia has meetings on Monday during 9:00 to 11:00, 11:30 to 12:30, 14:30 to 16:00, 16:30 to 17:00; \nPaul has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 12:30 to 14:00, 15:30 to 16:30; \n\nNathan would like to avoid more meetings on Monday before 13:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_16",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Scott, Gabriel and Christine for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nScott is busy on Monday during 9:30 to 10:30, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \nGabrielhas no meetings the whole day.\nChristine is busy on Monday during 9:00 to 10:00, 10:30 to 12:30, 13:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_162",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Angela, David, Judith and Thomas for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAngela is busy on Monday during 10:00 to 11:30, 12:00 to 12:30, 13:30 to 14:00, 15:00 to 15:30; \nDavid's calendar is wide open the entire day.\nJudith has meetings on Monday during 9:00 to 9:30, 10:00 to 13:30, 14:30 to 16:00, 16:30 to 17:00; \nThomas has meetings on Monday during 9:00 to 10:00, 11:30 to 12:30, 13:00 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_163",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jason, Hannah, Gary and Pamela for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJason has meetings on Monday during 10:30 to 13:00, 14:00 to 14:30; \nHannahhas no meetings the whole day.\nGary has meetings on Monday during 9:00 to 10:00, 10:30 to 15:00, 16:30 to 17:00; \nPamela is busy on Monday during 9:30 to 10:00, 11:30 to 12:30, 13:00 to 13:30, 14:00 to 14:30, 15:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_169",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Donna, Lisa, Philip and Albert for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nDonnahas no meetings the whole day.\nLisahas no meetings the whole day.\nPhilip has blocked their calendar on Monday during 9:00 to 10:30, 11:00 to 12:00, 12:30 to 14:00, 14:30 to 15:00, 15:30 to 17:00; \nAlbert has meetings on Monday during 9:30 to 10:00, 11:00 to 12:30, 13:30 to 14:30, 15:00 to 15:30, 16:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_173",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jacqueline, Harold, Arthur and Kelly for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJacqueline has blocked their calendar on Monday during 9:00 to 9:30, 11:00 to 11:30, 12:30 to 13:00, 15:30 to 16:00; \nHarold is busy on Monday during 10:00 to 10:30, 13:00 to 13:30, 15:00 to 17:00; \nArthur has meetings on Monday during 9:00 to 9:30, 10:00 to 12:30, 14:30 to 15:00, 15:30 to 17:00; \nKelly is busy on Monday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:30, 14:00 to 15:00, 15:30 to 16:00; \n\nHarold do not want to meet on Monday after 13:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_174",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Kevin, David, Stephen and Helen for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKevin has blocked their calendar on Monday during 11:30 to 12:00, 14:30 to 16:00; \nDavid has meetings on Monday during 10:00 to 11:00; \nStephen has meetings on Monday during 9:00 to 11:30, 12:00 to 13:00, 14:00 to 15:30, 16:00 to 17:00; \nHelen has blocked their calendar on Monday during 9:00 to 13:30, 14:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_175",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Roger, Jesse, Daniel and Maria for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRoger has blocked their calendar on Monday during 12:30 to 13:00, 16:30 to 17:00; \nJesse has meetings on Monday during 10:00 to 10:30, 12:30 to 13:30, 14:00 to 14:30; \nDaniel has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 13:30, 14:00 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \nMaria has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 13:30 to 14:30, 15:00 to 16:30; \n\nMaria can not meet on Monday before 12:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_177",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Richard, Joseph, Gabriel and Brenda for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRichard is busy on Monday during 9:00 to 9:30, 11:30 to 12:00, 13:00 to 13:30, 16:00 to 16:30; \nJoseph has meetings on Monday during 9:30 to 10:30, 11:30 to 12:00, 12:30 to 13:30, 14:00 to 14:30; \nGabriel has meetings on Monday during 9:00 to 11:00, 11:30 to 12:00, 12:30 to 17:00; \nBrenda is busy on Monday during 9:00 to 12:00, 12:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:00",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:00 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:00",
+    "end is 12:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_18",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Brian, Billy and Patricia for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nBrianhas no meetings the whole day.\nBilly is busy on Monday during 10:00 to 10:30, 11:30 to 12:00, 14:00 to 14:30, 16:30 to 17:00; \nPatricia has blocked their calendar on Monday during 9:00 to 12:30, 13:30 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \n\nBilly would like to avoid more meetings on Monday after 15:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_185",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Kimberly, Megan, Marie and Diana for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKimberly has meetings on Monday during 10:00 to 10:30, 11:00 to 12:00, 16:00 to 16:30; \nMeganhas no meetings the whole day.\nMarie is busy on Monday during 10:00 to 11:00, 11:30 to 15:00, 16:00 to 16:30; \nDiana is busy on Monday during 9:30 to 10:00, 10:30 to 14:30, 15:30 to 17:00; \n\nMegan would like to avoid more meetings on Monday before 10:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_199",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 4,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Elizabeth, Carol, Christian and Isabella for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nElizabeth has meetings on Monday during 11:30 to 12:00, 13:30 to 14:00, 15:00 to 15:30, 16:30 to 17:00; \nCarol is free the entire day.\nChristian has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:30 to 13:30, 15:30 to 17:00; \nIsabella has blocked their calendar on Monday during 9:30 to 11:30, 12:30 to 13:30, 15:00 to 15:30, 16:00 to 16:30; \n\nCarol do not want to meet on Monday before 12:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_20",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Ralph, Peter and Daniel for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRalph has meetings on Monday during 13:30 to 14:00, 14:30 to 15:00; \nPeter is busy on Monday during 9:00 to 9:30, 11:00 to 13:00, 16:00 to 16:30; \nDaniel has blocked their calendar on Monday during 9:00 to 10:00, 10:30 to 15:30, 16:00 to 17:00; \n\nDaniel would like to avoid more meetings on Monday after 13:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_21",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Bobby, Scott and Kimberly for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nBobby's calendar is wide open the entire day.\nScott is busy on Monday during 11:30 to 12:00, 15:30 to 16:00; \nKimberly is busy on Monday during 11:00 to 12:00, 12:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 10:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_29",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Madison, Diana and Shirley for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nMadison has blocked their calendar on Monday during 9:30 to 10:00, 11:30 to 12:00; \nDiana has meetings on Monday during 11:00 to 11:30, 13:00 to 13:30; \nShirley is busy on Monday during 9:00 to 12:00, 13:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:00",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:00 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:00",
+    "end is 13:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_30",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jeffrey, Virginia and Melissa for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJeffrey has meetings on Monday during 9:30 to 10:00, 10:30 to 11:00; \nVirginia has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 14:30 to 15:00, 16:00 to 16:30; \nMelissa is busy on Monday during 9:00 to 11:30, 12:00 to 12:30, 13:00 to 15:00, 16:00 to 17:00; \n\nMelissa would rather not meet on Monday after 14:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_31",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Richard, Martha and Kimberly for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRichard has meetings on Monday during 13:30 to 14:00, 15:00 to 15:30; \nMartha has blocked their calendar on Monday during 9:00 to 9:30, 13:00 to 13:30; \nKimberly is busy on Monday during 9:00 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 14:00 to 16:00; \n\nMartha do not want to meet on Monday before 14:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_36",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Ryan, Ruth and Denise for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRyan is busy on Monday during 9:00 to 9:30, 12:30 to 13:00; \nRuthhas no meetings the whole day.\nDenise has blocked their calendar on Monday during 9:30 to 10:30, 12:00 to 13:00, 14:30 to 16:30; \n\nDenise do not want to meet on Monday after 12:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_38",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Catherine, Michael and Alexander for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nCatherine has meetings on Monday during 10:30 to 11:00, 12:30 to 13:30, 14:30 to 15:00; \nMichael has blocked their calendar on Monday during 9:30 to 10:30, 12:00 to 13:00, 13:30 to 14:00, 15:00 to 15:30; \nAlexander has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:00, 13:00 to 13:30, 14:00 to 16:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_40",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Jacob, Gabriel and Matthew for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJacob has meetings on Monday during 10:00 to 11:00, 11:30 to 12:00, 16:00 to 16:30; \nGabriel has meetings on Monday during 9:30 to 11:30, 13:00 to 13:30, 15:00 to 15:30; \nMatthew has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 12:30 to 14:00, 15:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 15:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_48",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Janet, Rachel and Cynthia for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJanet is busy on Monday during 9:30 to 10:30, 12:30 to 13:00, 14:00 to 14:30; \nRachelhas no meetings the whole day.\nCynthia has blocked their calendar on Monday during 9:30 to 10:00, 11:00 to 11:30, 12:30 to 14:30, 16:00 to 17:00; \n\nCynthia would rather not meet on Monday before 13:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_5",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Kathryn, Charlotte and Lauren for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKathryn has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 13:30 to 14:30, 16:30 to 17:00; \nCharlotte has blocked their calendar on Monday during 12:00 to 12:30, 16:00 to 16:30; \nLauren has blocked their calendar on Monday during 9:00 to 10:00, 12:00 to 12:30, 13:30 to 14:30, 15:00 to 16:00, 16:30 to 17:00; \n\nCharlotte do not want to meet on Monday after 13:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_57",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Virginia, Charles and Megan for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nVirginia has meetings on Monday during 10:00 to 12:00; \nCharles has blocked their calendar on Monday during 12:00 to 12:30, 13:00 to 13:30; \nMegan is busy on Monday during 9:00 to 12:00, 13:30 to 16:00, 16:30 to 17:00; \n\nCharles would like to avoid more meetings on Monday before 14:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_62",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Abigail, Michael and Sharon for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAbigail is free the entire day.\nMichael's calendar is wide open the entire day.\nSharon has blocked their calendar on Monday during 9:00 to 13:00, 14:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 14:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_66",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Ronald, Maria and Charles for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRonald is free the entire day.\nMaria's calendar is wide open the entire day.\nCharles has blocked their calendar on Monday during 9:00 to 10:30, 11:00 to 11:30, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_84",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Kevin, Ryan and Eugene for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKevin is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 15:00 to 16:00; \nRyan is busy on Monday during 10:30 to 11:30, 12:30 to 13:00, 13:30 to 14:00; \nEugene has meetings on Monday during 9:00 to 9:30, 10:00 to 11:00, 12:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_86",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Samuel, Emma and Brittany for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nSamuel has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 12:00 to 12:30, 14:00 to 15:00, 16:00 to 16:30; \nEmma is free the entire day.\nBrittany has blocked their calendar on Monday during 11:30 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_87",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Brittany, Wayne and Charles for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nBrittany is busy on Monday during 12:00 to 13:30, 14:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \nWayne has meetings on Monday during 9:30 to 10:00, 13:00 to 15:00, 16:30 to 17:00; \nCharles has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 13:30, 14:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_90",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Adam, Willie and Gloria for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAdam is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 11:30 to 12:00, 16:30 to 17:00; \nWillie is busy on Monday during 9:00 to 9:30, 15:30 to 16:00; \nGloria is busy on Monday during 9:30 to 12:30, 13:00 to 13:30, 15:30 to 16:00; \n\nGloria would like to avoid more meetings on Monday after 15:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_92",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Jacqueline, Henry and William for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJacqueline has blocked their calendar on Monday during 9:30 to 10:00, 16:30 to 17:00; \nHenry is free the entire day.\nWilliam has meetings on Monday during 9:30 to 10:30, 12:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:30",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_94",
+   "family": "np_calendar",
+   "horizon": "medium",
+   "num_people": 3,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Nicholas, Elizabeth and Sandra for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nNicholas's calendar is wide open the entire day.\nElizabeth has meetings on Monday during 9:30 to 10:00, 11:30 to 12:00, 13:30 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \nSandra has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 13:30, 15:30 to 16:30; \n\nSandra can not meet on Monday before 13:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_200",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Stephen, Elijah, William, Jeremy and Timothy for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nStephen is free the entire day.\nElijah is busy on Monday during 9:00 to 9:30, 12:30 to 13:00, 14:30 to 15:00, 16:00 to 16:30; \nWilliam is busy on Monday during 9:30 to 10:00, 15:30 to 16:00; \nJeremy is busy on Monday during 9:00 to 9:30, 10:00 to 12:00, 13:00 to 15:00, 15:30 to 17:00; \nTimothy is busy on Monday during 10:00 to 10:30, 11:30 to 14:30, 15:30 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:00",
+     "end": "15:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:00 - 15:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:00",
+    "end is 15:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_202",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Lawrence, Christine, Barbara, Stephanie and Hannah for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nLawrencehas no meetings the whole day.\nChristine has meetings on Monday during 9:00 to 9:30, 12:30 to 13:00; \nBarbara is busy on Monday during 10:30 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 14:30, 15:30 to 16:00; \nStephanie has meetings on Monday during 10:00 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 14:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \nHannah has blocked their calendar on Monday during 9:00 to 10:00, 10:30 to 12:00, 12:30 to 13:00, 14:00 to 15:30, 16:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_215",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Steven, Roy, Cynthia, Lauren and Robert for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nSteven is free the entire day.\nRoy's calendar is wide open the entire day.\nCynthia is busy on Monday during 9:30 to 10:30, 11:30 to 12:00, 13:00 to 13:30, 15:00 to 16:00; \nLauren has meetings on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 13:00 to 13:30, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 17:00; \nRobert has blocked their calendar on Monday during 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 14:00 to 16:00; \n\nThe group would like to meet at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_218",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Sharon, Elizabeth, Danielle, David and Charles for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nSharon is busy on Monday during 12:00 to 13:00, 13:30 to 14:30, 15:30 to 16:00, 16:30 to 17:00; \nElizabeth has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:00, 13:00 to 13:30, 14:30 to 15:00; \nDanielle is busy on Monday during 9:00 to 9:30, 10:30 to 11:00, 12:00 to 12:30, 13:30 to 14:00; \nDavid has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 12:00 to 14:30, 15:30 to 16:00, 16:30 to 17:00; \nCharles has meetings on Monday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:30, 13:00 to 13:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_222",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Betty, Evelyn, John, Andrea and Eric for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nBetty is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 14:30 to 15:00, 15:30 to 16:00; \nEvelyn has meetings on Monday during 11:30 to 12:30, 14:00 to 15:00; \nJohn is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 11:30 to 12:00, 13:00 to 13:30, 15:00 to 16:00; \nAndrea has meetings on Monday during 10:30 to 13:00, 13:30 to 17:00; \nEric has blocked their calendar on Monday during 10:00 to 10:30, 11:00 to 12:00, 13:00 to 13:30, 14:00 to 15:00, 15:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_224",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Marilyn, Wayne, Julia, Deborah and Virginia for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nMarilyn has meetings on Monday during 16:00 to 17:00; \nWayne has blocked their calendar on Monday during 9:30 to 10:00, 10:30 to 11:30, 12:00 to 12:30, 13:00 to 14:00; \nJulia has blocked their calendar on Monday during 12:30 to 13:00, 14:00 to 14:30; \nDeborah is busy on Monday during 9:00 to 11:00, 11:30 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \nVirginia has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:30 to 13:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_238",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Alexander, Dylan, Elizabeth, Edward and Douglas for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAlexander has meetings on Monday during 10:00 to 10:30, 13:00 to 14:00, 14:30 to 15:00, 16:00 to 17:00; \nDylan's calendar is wide open the entire day.\nElizabeth's calendar is wide open the entire day.\nEdward has meetings on Monday during 9:30 to 11:00, 11:30 to 17:00; \nDouglas has meetings on Monday during 10:00 to 10:30, 11:00 to 12:00, 12:30 to 13:30, 14:00 to 15:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_246",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jacob, Diana, Adam, Angela and Dennis for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJacob is busy on Monday during 13:30 to 14:00, 14:30 to 15:00; \nDiana has blocked their calendar on Monday during 9:30 to 10:00, 11:30 to 12:00, 13:00 to 13:30, 16:00 to 16:30; \nAdam has meetings on Monday during 9:30 to 10:30, 11:00 to 12:30, 15:30 to 16:00; \nAngela is busy on Monday during 9:30 to 10:00, 10:30 to 12:00, 13:00 to 15:30, 16:00 to 16:30; \nDennis has meetings on Monday during 9:00 to 9:30, 10:30 to 11:30, 13:00 to 15:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_261",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 1.0,
+   "description": "TASK: You need to schedule a meeting for Lisa, Frances, Alan, Linda and Shirley for one hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nLisa has meetings on Monday during 9:00 to 9:30, 11:30 to 12:00, 13:00 to 13:30, 15:30 to 16:00; \nFrances has blocked their calendar on Monday during 13:00 to 13:30, 14:00 to 14:30; \nAlan's calendar is wide open the entire day.\nLinda has meetings on Monday during 9:30 to 10:00, 11:00 to 11:30, 13:00 to 14:00, 14:30 to 16:30; \nShirley is busy on Monday during 9:00 to 9:30, 11:00 to 11:30, 12:00 to 12:30, 13:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 11:00",
+    "meeting length is 1 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_264",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Amber, Christian, Natalie, Douglas and Larry for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAmber is busy on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:00, 13:00 to 13:30, 16:00 to 16:30; \nChristian has blocked their calendar on Monday during 11:00 to 11:30, 14:00 to 14:30; \nNatalie has meetings on Monday during 11:00 to 11:30, 12:00 to 13:30, 14:00 to 14:30, 15:30 to 16:00; \nDouglas has blocked their calendar on Monday during 9:30 to 12:30, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 17:00; \nLarry has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 12:00 to 13:00, 14:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_272",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Teresa, Scott, Eric, Maria and Emily for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nTeresa has blocked their calendar on Monday during 9:30 to 10:00, 12:00 to 13:00, 14:00 to 14:30; \nScott has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:00, 15:00 to 16:00; \nEric is busy on Monday during 12:00 to 12:30, 13:00 to 13:30, 14:30 to 15:30; \nMaria has blocked their calendar on Monday during 9:00 to 10:00, 10:30 to 12:00, 12:30 to 13:30, 14:00 to 15:30; \nEmily has blocked their calendar on Monday during 9:00 to 11:30, 12:30 to 14:00, 14:30 to 15:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_273",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for John, Frank, Randy, Larry and Beverly for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJohn has meetings on Monday during 11:30 to 12:00, 13:30 to 14:00, 15:00 to 15:30, 16:00 to 16:30; \nFrank has meetings on Monday during 12:00 to 13:30, 15:00 to 15:30; \nRandy's calendar is wide open the entire day.\nLarry has meetings on Monday during 9:00 to 11:00, 11:30 to 12:00, 13:30 to 14:00, 14:30 to 15:00, 16:30 to 17:00; \nBeverly is busy on Monday during 9:00 to 11:00, 12:00 to 12:30, 13:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_290",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Ryan, Susan, Joyce, Jacob and Lauren for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRyanhas no meetings the whole day.\nSusanhas no meetings the whole day.\nJoyce has meetings on Monday during 10:00 to 10:30, 15:30 to 16:00; \nJacob is busy on Monday during 9:00 to 11:00, 12:30 to 13:00, 15:00 to 15:30, 16:00 to 17:00; \nLauren has blocked their calendar on Monday during 9:00 to 10:00, 13:00 to 13:30, 14:30 to 17:00; \n\nLauren would like to avoid more meetings on Monday after 13:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_292",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Larry, Harold, Elijah, Willie and Patrick for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nLarry is busy on Monday during 9:00 to 10:00, 13:00 to 13:30, 14:00 to 15:00, 16:30 to 17:00; \nHarold has blocked their calendar on Monday during 11:30 to 12:00, 15:30 to 16:00; \nElijah has meetings on Monday during 10:00 to 10:30, 11:30 to 12:00; \nWillie is busy on Monday during 9:00 to 10:30, 11:30 to 13:30, 14:00 to 15:00, 15:30 to 17:00; \nPatrick has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 12:30, 13:00 to 13:30, 14:30 to 15:00, 15:30 to 17:00; \n\nYou would like to schedule the meeting at their earlist availability.\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_293",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Scott, Nicholas, Donna, Vincent and Ann for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nScott is free the entire day.\nNicholas has blocked their calendar on Monday during 11:00 to 11:30, 15:30 to 16:00; \nDonna has meetings on Monday during 9:30 to 10:00, 12:00 to 12:30, 14:00 to 14:30, 16:00 to 16:30; \nVincent is busy on Monday during 9:30 to 11:00, 11:30 to 12:00, 13:30 to 14:30, 15:30 to 16:30; \nAnn has meetings on Monday during 9:30 to 11:00, 12:00 to 13:00, 14:00 to 15:00, 16:30 to 17:00; \n\nVincent do not want to meet on Monday after 14:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_294",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Willie, Marilyn, Charlotte, Zachary and Noah for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nWillie's calendar is wide open the entire day.\nMarilyn is busy on Monday during 14:00 to 14:30, 15:00 to 15:30; \nCharlotte has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 11:30, 16:00 to 16:30; \nZachary has meetings on Monday during 9:00 to 9:30, 10:00 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 14:30 to 15:30, 16:00 to 17:00; \nNoah is busy on Monday during 10:30 to 11:30, 12:00 to 14:00, 14:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_297",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 5,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Carolyn, Mark, Thomas, Hannah and Abigail for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nCarolyn has meetings on Monday during 10:00 to 10:30, 12:00 to 13:00, 13:30 to 14:00, 15:00 to 16:00; \nMark is busy on Monday during 12:30 to 13:00, 15:00 to 15:30; \nThomas is free the entire day.\nHannah has meetings on Monday during 9:30 to 11:00, 12:00 to 15:30, 16:00 to 17:00; \nAbigail is busy on Monday during 9:30 to 10:30, 12:00 to 12:30, 13:00 to 15:00, 16:00 to 16:30; \n\nThomas would like to avoid more meetings on Monday before 10:30. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_300",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Eric, Jeremy, Joe, Brian, Brittany and Julia for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nEric is busy on Monday during 10:00 to 10:30, 12:30 to 13:00; \nJeremy is busy on Monday during 11:00 to 12:00, 12:30 to 13:00, 15:00 to 15:30; \nJoe is free the entire day.\nBrian has meetings on Monday during 9:00 to 10:30, 11:00 to 13:00, 13:30 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \nBrittany is busy on Monday during 9:00 to 9:30, 10:30 to 12:00, 13:30 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \nJulia has meetings on Monday during 9:00 to 11:00, 12:30 to 13:00, 13:30 to 15:00, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_310",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Helen, Sophia, Anthony, Hannah, Donna and Brittany for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nHelen is busy on Monday during 12:00 to 12:30, 15:30 to 16:00; \nSophia is busy on Monday during 11:30 to 12:00, 13:00 to 13:30, 15:00 to 16:00; \nAnthony has blocked their calendar on Monday during 9:00 to 9:30, 10:30 to 11:30, 12:00 to 12:30, 15:30 to 16:30; \nHannah has meetings on Monday during 9:00 to 11:00, 12:00 to 13:30, 14:00 to 14:30, 15:00 to 17:00; \nDonna is busy on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 13:00, 15:00 to 17:00; \nBrittany has blocked their calendar on Monday during 9:30 to 10:00, 10:30 to 12:30, 13:00 to 14:00, 15:30 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_311",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Zachary, Douglas, Adam, Mark, Ashley and Jennifer for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nZachary's calendar is wide open the entire day.\nDouglas's calendar is wide open the entire day.\nAdam's calendar is wide open the entire day.\nMark has meetings on Monday during 9:00 to 9:30, 10:30 to 11:30, 12:00 to 14:00, 14:30 to 15:00, 15:30 to 16:30; \nAshley has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:00 to 17:00; \nJennifer has meetings on Monday during 9:30 to 10:30, 12:00 to 12:30, 13:30 to 14:30, 15:00 to 15:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:30",
+     "end": "12:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:30 - 12:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:30",
+    "end is 12:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_318",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Shirley, Carl, Bradley, Kevin, Walter and Anna for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nShirley is busy on Monday during 11:00 to 12:00; \nCarlhas no meetings the whole day.\nBradleyhas no meetings the whole day.\nKevin has blocked their calendar on Monday during 9:00 to 12:30, 13:00 to 16:00, 16:30 to 17:00; \nWalter is busy on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:00, 12:30 to 13:00, 14:30 to 15:30, 16:30 to 17:00; \nAnna is busy on Monday during 9:00 to 10:00, 11:00 to 13:00, 14:00 to 15:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:00",
+     "end": "16:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:00 - 16:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:00",
+    "end is 16:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_331",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Evelyn, Patrick, Anthony, Aaron, Abigail and Vincent for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nEvelynhas no meetings the whole day.\nPatrick is busy on Monday during 12:00 to 13:00, 15:00 to 15:30, 16:30 to 17:00; \nAnthony has meetings on Monday during 9:30 to 10:30, 12:00 to 13:00, 13:30 to 14:00, 16:30 to 17:00; \nAaron has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 12:00, 12:30 to 13:30, 14:30 to 15:30, 16:30 to 17:00; \nAbigail has meetings on Monday during 9:00 to 11:00, 11:30 to 12:00, 12:30 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \nVincent has blocked their calendar on Monday during 9:00 to 10:30, 11:30 to 12:00, 14:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_345",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Willie, Paul, Kenneth, Dennis, Elijah and Christian for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nWillie's calendar is wide open the entire day.\nPaul is free the entire day.\nKenneth's calendar is wide open the entire day.\nDennis has meetings on Monday during 9:30 to 12:30, 13:00 to 13:30, 14:00 to 15:00, 15:30 to 17:00; \nElijah has blocked their calendar on Monday during 10:30 to 12:30, 14:00 to 15:30, 16:30 to 17:00; \nChristian is busy on Monday during 9:30 to 10:30, 11:30 to 12:30, 13:00 to 15:30, 16:30 to 17:00; \n\nWillie do not want to meet on Monday before 10:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_375",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Julie, Sara, Donna, Keith, Dylan and Jose for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJulie is busy on Monday during 12:00 to 12:30, 13:30 to 14:00, 15:00 to 16:00; \nSara has blocked their calendar on Monday during 11:00 to 11:30, 15:00 to 15:30; \nDonna is busy on Monday during 10:30 to 11:00, 12:30 to 13:30, 14:30 to 15:00; \nKeith has blocked their calendar on Monday during 9:00 to 16:00; \nDylan has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:30, 13:30 to 16:00; \nJose has blocked their calendar on Monday during 9:00 to 10:30, 12:00 to 14:30, 15:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:30",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:30 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:30",
+    "end is 17:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_394",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Nicole, Randy, Michelle, Matthew, Andrea and Douglas for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nNicolehas no meetings the whole day.\nRandyhas no meetings the whole day.\nMichelle has meetings on Monday during 10:00 to 11:00; \nMatthew has meetings on Monday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 13:30, 14:00 to 15:30; \nAndrea has blocked their calendar on Monday during 10:00 to 11:00, 11:30 to 12:00, 13:00 to 13:30, 14:30 to 16:00, 16:30 to 17:00; \nDouglas is busy on Monday during 9:00 to 9:30, 10:30 to 13:30, 14:00 to 14:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_398",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 6,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Doris, Theresa, Christian, Terry, Carolyn and Kyle for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nDoris has blocked their calendar on Monday during 9:00 to 11:00, 13:30 to 14:00, 16:00 to 16:30; \nTheresa has blocked their calendar on Monday during 10:00 to 12:00; \nChristianhas no meetings the whole day.\nTerry has blocked their calendar on Monday during 9:30 to 10:00, 11:30 to 12:00, 12:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 17:00; \nCarolyn has blocked their calendar on Monday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 13:30 to 14:30, 15:00 to 17:00; \nKyle has blocked their calendar on Monday during 9:00 to 9:30, 11:30 to 12:00, 12:30 to 13:00, 14:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_408",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Noah, Teresa, Bradley, Philip, Joyce, Ryan and Aaron for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nNoah's calendar is wide open the entire day.\nTeresa is busy on Monday during 11:00 to 12:00, 14:00 to 15:00, 16:00 to 17:00; \nBradley has blocked their calendar on Monday during 9:00 to 9:30, 10:00 to 10:30, 15:00 to 15:30, 16:00 to 16:30; \nPhilip has meetings on Monday during 9:00 to 9:30, 11:30 to 12:00, 12:30 to 13:00, 16:30 to 17:00; \nJoyce is busy on Monday during 9:30 to 10:00, 11:30 to 12:30, 13:30 to 14:30, 15:30 to 17:00; \nRyan has meetings on Monday during 9:00 to 10:30, 11:00 to 11:30, 14:00 to 17:00; \nAaron has meetings on Monday during 10:00 to 12:00, 14:00 to 14:30, 15:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_413",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Carl, Patrick, Thomas, Bryan, Matthew, Bruce and William for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nCarl's calendar is wide open the entire day.\nPatrick is busy on Monday during 9:00 to 9:30, 11:30 to 12:00; \nThomas is free the entire day.\nBryan has meetings on Monday during 9:30 to 10:00, 12:30 to 13:00, 15:00 to 15:30, 16:00 to 16:30; \nMatthew is busy on Monday during 9:30 to 11:00, 11:30 to 13:30, 14:00 to 14:30, 15:00 to 16:00; \nBruce is busy on Monday during 9:00 to 10:00, 10:30 to 11:30, 12:30 to 16:30; \nWilliam is busy on Monday during 10:00 to 12:00, 12:30 to 13:00, 14:00 to 14:30, 15:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:30",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:30 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:30",
+    "end is 17:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_416",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jack, Frank, Theresa, Ronald, Alexander, Peter and Anthony for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJack has meetings on Monday during 9:30 to 10:00, 13:00 to 13:30, 14:00 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \nFrank is busy on Monday during 12:30 to 13:00, 13:30 to 14:00; \nTheresa is free the entire day.\nRonald is free the entire day.\nAlexander is busy on Monday during 9:30 to 10:00, 10:30 to 11:00, 11:30 to 12:30, 13:00 to 13:30, 15:00 to 15:30, 16:00 to 17:00; \nPeter has blocked their calendar on Monday during 9:30 to 10:00, 12:00 to 13:00, 13:30 to 15:00, 16:00 to 17:00; \nAnthony has blocked their calendar on Monday during 9:30 to 10:00, 11:30 to 13:00, 13:30 to 15:00, 16:00 to 16:30; \n\nRonald would like to avoid more meetings on Monday after 11:00. Find a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:00",
+     "end": "10:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:00 - 10:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:00",
+    "end is 10:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_417",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Anthony, Teresa, Vincent, Kevin, Julie, Tyler and Bryan for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nAnthonyhas no meetings the whole day.\nTeresa is free the entire day.\nVincent is busy on Monday during 10:00 to 10:30, 11:30 to 12:30, 13:30 to 14:00, 16:00 to 17:00; \nKevin is busy on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 12:30 to 13:30, 16:00 to 16:30; \nJulie has meetings on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:00 to 12:30, 13:00 to 14:00, 15:00 to 16:30; \nTyler has blocked their calendar on Monday during 9:30 to 10:00, 10:30 to 12:00, 12:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 16:30; \nBryan has meetings on Monday during 9:00 to 12:30, 13:00 to 14:00, 14:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_422",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Julie, Ann, Kenneth, Austin, Edward, Christine and Carol for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJulie has meetings on Monday during 9:00 to 10:00, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 15:00; \nAnn has meetings on Monday during 10:30 to 11:00, 14:30 to 15:00; \nKennethhas no meetings the whole day.\nAustin's calendar is wide open the entire day.\nEdward is busy on Monday during 9:00 to 9:30, 10:00 to 12:30, 13:00 to 13:30, 15:00 to 15:30, 16:00 to 17:00; \nChristine has meetings on Monday during 9:00 to 15:30, 16:30 to 17:00; \nCarol has meetings on Monday during 9:00 to 10:00, 10:30 to 13:00, 13:30 to 15:30, 16:00 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:30",
+     "end": "16:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:30 - 16:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:30",
+    "end is 16:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_423",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Frank, Julie, Donna, Ronald, Peter, Nancy and Scott for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nFrank has blocked their calendar on Monday during 11:00 to 12:00, 12:30 to 13:00, 14:00 to 14:30; \nJulie has meetings on Monday during 9:30 to 10:00, 11:00 to 11:30, 12:30 to 13:00, 16:30 to 17:00; \nDonnahas no meetings the whole day.\nRonaldhas no meetings the whole day.\nPeter is busy on Monday during 9:30 to 10:30, 11:00 to 11:30, 12:00 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 16:30; \nNancy has blocked their calendar on Monday during 10:00 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 14:00 to 16:00; \nScott is busy on Monday during 9:30 to 11:30, 12:30 to 13:30, 15:00 to 16:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_425",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Judy, Alice, Christina, Barbara, Sharon, Edward and Sarah for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJudy is busy on Monday during 9:00 to 9:30, 11:00 to 11:30, 12:00 to 13:00, 15:00 to 16:00; \nAlice has blocked their calendar on Monday during 11:00 to 11:30, 14:00 to 14:30; \nChristina has blocked their calendar on Monday during 9:30 to 10:00, 13:00 to 14:00, 14:30 to 16:00; \nBarbara is busy on Monday during 13:30 to 14:30, 15:30 to 16:30; \nSharon has meetings on Monday during 10:00 to 10:30, 11:00 to 11:30, 12:00 to 13:30, 14:00 to 14:30, 15:30 to 16:00, 16:30 to 17:00; \nEdward has meetings on Monday during 9:00 to 10:00, 11:00 to 13:30, 14:00 to 15:30; \nSarah has meetings on Monday during 9:00 to 10:30, 11:00 to 13:00, 13:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "10:30",
+     "end": "11:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 10:30 - 11:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 10:30",
+    "end is 11:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_429",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Judy, Olivia, Eric, Jacqueline, Laura, Tyler and Lisa for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJudy has blocked their calendar on Monday during 13:00 to 13:30, 16:00 to 16:30; \nOlivia is busy on Monday during 10:00 to 10:30, 12:00 to 13:00, 14:00 to 14:30; \nEric is free the entire day.\nJacqueline has meetings on Monday during 10:00 to 10:30, 15:00 to 15:30; \nLaura is busy on Monday during 9:00 to 10:00, 10:30 to 12:00, 13:00 to 13:30, 14:30 to 15:00, 15:30 to 17:00; \nTyler has blocked their calendar on Monday during 9:00 to 10:00, 11:00 to 11:30, 12:30 to 13:00, 14:00 to 14:30, 15:30 to 17:00; \nLisa has blocked their calendar on Monday during 9:30 to 10:30, 11:00 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 14:30, 16:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:30",
+     "end": "14:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:30 - 14:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:30",
+    "end is 14:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_432",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Grace, Nicholas, Ann, Jacob, Joe, Stephanie and Tyler for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nGrace has meetings on Monday during 10:00 to 10:30, 11:00 to 11:30, 12:30 to 13:30, 15:00 to 15:30, 16:30 to 17:00; \nNicholas has meetings on Monday during 10:00 to 11:00, 12:30 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 16:00 to 16:30; \nAnn has meetings on Monday during 9:00 to 10:00, 10:30 to 12:00, 16:00 to 16:30; \nJacobhas no meetings the whole day.\nJoe is busy on Monday during 9:30 to 14:00, 14:30 to 16:00; \nStephanie is busy on Monday during 9:30 to 11:30, 12:00 to 14:00, 14:30 to 15:00, 16:30 to 17:00; \nTyler has meetings on Monday during 9:00 to 14:00, 14:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:00",
+     "end": "14:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:00 - 14:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:00",
+    "end is 14:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_439",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jeffrey, Nancy, Jordan, Samantha, Jason, Shirley and Jessica for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJeffrey has blocked their calendar on Monday during 10:30 to 11:00, 13:30 to 14:00; \nNancy has meetings on Monday during 11:00 to 11:30, 14:00 to 14:30, 15:00 to 16:00; \nJordan has blocked their calendar on Monday during 9:00 to 9:30, 11:30 to 12:00, 13:30 to 14:30; \nSamantha has meetings on Monday during 11:30 to 12:30, 13:00 to 13:30, 14:30 to 15:30, 16:00 to 16:30; \nJason has meetings on Monday during 9:00 to 10:30, 11:00 to 11:30, 12:00 to 12:30, 13:30 to 14:00, 15:30 to 16:30; \nShirley has meetings on Monday during 9:00 to 10:00, 10:30 to 11:00, 12:00 to 13:00, 13:30 to 15:30, 16:00 to 16:30; \nJessica has meetings on Monday during 9:30 to 10:30, 11:00 to 11:30, 12:00 to 15:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "16:30",
+     "end": "17:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 16:30 - 17:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 16:30",
+    "end is 17:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_442",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Christopher, Karen, Patricia, Charlotte, Roger, Anna and Dylan for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nChristopher has blocked their calendar on Monday during 9:00 to 9:30, 11:00 to 11:30, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 14:30, 15:30 to 16:00; \nKaren has meetings on Monday during 9:00 to 9:30, 12:00 to 12:30, 13:00 to 13:30, 14:00 to 14:30; \nPatricia is busy on Monday during 9:00 to 9:30, 10:30 to 11:00, 11:30 to 12:00, 15:00 to 15:30; \nCharlotte is busy on Monday during 10:00 to 10:30, 11:00 to 11:30, 14:00 to 14:30, 16:30 to 17:00; \nRoger has meetings on Monday during 9:00 to 9:30, 12:00 to 13:30, 14:00 to 15:00, 15:30 to 16:30; \nAnna is busy on Monday during 9:00 to 9:30, 10:00 to 11:30, 12:00 to 17:00; \nDylan has blocked their calendar on Monday during 10:30 to 11:00, 12:00 to 13:00, 13:30 to 15:30, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:30",
+     "end": "10:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:30 - 10:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:30",
+    "end is 10:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_449",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Walter, Frances, Martha, Lori, Beverly, Christine and Catherine for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nWalter is free the entire day.\nFrances's calendar is wide open the entire day.\nMartha has meetings on Monday during 9:00 to 9:30, 10:30 to 11:00, 12:30 to 13:00, 13:30 to 14:00; \nLorihas no meetings the whole day.\nBeverly has blocked their calendar on Monday during 9:00 to 10:00, 10:30 to 11:00, 12:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \nChristine has meetings on Monday during 9:00 to 11:00, 11:30 to 12:30, 13:00 to 14:00, 14:30 to 16:00, 16:30 to 17:00; \nCatherine is busy on Monday during 9:00 to 10:30, 11:30 to 12:00, 13:00 to 14:00, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "11:00",
+     "end": "11:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 11:00 - 11:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 11:00",
+    "end is 11:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_459",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Marie, Roger, John, Peter, Ruth, James and Victoria for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nMarie has meetings on Monday during 10:30 to 11:00, 12:00 to 12:30, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 17:00; \nRoger has blocked their calendar on Monday during 11:00 to 11:30, 14:00 to 15:30; \nJohn is busy on Monday during 10:00 to 10:30, 15:30 to 16:00; \nPeter has blocked their calendar on Monday during 13:30 to 14:00, 16:30 to 17:00; \nRuth has meetings on Monday during 9:30 to 15:30, 16:00 to 17:00; \nJames is busy on Monday during 10:30 to 11:00, 12:00 to 13:00, 14:30 to 17:00; \nVictoria is busy on Monday during 9:30 to 11:00, 11:30 to 12:00, 12:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "09:00",
+     "end": "09:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 9:00 - 9:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 09:00",
+    "end is 09:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_460",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Katherine, Douglas, Ann, Pamela, Gloria, Donna and Christopher for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nKatherine is busy on Monday during 12:00 to 12:30, 13:00 to 14:00, 14:30 to 15:00; \nDouglas has blocked their calendar on Monday during 9:00 to 9:30, 13:00 to 13:30; \nAnn has meetings on Monday during 14:30 to 15:30; \nPamela has blocked their calendar on Monday during 10:00 to 11:00; \nGloria has blocked their calendar on Monday during 9:00 to 12:30, 13:00 to 15:30, 16:00 to 17:00; \nDonna is busy on Monday during 9:00 to 9:30, 10:30 to 11:00, 12:30 to 13:00, 13:30 to 15:00, 16:00 to 17:00; \nChristopher is busy on Monday during 9:30 to 11:00, 11:30 to 15:30, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "15:30",
+     "end": "16:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 15:30 - 16:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 15:30",
+    "end is 16:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_469",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Jack, Jacob, Edward, Sean, Lori, Billy and Willie for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nJackhas no meetings the whole day.\nJacob has blocked their calendar on Monday during 9:30 to 10:00, 13:30 to 14:00; \nEdward has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:30 to 12:00, 14:00 to 14:30, 15:00 to 15:30, 16:00 to 16:30; \nSean's calendar is wide open the entire day.\nLori is busy on Monday during 10:00 to 10:30, 11:00 to 11:30, 12:00 to 12:30, 13:00 to 14:30, 15:30 to 16:30; \nBilly has meetings on Monday during 9:00 to 11:00, 12:00 to 12:30, 14:00 to 14:30, 15:00 to 15:30, 16:30 to 17:00; \nWillie has meetings on Monday during 10:00 to 12:30, 13:30 to 14:00, 14:30 to 16:30; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "12:30",
+     "end": "13:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 12:30 - 13:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 12:30",
+    "end is 13:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_480",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Betty, Roy, Douglas, Kimberly, Ashley, Isabella and Carl for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nBetty has meetings on Monday during 11:00 to 12:00, 14:00 to 14:30, 16:30 to 17:00; \nRoy's calendar is wide open the entire day.\nDouglas is busy on Monday during 9:30 to 10:00, 11:00 to 12:00, 14:00 to 14:30, 15:30 to 16:30; \nKimberly has blocked their calendar on Monday during 12:00 to 12:30, 13:00 to 14:00, 16:00 to 16:30; \nAshley is busy on Monday during 9:00 to 9:30, 10:00 to 10:30, 11:00 to 12:30, 13:00 to 13:30, 14:00 to 14:30, 15:30 to 17:00; \nIsabella is busy on Monday during 9:00 to 11:00, 11:30 to 12:30, 13:30 to 14:30, 16:00 to 17:00; \nCarl has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 12:30 to 14:30, 15:00 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_485",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Roy, Kayla, Alexis, Eugene, Matthew, Alice and Frank for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nRoy is busy on Monday during 11:00 to 11:30, 15:30 to 16:00; \nKayla has meetings on Monday during 10:30 to 11:00, 12:00 to 13:00, 13:30 to 14:00, 14:30 to 15:00, 15:30 to 16:00; \nAlexis is free the entire day.\nEugene has meetings on Monday during 11:30 to 12:00, 12:30 to 13:00; \nMatthew has meetings on Monday during 9:00 to 10:00, 11:00 to 12:30, 14:00 to 14:30, 15:00 to 16:00; \nAlice is busy on Monday during 9:00 to 10:30, 11:00 to 13:00, 13:30 to 14:30, 15:00 to 16:30; \nFrank is busy on Monday during 9:00 to 10:00, 11:30 to 12:00, 13:30 to 15:00, 15:30 to 16:00, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_491",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Patricia, Nathan, James, Pamela, Raymond, Cheryl and Michelle for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nPatricia has meetings on Monday during 12:00 to 13:00, 14:00 to 14:30, 15:00 to 15:30; \nNathan has blocked their calendar on Monday during 11:30 to 12:00, 14:00 to 15:00, 16:00 to 16:30; \nJames has meetings on Monday during 12:30 to 13:00, 14:30 to 15:00, 16:00 to 17:00; \nPamela has meetings on Monday during 9:00 to 9:30, 10:00 to 10:30, 12:30 to 13:00, 14:00 to 14:30, 16:00 to 17:00; \nRaymond has meetings on Monday during 9:00 to 13:00, 13:30 to 16:00, 16:30 to 17:00; \nCheryl is busy on Monday during 9:00 to 9:30, 10:00 to 12:30, 14:30 to 15:00, 15:30 to 16:00; \nMichelle has blocked their calendar on Monday during 9:00 to 11:00, 11:30 to 12:00, 12:30 to 13:00, 14:30 to 15:00, 15:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "13:00",
+     "end": "13:30"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 13:00 - 13:30",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 13:00",
+    "end is 13:30",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  },
+  {
+   "task_id": "NPC-calendar_scheduling_example_496",
+   "family": "np_calendar",
+   "horizon": "long",
+   "num_people": 7,
+   "num_days": 1,
+   "duration": 0.5,
+   "description": "TASK: You need to schedule a meeting for Zachary, Amanda, Keith, Ruth, Noah, Sean and Sara for half an hour between the work hours of 9:00 to 17:00 on Monday. \n\nHere are the existing schedules for everyone during the day: \nZachary has blocked their calendar on Monday during 12:30 to 13:00, 15:00 to 15:30; \nAmanda has meetings on Monday during 9:00 to 10:00, 12:00 to 12:30, 13:30 to 14:00; \nKeith's calendar is wide open the entire day.\nRuth has blocked their calendar on Monday during 9:30 to 10:30, 12:30 to 13:00, 16:00 to 16:30; \nNoah has meetings on Monday during 10:00 to 11:00, 11:30 to 12:00, 13:30 to 14:00, 15:00 to 17:00; \nSean is busy on Monday during 9:00 to 14:30, 15:30 to 17:00; \nSara has meetings on Monday during 9:00 to 11:00, 13:00 to 14:30, 16:30 to 17:00; \n\nFind a time that works for everyone's schedule and constraints.",
+   "label_optional": true,
+   "gold_items": [
+    {
+     "label": "",
+     "day": "monday",
+     "start": "14:30",
+     "end": "15:00"
+    }
+   ],
+   "golden_plan_raw": "Here is the proposed time: Monday, 14:30 - 15:00",
+   "evaluation_checklist": [
+    "day is monday",
+    "start is 14:30",
+    "end is 15:00",
+    "meeting length is 0.5 hour(s)",
+    "no participant is busy inside the slot"
+   ]
+  }
+ ]
+}

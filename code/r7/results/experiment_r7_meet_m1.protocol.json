@@ -1,0 +1,17 @@
+{
+ "protocol_sha256": "24e01ff6d43a6096eb5e6c3ed2261a70d7c108509f89f54a3935d00d8fbb18b4",
+ "config_version": "r7-config-v2",
+ "prespec": "R7_PRESPEC v1.0",
+ "manifest": "np-meet-full-v1",
+ "n_tasks": 500,
+ "subset": "r7/meeting_subset500.json",
+ "arms": [
+  "B",
+  "V",
+  "Bb"
+ ],
+ "backend": "batch",
+ "model": "gpt-4o-mini-2024-07-18",
+ "prompts_r7_sha256": "9dc06e7ba07f7d049e10c7873b505c07a26d943ed606ce25275248822b53d2d4",
+ "recorded": "2026-12-04T13:31:36+00:00"
+}

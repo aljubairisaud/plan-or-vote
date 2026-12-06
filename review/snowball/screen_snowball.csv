@@ -1,0 +1,255 @@
+rid_new,title,year,id,decision,code,reason
+S0001,IPIGuard: A Novel Tool Dependency Graph-Based Defense Against Indirect Prompt Injection in LLM Agents,2025,arXiv:2508.15310,exclude,E4,security defence (tool dependency graph) vs other defences; no planning-strategy comparison
+S0002,TaskBench: Benchmarking Large Language Models for Task Automation,2023,arXiv:2311.18760,exclude,E4,"benchmark of LLMs on task decomposition; compares models, not strategies"
+S0003,NutriOrion: A Hierarchical Multi-Agent Framework for Personalized Nutrition Intervention Grounded in Clinical Guidelines,2026,arXiv:2602.18650,exclude,E5,nutrition/treatment planning
+S0004,CoEx - Co-evolving World-model and Exploration,2025,arXiv:2507.22281,unsure,I,new hierarchical LLM planning agent (ALFWorld/PDDL/Jericho); may compare with ReAct/plan variants
+S0005,HEAL: An Empirical Study on Hallucinations in Embodied Agents Driven by Large Language Models,2025,arXiv:2506.15065,exclude,E2,embodied agents hallucination study
+S0006,ReflAct: World-Grounded Decision Making in LLM Agents via Goal-State Reflection,2025,arXiv:2505.15182,include,I,reasoning backbone compared with ReAct and ReAct+Reflexion/WKM (planning-next-action vs goal-state reflection)
+S0007,AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents,2024,arXiv:2407.04363,exclude,E4,memory method; no planning-strategy comparison
+S0008,Aligning Progress and Feasibility: A Neuro-Symbolic Dual Memory Framework for Long-Horizon LLM Agents,2026,arXiv:2604.02734,exclude,E4,memory framework vs baselines
+S0009,ChemAgent: Self-updating Library in Large Language Models Improves Chemical Reasoning,2025,arXiv:2501.06590,exclude,E4,chemistry memory library; single method
+S0010,ChatEDA: A Large Language Model Powered Autonomous Agent for EDA,2023,arXiv:2308.10204,exclude,E4,EDA agent system; single method
+S0011,HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face,2023,arXiv:2303.17580,exclude,E4,system description (HuggingGPT)
+S0012,"WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment",2024,arXiv:2402.12275,unsure,I,model-based planner vs ReAct-style agents with compute efficiency
+S0013,Completeness and Cost of Retrieval Structures for Multi-Tool Requests in LLM Agents,2026,arXiv:2610.41905,exclude,E4,"tool-retrieval structures, not planning strategies"
+S0014,Advancing Tool-Augmented Large Language Models via Meta-Verification and Reflection Learning,2025,arXiv:2506.04625,exclude,E3,training method (tool reflection learning)
+S0015,SwiftSage: A Generative Agent with Fast and Slow Thinking for Complex Interactive Tasks,2023,arXiv:2305.17390,unsure,I,subgoal-planning agent compared with SayCan/ReAct/Reflexion on ScienceWorld
+S0016,"Incentive-Responsive Agents: A Principal-Agent Framework, Metric Suite, and Runtime Architecture for Long-Lived Personal AI Agents",2026,arXiv:2611.15515,exclude,E5,incentive layer; not planning
+S0017,Economy of Minds: Emerging Multi-Agent Intelligence with Economic Interactions,2026,arXiv:2606.02859,exclude,E4,agent economy vs monolithic baselines
+S0018,LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra,2025,arXiv:2507.15815,exclude,E5,tax-policy planner (economic sense)
+S0019,Toward Expert Investment Teams: A Multi-Agent LLM System with Fine-Grained Trading Tasks,2026,arXiv:2602.23330,unsure,I,fine- vs coarse-grained task decomposition compared (trading)
+S0020,Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline,2026,arXiv:2601.12307,exclude,E4,single-agent vs multi-agent workflow; not planning strategies
+S0021,A Survey on Code Generation with LLM-based Agents,2025,arXiv:2508.00083,exclude,E1,survey
+S0022,Structurally Aligned Subtask-Level Memory for Software Engineering Agents,2026,arXiv:2602.21611,exclude,E4,memory method for SWE agents
+S0023,Agentless: Demystifying LLM-based Software Engineering Agents,2024,arXiv:2407.01489,unsure,I,fixed agentless pipeline vs autonomous agents on SWE-bench
+S0024,Cognitive Architectures for Language Agents,2023,arXiv:2309.02427,exclude,E1,conceptual framework/survey
+S0025,Generative Agents: Interactive Simulacra of Human Behavior,2023,arXiv:2304.03442,exclude,E4,believability simulation; no task-success planning comparison
+S0026,Hierarchical Agentic Incident Response with Digital-Twin-Validated Attack Inference,2026,arXiv:2608.15016,exclude,E4,incident-response system; single method
+S0027,In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach,2026,arXiv:2602.13156,exclude,E4,incident-response agent; single method
+S0028,Agentic AI for Cyber Resilience: A New Security Paradigm and Its System-Theoretic Foundations,2025,arXiv:2512.22883,exclude,E1,book chapter / position
+S0029,Large Language Models are Autonomous Cyber Defenders,2025,arXiv:2505.04843,exclude,E4,LLM vs RL cyber defenders; no planning-strategy comparison
+S0030,GVGAI-LLM: Evaluating Large Language Model Agents with Infinite Games,2025,arXiv:2508.08501,exclude,E4,game benchmark of LLMs
+S0031,ADAM: An Embodied Causal Agent in Open-World Environments,2024,arXiv:2410.22194,exclude,E4,Minecraft causal agent; single method
+S0032,GameBench: Evaluating Strategic Reasoning Abilities of LLM Agents,2024,arXiv:2406.06613,include,I,benchmark compares CoT vs Reasoning-via-Planning scaffolds
+S0033,SmartPlay : A Benchmark for LLMs as Intelligent Agents,2023,arXiv:2310.01557,exclude,E4,benchmark of LLMs; no strategy comparison
+S0034,Self-Simulation as Knowledge Restatement in LLM Agents,2026,arXiv:2611.38541,include,I,one-step lookahead (self-simulation) vs direct acting in ALFWorld
+S0035,Self-Improving Agents with World Model Predictive Paths,2026,arXiv:2610.28945,unsure,I,MPPI-style lookahead planner; may compare with ReAct/plan variants
+S0036,D-World: An Explicit World-Language-Action Model with Recursive Self-Improvement under Dual Control,2026,arXiv:2610.17114,exclude,E2,robotics world-language-action model
+S0037,EvoBelief: Falsifiable World Models for Self-Improving LLM Agents,2026,arXiv:2610.12789,exclude,E4,world-model beliefs; single method
+S0038,Reward Prediction with Factorized World States,2026,arXiv:2603.09400,exclude,E4,reward prediction representation
+S0039,AutoManual: Constructing Instruction Manuals by LLM Agents via Interactive Environmental Learning,2024,arXiv:2405.16247,unsure,I,planner/builder framework; may compare with ReAct/planning baselines
+S0040,On the Multi-turn Instruction Following for Conversational Web Agents,2024,arXiv:2402.15057,exclude,E4,memory-augmented web agent; single method
+S0041,Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control,2023,arXiv:2306.07863,exclude,E4,exemplar prompting/memory for computer control
+S0042,Society of Mind Meets Real-Time Strategy: A Hierarchical Multi-Agent Framework for Strategic Reasoning,2025,arXiv:2508.06042,exclude,E4,imitation-learning hierarchical SC2 agent; single method
+S0043,Optimus-2 : Multimodal Minecraft Agent with Goal-Observation-Action Conditioned Policy,2025,arXiv:2502.19902,exclude,E2,embodied low-level control policy (Minecraft)
+S0044,Large Language Models Play StarCraft II: Benchmarks and A Chain of Summarization Approach,2023,arXiv:2312.11865,exclude,E4,SC2 summarisation method; single method
+S0045,R-WoM: Retrieval-augmented World Model For Computer-use Agents,2025,arXiv:2510.11892,unsure,I,world model for planning; reports long-horizon planning degradation
+S0046,Language Agents Meet Causality - Bridging LLMs and Causal World Models,2024,arXiv:2410.19923,exclude,E4,causal world model; single method
+S0047,WALL-E: World Alignment by Rule Learning Improves World Model-based LLM Agents,2024,arXiv:2410.07484,exclude,E4,world-model rule learning; single method
+S0048,Making Large Language Models into World Models with Precondition and Effect Knowledge,2024,arXiv:2409.12278,exclude,E4,precondition/effect world model (fine-tuned)
+S0049,AgentTuning: Enabling Generalized Agent Abilities for LLMs,2023,arXiv:2310.12823,exclude,E3,agent tuning (training only)
+S0050,WALL-E: World Alignment by NeuroSymbolic Learning improves World Model-based LLM Agents,2025,DOI:10.52202/085713-2192,exclude,E4,world-model alignment; single method (same work as S0189)
+S0051,Survey on Evaluation of LLM-based Agents,2025,arXiv:2503.16416,exclude,E1,survey
+S0052,WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration,2024,arXiv:2408.15978,unsure,I,MCTS planning web agent; may compare with ReAct/plan baselines
+S0053,Astra: A Multi-Agent System for GPU Kernel Performance Optimization,2025,arXiv:2509.07506,exclude,E4,GPU kernel multi-agent system
+S0054,Confidence Calibration and Reliability Assessment in Multi-Agent LLM Systems: A Focused Structured Review,2026,DOI:10.32628/ijsraiml2624110,exclude,E1,review
+S0055,Exploring Autonomous Agents: A Closer Look at Why They Fail When Completing Tasks,2025,arXiv:2508.13143,exclude,E4,failure analysis of agent frameworks; no planning-strategy comparison
+S0056,"A survey on LLM-based multi-agent systems: workflow, infrastructure, and challenges",2024,DOI:10.1007/s44336-024-00009-2,exclude,E1,survey
+S0057,"LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision, and the Road Ahead",2024,arXiv:2404.04834,exclude,E1,literature review
+S0058,Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation,2026,arXiv:2611.34907,exclude,E5,video generation
+S0059,Critique of Agent Model,2026,arXiv:2606.23991,exclude,E1,critique/position
+S0060,"PAN: A World Model for General, Actionable, and Long-Horizon World Simulation",2025,arXiv:2511.09057,exclude,E2,world model for embodied/video simulation
+S0061,How Much Skill Orchestration Can LLM Agents Compile Away? Execution-Grounded Specialization for Token-Efficient Skill Use,2026,arXiv:2611.10022,unsure,I,compiled skill plan vs per-step LLM orchestration; token efficiency
+S0062,Towards Reliable AI Data Scientists: Data Agents with Workflow Harnesses,2026,arXiv:2609.35255,exclude,E1,survey/taxonomy
+S0063,LLM-Based Agents for Tool Learning: A Survey,2025,DOI:10.1007/s41019-025-00296-9,exclude,E1,survey
+S0064,OfficeBench: Benchmarking Language Agents across Multiple Applications for Office Automation,2024,arXiv:2407.19056,exclude,E4,benchmark of LLMs
+S0065,From Question Answering to Task Completion: A Survey on Agent System and Harness Design,2026,arXiv:2606.20683,exclude,E1,survey
+S0066,Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale,2024,arXiv:2409.08264,exclude,E4,benchmark of OS agents
+S0067,"PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution",2026,arXiv:2611.36134,unsure,I,component-wise analysis shows planning component effect on long-horizon task success
+S0068,Where Does Harness-Optimization Value Live? Localized Gains and the Budget-Splitting Trap in Self-Evolving LLM Agents,2026,arXiv:2609.02889,exclude,E4,harness-slot optimisation; not planning strategies
+S0069,OctoTools: An Agentic Framework with Extensible Tools for Complex Reasoning,2025,arXiv:2502.11271,exclude,E4,tool framework vs other frameworks
+S0070,GTA: A Benchmark for General Tool Agents,2024,arXiv:2407.08713,exclude,E4,tool benchmark of LLMs
+S0071,Tree Search for Language Model Agents,2024,arXiv:2407.01476,include,I,inference-time tree search vs base agents; reports compute scaling
+S0072,m&m's: A Benchmark to Evaluate Tool-Use for multi-step multi-modal Tasks,2024,arXiv:2403.11085,include,I,"compares single-shot vs step-by-step planning, with/without feedback"
+S0073,ToolChain*: Efficient Action Space Navigation in Large Language Models with A* Search,2023,arXiv:2310.13227,unsure,I,A* planning vs ReAct/ToT-style baselines with efficiency
+S0074,Alphazero-like Tree-Search can Guide Large Language Model Decoding and Training,2023,arXiv:2309.17179,exclude,E3,learned value function tree search for decoding (training; reasoning tasks)
+S0075,Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe,2026,arXiv:2603.21972,exclude,E3,RL training recipe
+S0076,Towards Scalable Lightweight GUI Agents via Multi-role Orchestration,2026,arXiv:2604.13488,exclude,E3,training of lightweight GUI agents
+S0077,UI-Venus Technical Report: Building High-performance UI Agents with RFT,2025,arXiv:2508.10833,exclude,E3,RFT training
+S0078,LLM-Powered GUI Agents in Phone Automation: Surveying Progress and Prospects,2025,arXiv:2504.19838,exclude,E1,survey
+S0079,InfiGUI-R1: Advancing Multimodal GUI Agents from Reactive Actors to Deliberative Reasoners,2025,arXiv:2504.14239,exclude,E3,RL training
+S0080,Agent-Initiated Interaction in Phone UI Automation,2025,arXiv:2503.19537,exclude,E4,user-interaction task formulation
+S0081,Agent S: An Open Agentic Framework that Uses Computers Like a Human,2024,arXiv:2410.08164,unsure,I,experience-augmented hierarchical planning; may compare planning variants
+S0082,Mobile-Agent-v2: Mobile Device Operation Assistant with Effective Navigation via Multi-Agent Collaboration,2024,arXiv:2406.01014,unsure,I,planning agent vs single-agent architecture (mobile)
+S0083,Mobile-Agent: Autonomous Multi-Modal Mobile Device Agent with Visual Perception,2024,arXiv:2401.16158,exclude,E4,system description
+S0084,HyperMCTS: Hypergraph-Augmented MCTS for Long-Horizon LLM Agents,2026,arXiv:2609.33920,unsure,I,MCTS test-time scaling with search cost
+S0085,"Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core",2026,arXiv:2609.31937,exclude,E4,verification architecture pilot; no planning comparison
+S0086,ProPlay: Procedural World Models for Self-Evolving LLM Agents,2026,arXiv:2606.12780,exclude,E4,procedural world model; single method
+S0087,Lost in the Grid: Where Multimodal LLMs Fail Between Seeing and Planning,2026,arXiv:2611.34152,exclude,E4,perception vs planning diagnostic on grid puzzles; no agent strategy comparison
+S0088,Solving a Million-Step LLM Task with Zero Errors,2025,arXiv:2511.09030,include,I,extreme decomposition + voting; reliability over a million steps
+S0089,lmgame-Bench: How Good are LLMs at Playing Games?,2025,arXiv:2505.15146,exclude,E4,game benchmark with scaffolds
+S0090,DynaDrive-Bench: Evaluating LLM Driving Agents on User Experience in a Dynamic City,2026,arXiv:2611.39889,unsure,I,static plans vs simulate-before-acting in a dynamic travel/driving day
+S0091,Harness Evolution Hits a Ceiling: When Weight Training Should Begin,2026,arXiv:2610.11655,exclude,E4,harness evolution vs weight training
+S0092,Adaptive Consistency Graph for Long-Horizon Agents,2026,arXiv:2609.32754,exclude,E4,context method; single method
+S0093,"LLM Parkinsonism: Executive-Control Failure, Token-Inefficient Persistence, and an Uncertainty-Aware Global Executive Control Architecture for Autonomous Language-Model Agents",2026,arXiv:2609.30662,exclude,E4,executive-control architecture; single method
+S0094,AlgoWorlds: Benchmarking Tool Use for Global Optimization in Algorithmic Worlds,2026,arXiv:2608.29397,exclude,E4,tool-use optimisation benchmark
+S0095,JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution,2026,arXiv:2608.25593,exclude,E3,trained harness generator
+S0096,OmniaBench: Benchmarking General AI Agents Across Diverse Scenarios,2026,arXiv:2607.14989,exclude,E4,agent benchmark
+S0097,Benchmarking Open-Ended Multi-Agent Coordination in Language Agents,2026,arXiv:2606.08340,exclude,E4,multi-agent coordination benchmark
+S0098,Self-Evolving Multi-Agent Framework for Efficient Decision Making in Real-Time Strategy Scenarios,2026,arXiv:2603.23875,exclude,E4,RTS multi-agent framework; single method
+S0099,The Evolution of Tool Use in LLM Agents: From Single-Tool Call to Multi-Tool Orchestration,2026,arXiv:2603.22862,exclude,E1,review
+S0100,TimeArena: Shaping Efficient Multitasking Language Agents in a Time-Aware Simulation,2024,arXiv:2402.05733,exclude,E4,time-aware environment benchmark
+S0101,From Impasse to Adaptation: An Integrated LLM Supporting Meta-Cognition in a Cognitive Architecture,2026,DOI:10.1609/aaaiss.v10i1.43399,exclude,E4,cognitive-architecture proof of concept
+S0102,MCP-Cosmos: World Model-Augmented Agents for Complex Task Execution in MCP Environments,2026,arXiv:2605.09131,unsure,I,ReAct vs SPIRAL with/without world-model lookahead on MCP-Bench
+S0103,Formal-LLM: Integrating Formal Language and Natural Language for Controllable LLM-based Agents,2024,arXiv:2402.00798,unsure,I,automaton-constrained plan generation; may compare planning variants
+S0104,"Reason for Future, Act for Now: A Principled Framework for Autonomous LLM Agents with Provable Sample Efficiency",2023,arXiv:2309.17382,unsure,I,reason-for-future/act-for-now planner vs ReAct-style agents
+S0105,Tools as Continuous Flow for Evolving Agentic Reasoning,2026,arXiv:2605.07339,exclude,E3,flow-matching trained tool-chain generator
+S0106,Async-RBench: Benchmarking Asynchronous Task Execution in LLM Agents,2026,arXiv:2610.32429,exclude,E4,asynchronous execution benchmark
+S0107,HaReCAP: Habitual-action Grounding for Recursive Large Language Model Agents,2026,arXiv:2608.16447,unsure,I,hierarchical recursive planning extension; LLM calls/tokens vs ReCAP
+S0108,Online Monitoring and Corrective Steering of Programming Agents,2026,arXiv:2608.06701,exclude,E4,monitor/advisor vs base agent only
+S0109,Multi2: Hierarchical Multi-Agent Decision-Making with LLM-Based Agents in Interactive Environments,2026,arXiv:2606.03698,exclude,E3,SFT + RL hierarchical agent
+S0110,From Table to Cell: Attention for Better Reasoning with TABALIGN,2026,arXiv:2605.14465,exclude,E4,table reasoning method
+S0111,Rethinking Agentic Reinforcement Learning In Large Language Models,2026,arXiv:2604.27859,exclude,E1,survey/position
+S0112,Can LLMs Perceive Time? An Empirical Investigation,2026,arXiv:2604.00010,exclude,E5,"time estimation, not planning"
+S0113,Discovering Temporal Structure: An Overview of Hierarchical Reinforcement Learning,2025,arXiv:2506.14045,exclude,E1,overview
+S0114,Enabling Intelligent Interactions between an Agent and an LLM: A Reinforcement Learning Approach,2023,arXiv:2306.03604,unsure,I,"learned when-to-query-LLM-planner vs fixed querying; cost (RL, gridworld)"
+S0115,ShortcutsBench: A Large-Scale Real-world Benchmark for API-based Agents,2024,arXiv:2407.00132,exclude,E4,API agent benchmark
+S0116,Bridging the Agent-World Gap: Text World Models for LLM-based Agents,2026,arXiv:2606.09032,exclude,E1,review
+S0117,A Methodology for Selecting and Composing Runtime Architecture Patterns for Production LLM Agents,2026,arXiv:2605.20173,exclude,E1,methodology/position
+S0118,HyperAgent: Generalist Software Engineering Agents to Solve Coding Tasks at Scale,2024,arXiv:2409.16299,exclude,E4,multi-agent SE system
+S0119,LLMArena: Assessing Capabilities of Large Language Models in Dynamic Multi-Agent Environments,2024,arXiv:2402.16499,exclude,E4,benchmark of LLMs
+S0120,Bridging Values and Behavior: A Hierarchical Framework for Proactive Embodied Agents,2026,arXiv:2604.27699,exclude,E2,embodied value planner with PDDL
+S0121,A Neuro-Symbolic Framework for Physically Constrained Scheduling of Accelerated Weathering Tests,2026,DOI:10.1109/ICSP69961.2026.11540950,exclude,E5,scheduling of weathering tests
+S0122,Ghost in the Minecraft: Generally Capable Agents for Open-World Environments via Large Language Models with Text-based Knowledge and Memory,2023,arXiv:2305.17144,exclude,E4,Minecraft framework; single method
+S0123,SecChain: Operationalizing Security Guidelines for Multi-agent Smart Contract Generation,2026,DOI:10.1145/3832783.3837480,exclude,E4,smart-contract generation framework
+S0124,KGMACG: Knowledge-Guided Multi-Agent Orchestration for Scalable Application-Level Code Generation,2026,DOI:10.1145/3842390,exclude,E4,code-generation framework
+S0125,MARS: Multi-Specialist LLM Relay System for Competitive Programming,2026,arXiv:2608.23918,exclude,E4,competitive-programming framework
+S0126,From Helpful to Trustworthy: LLM Agents for Pair Programming,2026,arXiv:2604.10300,exclude,E1,doctoral proposal
+S0127,Knowledge-Guided Multi-Agent Framework for Application-Level Software Code Generation,2025,arXiv:2510.19868,exclude,E1,vision paper
+S0128,Code Reasoning for Software Engineering Tasks: A Survey and A Call to Action,2025,arXiv:2506.13932,exclude,E1,survey
+S0129,MemFlow: Intent-Driven Memory Orchestration for Small Language Model Agents,2026,arXiv:2605.03312,exclude,E4,memory orchestration
+S0130,Constraints-of-Thought: A Framework for Constrained Reasoning in Language-Model-Guided Search,2025,arXiv:2510.08992,unsure,I,constrained MCTS vs CoT/ToT on multi-step planning domains
+S0131,Agentic Knowledgeable Self-awareness,2025,arXiv:2504.03553,exclude,E3,data-centric training
+S0132,"RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents",2026,arXiv:2612.01860,include,I,plan upfront + selective rectification vs iterative execution; cost
+S0133,GeoFaham: Domain-Specialized Multi-Agent Geospatial Analytics for Disaster Response,2026,arXiv:2611.04977,exclude,E4,geospatial multi-agent system
+S0134,SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs,2026,arXiv:2610.31062,exclude,E5,policy compilation/guardrails
+S0135,Recursive Video In-Context Learning for Agentic Robot,2026,arXiv:2610.06843,exclude,E2,robot VLA orchestration
+S0136,"Pay for the Fault, Not the Flow: Label-Free In-Flow Multi-Agent Workflow Optimization",2026,arXiv:2610.01017,exclude,E4,workflow optimisation
+S0137,Component Replacement in LLM Agents: A Critical Scoping Review of Task Benefit and Attribution,2026,arXiv:2609.39989,exclude,E1,scoping review
+S0138,Procedural Graphs: Self-Evolving Execution Structures for LLM Agents,2026,arXiv:2609.09153,exclude,E4,procedural graph vs memory baselines
+S0139,Agentic AI for Complex Task Execution: A Systematic Review of LLM-Based Agentic AI Architectures,2026,DOI:10.1109/EECSI71504.2026.11801507,exclude,E1,systematic review
+S0140,A MARL Centered Reference Architecture for Large Language Model Augmentation in Smart Manufacturing,2026,arXiv:2608.07148,exclude,E1,reference architecture/survey
+S0141,Structured LLM Reasoning for Zero-Shot Human-Robot Coordination Under Hidden Goals,2026,arXiv:2608.04309,exclude,E2,human-robot coordination
+S0142,AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments,2026,arXiv:2607.05174,exclude,E4,benchmark
+S0143,UAM-MARL: Uncertainty-Aware Modality-Enhanced Multi-Agent Reinforcement Learning with LLM-Guided Graph Policies,2026,DOI:10.65109/FHAS5003,exclude,E2,embodied MARL
+S0144,Complexity Aware Recursive Decomposition for Math Reasoning,2025,DOI:10.1145/3788731.3788750,exclude,E4,math reasoning decomposition; not agent tasks
+S0145,Reflecting with Two Voices: A Co-Adaptive Dual-Strategy Framework for LLM-Based Agent Decision Making,2025,arXiv:2512.08366,unsure,I,holistic plan + local policy with replanning vs baselines (ALFWorld)
+S0146,Experts are all you need: A Composable Framework for Large Language Model Inference,2025,arXiv:2511.22955,exclude,E4,composable inference framework
+S0147,Self-Organizing Agent Network for LLM-based Workflow Automation,2025,arXiv:2508.13732,exclude,E4,workflow orchestration method
+S0148,TURA: Tool-Augmented Unified Retrieval Agent for AI Search,2025,arXiv:2508.04604,exclude,E4,AI search agent
+S0149,"The Future is Agentic: Definitions, Perspectives, and Open Challenges of Multi-Agent Recommender Systems",2025,arXiv:2507.02097,exclude,E1,perspective
+S0150,Evaluating LLM-based Agents for Multi-turn Conversations: A Survey,2025,arXiv:2503.22458,exclude,E1,survey
+S0151,The Lighthouse of Language: Enhancing LLM Agents via Critique-Guided Improvement,2025,arXiv:2503.16024,exclude,E3,trained critic/actor
+S0152,Navigating Motion Agents in Dynamic and Cluttered Environments through LLM Reasoning,2025,arXiv:2503.07323,exclude,E2,motion/path planning
+S0153,ATLaS: Agent Tuning via Learning Critical Steps,2025,arXiv:2503.02197,exclude,E3,agent tuning
+S0154,Flow: Modularized Agentic Workflow Automation,2025,arXiv:2501.07834,unsure,I,dynamic workflow refinement (replanning) vs static frameworks
+S0155,DFlow: Diverse Dialogue Flow Simulation with Large Language Models,2024,arXiv:2410.14853,exclude,E5,dialogue data synthesis
+S0156,ReDel: A Toolkit for LLM-Powered Recursive Multi-Agent Systems,2024,arXiv:2408.02248,exclude,E4,toolkit/system description
+S0157,Search Swarm: Multiagent Large Language Models Framework for E-commerce Product Search,2024,DOI:10.24963/ijcai.2024/1263,exclude,E4,multi-agent search vs ReAct/Reflexion; single method
+S0158,Leveraging Large Language Model for Heterogeneous Ad Hoc Teamwork Collaboration,2024,arXiv:2406.12224,exclude,E2,multi-robot teamwork
+S0159,Devil's Advocate: Anticipatory Reflection for LLM Agents,2024,arXiv:2405.16334,unsure,I,plan + anticipatory reflection/backtracking vs baselines on WebArena
+S0160,Creative Agents: Empowering Agents with Imagination for Creative Tasks,2023,arXiv:2312.02519,exclude,E2,embodied creative agents
+S0161,InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback,2023,arXiv:2306.14898,include,I,benchmark evaluates ReAct vs Plan&Solve
+S0162,Decomposed Prompting: A Modular Approach for Solving Complex Tasks,2022,arXiv:2210.02406,unsure,I,decomposed prompting vs CoT on multi-step tasks
+S0163,"Agentic Systems in Radiology: Design, Applications, Evaluation, and Challenges",2025,arXiv:2510.09404,exclude,E1,review
+S0164,Controlling Large Language Model-Based Agents for Large-Scale Decision-Making: An Actor-Critic Approach,2023,arXiv:2311.13884,exclude,E4,actor-critic multi-agent; single method
+S0165,A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents,2026,arXiv:2611.39550,exclude,E3,RL fine-tuning
+S0166,A Comprehensive Study of Implementation Bugs in Multi-modal Agents,2026,arXiv:2607.04974,exclude,E5,bug study
+S0167,Generative agents in crowd simulation: a cognitive approach with Large Language Models,2026,DOI:10.14311/app.2026.57.0263,exclude,E5,crowd simulation
+S0168,"A Comprehensive Survey on Agent Skills: Taxonomy, Techniques, and Applications",2026,arXiv:2605.07358,exclude,E1,survey
+S0169,GraSP: Graph-Structured Skill Compositions for LLM Agents,2026,arXiv:2604.17870,unsure,I,compiled skill graph with local repair vs replanning baselines
+S0170,AgentWebBench: Benchmarking Multi-Agent Coordination in Agentic Web,2026,arXiv:2604.10938,exclude,E4,"coordination strategies, not planning"
+S0171,A Subgoal-driven Framework for Improving Long-Horizon LLM Agents,2026,arXiv:2603.19685,unsure,I,online subgoal planning for long-horizon web agents (plus RL)
+S0172,Why Cognitive Robotics Matters: Lessons from OntoAgent and LLM Deployment in HARMONIC for Safety-Critical Robot Teaming,2026,arXiv:2603.26730,exclude,E2,robotics
+S0173,Requesting Expert Reasoning: Augmenting LLM Agents with Learned Collaborative Intervention,2026,arXiv:2602.22546,exclude,E4,human-feedback module; single method
+S0174,SoK: Agentic Skills - Beyond Tool Use in LLM Agents,2026,arXiv:2602.20867,exclude,E1,SoK
+S0175,LUMINA: Long-horizon Understanding for Multi-turn Interactive Agents,2026,arXiv:2601.16649,include,I,oracle planning vs other oracles across tunable task complexity
+S0176,Improving the Efficiency of Collaboration Between Humans and Embodied AI Agents in 3D Virtual Environments,2026,DOI:10.3390/app16021135,unsure,I,graph planning vs plan-centric/reactive trade-off (Minecraft)
+S0177,CTHA: Constrained Temporal Hierarchical Architecture for Stable Multi-Agent LLM Systems,2026,arXiv:2601.10738,exclude,E4,architecture stability method
+S0178,From Prompts to Pavement: LMMs-Based Agentic Behavior-Tree Generation Framework for Autonomous Vehicles,2025,arXiv:2601.12358,exclude,E2,autonomous vehicles
+S0179,A General Review of Large Language Model Agents in Game Applications,2025,DOI:10.1145/3783862.3783876,exclude,E1,review
+S0180,"Empowering Real-World: A Survey on the Technology, Practice, and Evaluation of LLM-driven Industry Agents",2025,arXiv:2510.17491,exclude,E1,survey
+S0181,SAG-Agent: Enabling Long-Horizon Reasoning in Strategy Games via Dynamic Knowledge Graphs,2025,arXiv:2510.15259,exclude,E4,GUI knowledge-graph agent
+S0182,Information Seeking for Robust Decision Making under Partial Observability,2025,arXiv:2510.01531,unsure,I,planning + information seeking vs LLM planning agents
+S0183,From language to action: a review of large language models as autonomous agents and tool users,2025,arXiv:2508.17281,exclude,E1,review
+S0184,A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents,2025,arXiv:2506.23844,exclude,E1,survey
+S0185,BAR: A Backward Reasoning based Agent for Complex Minecraft Tasks,2025,arXiv:2505.14079,unsure,I,backward vs forward reasoning planning (Minecraft)
+S0186,Reasoning Capabilities of Large Language Models on Dynamic Tasks,2025,arXiv:2505.10543,include,I,"compares self-reflection, heuristic mutation and planning prompting across model sizes"
+S0187,UAV-VLN: End-to-End Vision Language guided Navigation for UAVs,2025,arXiv:2504.21432,exclude,E2,UAV navigation
+S0188,"Generative AI in Embodied Systems: System-Level Analysis of Performance, Efficiency and Scalability",2025,arXiv:2504.18945,exclude,E2,embodied systems profiling
+S0189,WALL-E 2.0: World Alignment by NeuroSymbolic Learning improves World Model-based LLM Agents,2025,arXiv:2504.15785,exclude,E4,world-model alignment; single method (same work as S0050)
+S0190,SynWorld: Virtual Scenario Synthesis for Agentic Action Knowledge Refinement,2025,arXiv:2504.03561,exclude,E4,action-knowledge refinement
+S0191,ReCA: Integrated Acceleration for Real-Time and Efficient Cooperative Embodied Autonomous Agents,2025,DOI:10.1145/3676641.3716016,exclude,E2,embodied acceleration
+S0192,VIPER: Visual Perception and Explainable Reasoning for Sequential Decision-Making,2025,arXiv:2503.15108,exclude,E3,BC + RL fine-tuning
+S0193,Unified Mind Model: Reimagining Autonomous Agents in the LLM Era,2025,arXiv:2503.03459,exclude,E4,theoretical cognitive architecture
+S0194,Enhancing Recommendation Explanations through User-Centric Refinement,2025,arXiv:2502.11721,exclude,E5,recommendation explanations
+S0195,EvolvingAgent: Curriculum Self-evolving Agent with Continual World Model for Long-Horizon Tasks,2025,arXiv:2502.05907,exclude,E4,self-evolving embodied agent; single method
+S0196,MINDSTORES: Memory-Informed Neural Decision Synthesis for Task-Oriented Reinforcement in Embodied Systems,2025,arXiv:2501.19318,exclude,E4,experience-augmented planner; single method
+S0197,EscapeBench: Towards Advancing Creative Intelligence of Language Model Agents,2024,arXiv:2412.13549,exclude,E4,benchmark
+S0198,Mr.Steve: Instruction-Following Agents in Minecraft with What-Where-When Memory,2024,arXiv:2411.06736,exclude,E2,low-level controller
+S0199,SceneGenAgent: Precise Industrial Scene Generation with Coding Agent,2024,arXiv:2410.21909,exclude,E4,scene generation agent
+S0200,Agents Thinking Fast and Slow: A Talker-Reasoner Architecture,2024,arXiv:2410.08328,exclude,E4,talker-reasoner architecture
+S0201,SEAL: SEmantic-Augmented Imitation Learning via Language Model,2024,arXiv:2410.02231,exclude,E3,imitation learning
+S0202,Can VLMs Play Action Role-Playing Games? Take Black Myth Wukong as a Study Case,2024,arXiv:2409.12889,exclude,E4,VLM game agent
+S0203,Hackphyr: A Local Fine-Tuned LLM Agent for Network Security Environments,2024,arXiv:2409.11276,exclude,E3,fine-tuned agent
+S0204,Optimus-1: Hybrid Multimodal Memory Empowered Agents Excel in Long-Horizon Tasks,2024,arXiv:2408.03615,exclude,E4,memory module
+S0205,Grounding Open-Domain Knowledge from LLMs to Real-World Reinforcement Learning Tasks: A Survey,2024,DOI:10.24963/ijcai.2024/1198,exclude,E1,survey
+S0206,A Survey of Useful LLM Evaluation,2024,arXiv:2406.00936,exclude,E1,survey
+S0207,STRIDE: A Tool-Assisted LLM Agent Framework for Strategic and Interactive Decision-Making,2024,arXiv:2405.16376,exclude,E4,tool-assisted framework
+S0208,A Survey on Vision--Language--Action Models for Embodied AI,2024,arXiv:2405.14093,exclude,E1,survey
+S0209,AgentKit: Structured LLM Reasoning with Dynamic Graphs,2024,arXiv:2404.11483,exclude,E4,prompting framework
+S0210,Hierarchical Auto-Organizing System for Open-Ended Multi-Agent Navigation,2024,arXiv:2403.08282,exclude,E4,multi-agent navigation
+S0211,OPEx: A Component-Wise Analysis of LLM-Centric Agents in Embodied Instruction Following,2024,arXiv:2403.03017,exclude,E2,embodied instruction following
+S0212,Playing NetHack with LLMs: Potential & Limitations as Zero-Shot Agents,2024,arXiv:2403.00690,exclude,E4,NetHack agent
+S0213,RL-GPT: Integrating Reinforcement Learning and Code-as-policy,2024,arXiv:2402.19299,exclude,E3,RL + code-as-policy
+S0214,DoraemonGPT: Toward Understanding Dynamic Scenes with Large Language Models,2024,arXiv:2401.08392,exclude,E4,video agent
+S0215,MP5: A Multi-modal Open-ended Embodied System in Minecraft via Active Perception,2023,arXiv:2312.07472,exclude,E2,embodied Minecraft system
+S0216,Building Open-Ended Embodied Agent via Language-Policy Bidirectional Adaptation,2023,arXiv:2401.00006,exclude,E3,co-training
+S0217,ThinkBot: Embodied Instruction Following with Thought Chain Reasoning,2023,arXiv:2312.07062,exclude,E2,embodied instruction following
+S0218,Towards Responsible Generative AI: A Reference Architecture for Designing Foundation Model Based Agents,2023,arXiv:2311.13148,exclude,E1,reference architecture
+S0219,An Embodied Generalist Agent in 3D World,2023,arXiv:2311.12871,exclude,E2,3D embodied agent
+S0220,Open-Ended Instructable Embodied Agents with Memory-Augmented Large Language Models,2023,arXiv:2310.15127,exclude,E2,embodied robot agent
+S0221,Steve-Eye: Equipping LLM-based Embodied Agents with Visual Perception in Open Worlds,2023,arXiv:2310.13255,exclude,E3,trained multimodal model
+S0222,Theory of Mind for Multi-Agent Collaboration via Large Language Models,2023,arXiv:2310.10701,exclude,E4,ToM evaluation vs MARL
+S0223,LLMs Killed the Script Kiddie: How Agents Supported by Large Language Models Change the Landscape of Network Threat Testing,2023,arXiv:2310.06936,exclude,E4,cyber campaign prompting exploration
+S0224,Suspicion-Agent: Playing Imperfect Information Games with Theory of Mind Aware GPT-4,2023,arXiv:2309.17277,exclude,E4,game agent
+S0225,MindAgent: Emergent Gaming Interaction,2023,arXiv:2309.09971,exclude,E4,gaming infrastructure
+S0226,Out of the Cage: How Stochastic Parrots Win in Cyber Security Environments,2023,arXiv:2308.12086,exclude,E4,cyber agents
+S0227,Building Cooperative Embodied Agents Modularly with Large Language Models,2023,arXiv:2307.02485,exclude,E2,embodied cooperation
+S0228,Augmenting Autotelic Agents with Large Language Models,2023,arXiv:2305.12487,exclude,E4,autotelic agents
+S0229,Language Models Meet World Models: Embodied Experiences Enhance Language Models,2023,arXiv:2305.10626,exclude,E3,fine-tuning
+S0230,MoEC: A Memory-Routed Mixture-of-Experts Controller for Adaptive Minecraft Control,2026,DOI:10.18653/v1/2026.acl-long.1027,exclude,E2,low-level controller
+S0231,CONSENSAGENT: Towards Efficient and Effective Consensus in Multi-Agent LLM Interactions Through Sycophancy Mitigation,2025,DOI:10.18653/v1/2025.findings-acl.1141,exclude,E5,multi-agent debate
+S0232,Memento 3: Model-Based Recursive Self-Improvement through Reflective Rulebooks,2026,arXiv:2610.11794,exclude,E4,world-model rulebook
+S0233,Agent Behavior as Code: Efficient and Robust LLM Agents with Programmatic Specifications,2026,arXiv:2610.04824,unsure,I,programmatic plan spec vs per-step FM agent; cost/robustness
+S0234,Solvita: Enhancing Large Language Models for Competitive Programming via Agentic Evolution,2026,arXiv:2605.15301,exclude,E4,competitive programming
+S0235,"Designing LLM-based Multi-Agent Systems for Software Engineering Tasks: Quality Attributes, Design Patterns and Rationale",2025,arXiv:2511.08475,exclude,E1,design-pattern study of literature
+S0236,An Agent-based Evaluation Framework for Complex Code Generation,2025,arXiv:2504.13472,exclude,E5,code evaluation
+S0237,Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search,2024,arXiv:2405.15383,exclude,E4,code world models
+S0238,Human-on-the-Loop Orchestration for AI-Assisted Legal Discovery,2026,arXiv:2606.19812,exclude,E4,legal verification architecture
+S0239,Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents,2023,arXiv:2309.09919,exclude,E2,robot safety constraints
+S0240,AgentSims: An Open-Source Sandbox for Large Language Model Evaluation,2023,arXiv:2308.04026,exclude,E4,sandbox
+S0241,A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation,2026,DOI:10.1109/ACCESS.2026.3741894,exclude,E5,recommendation
+S0242,MLEvolve: A Self-Evolving Framework for Automated Machine Learning Algorithm Discovery,2026,arXiv:2606.06473,exclude,E4,ML discovery
+S0243,AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML,2024,arXiv:2410.02958,exclude,E4,AutoML
+S0244,DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning,2024,arXiv:2402.17453,exclude,E4,data science agent
+S0245,Towards a Science of Scaling Agent Systems,2025,arXiv:2512.08296,unsure,I,single vs multi-agent architectures at standardised compute
+S0246,Magentic-UI: Towards Human-in-the-loop Agentic Systems,2025,arXiv:2507.22358,exclude,E4,human-in-the-loop interface
+S0247,Systematic Capability Benchmarking of Frontier Large Language Models for Offensive Cyber Tasks,2026,arXiv:2604.17159,exclude,E4,cyber benchmark
+S0248,CRAKEN: Cybersecurity LLM Agent with Knowledge-Based Execution,2025,arXiv:2505.17107,exclude,E4,cyber agent
+S0249,Teams of LLM Agents can Exploit Zero-Day Vulnerabilities,2024,arXiv:2406.01637,unsure,I,hierarchical planning agent + subagents vs single agent
+S0250,Biomni: A General-Purpose Biomedical AI Agent,2025,DOI:10.1101/2025.05.30.656746,exclude,E4,biomedical agent
+S0251,BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology,2025,arXiv:2503.00096,exclude,E4,benchmark
+S0252,BioMaster: Multi-agent System for Automated Bioinformatics Analysis Workflow,2025,DOI:10.1101/2025.01.23.634608,exclude,E4,bioinformatics MAS
+S0253,CellAgent: An LLM-driven Multi-Agent Framework for Automated Single-cell Data Analysis,2024,arXiv:2407.09811,exclude,E4,single-cell MAS
+S0254,Automated Bioinformatics Analysis via AutoBA,2023,arXiv:2309.03242,exclude,E4,bioinformatics agent

@@ -1,0 +1,135 @@
+{
+  "NATURAL PLAN": [
+    {
+      "title": "NATURAL PLAN: Benchmarking LLMs on Natural Language Planning",
+      "arxiv": "2406.04520",
+      "year": 2024,
+      "in_db": false,
+      "in_window": true,
+      "concept": false,
+      "concept_strict": false,
+      "A": true,
+      "B_ta": true,
+      "C": false,
+      "has_abstract": true,
+      "rid_new": "",
+      "n_seeds": 1,
+      "via": [
+        "R0735:B"
+      ]
+    }
+  ],
+  "To CoT or not to CoT": [],
+  "AgencyBench": [],
+  "ReAct": [
+    {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "arxiv": "2210.03629",
+      "year": 2022,
+      "in_db": false,
+      "in_window": true,
+      "concept": false,
+      "concept_strict": false,
+      "A": true,
+      "B_ta": true,
+      "C": false,
+      "has_abstract": true,
+      "rid_new": "",
+      "n_seeds": 42,
+      "via": [
+        "R0009:B",
+        "R0012:B",
+        "R0026:B",
+        "R0028:B",
+        "R0035:B",
+        "R0048:B",
+        "R0049:B",
+        "R0066:B",
+        "R0108:B",
+        "R0133:B",
+        "R0145:B",
+        "R0157:B",
+        "R0158:B",
+        "R0163:B",
+        "R0219:B",
+        "R0220:B",
+        "R0261:B",
+        "R0297:B",
+        "R0298:B",
+        "R0308:B",
+        "R0310:B",
+        "R0336:B",
+        "R0348:B",
+        "R0379:B",
+        "R0398:B",
+        "R0427:B",
+        "R0433:B",
+        "R0487:B",
+        "R0506:B",
+        "R0573:B",
+        "R0589:B",
+        "R0735:B",
+        "R0820:B",
+        "R0863:B",
+        "R0908:B",
+        "R0984:B",
+        "R1067:B",
+        "R1100:B",
+        "R1110:B",
+        "R1166:B",
+        "R1239:B",
+        "R1336:B"
+      ]
+    }
+  ],
+  "ReflAct": [
+    {
+      "title": "ReflAct: World-Grounded Decision Making in LLM Agents via Goal-State Reflection",
+      "arxiv": "2505.15182",
+      "year": 2025,
+      "in_db": false,
+      "in_window": true,
+      "concept": true,
+      "concept_strict": false,
+      "A": true,
+      "B_ta": true,
+      "C": true,
+      "has_abstract": true,
+      "rid_new": "S0006",
+      "n_seeds": 5,
+      "via": [
+        "R0028:B",
+        "R0066:B",
+        "R0108:B",
+        "R0157:B",
+        "R0908:B"
+      ]
+    }
+  ],
+  "tau-bench": [
+    {
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "arxiv": "2406.12045",
+      "year": 2024,
+      "in_db": false,
+      "in_window": true,
+      "concept": false,
+      "concept_strict": false,
+      "A": false,
+      "B_ta": false,
+      "C": true,
+      "has_abstract": true,
+      "rid_new": "",
+      "n_seeds": 7,
+      "via": [
+        "R0026:B",
+        "R0163:B",
+        "R0261:B",
+        "R0297:B",
+        "R0358:B",
+        "R0398:B",
+        "R1166:B"
+      ]
+    }
+  ]
+}

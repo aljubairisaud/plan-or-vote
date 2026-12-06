@@ -1,0 +1,26 @@
+TITLE/ABSTRACT SCREENING CRITERIA (PRISMA systematic review, fixed 23 Nov 2026)
+
+Review question: how do empirical studies compare planning strategies (direct acting/ReAct, plan-then-act,
+replanning, hierarchical decomposition, learned when-to-plan) for LLM agents on long multi-step tasks, and under
+what resource conditions (compute, sampling, reliability, task length) does planning help?
+
+INCLUDE only if likely all hold:
+ I1 an LLM is the agent or planner;
+ I2 empirical results are reported;
+ I3 compares >=2 planning strategies, OR reports how compute/sampling/reliability/horizon changes a planning
+    result (benchmarks that report several planning strategies count);
+ I4 multi-step tasks in language / web / tool / travel / calendar / software / game / text-environment settings.
+
+EXCLUDE codes:
+ E1 survey, position paper, editorial
+ E2 robotics / embodied control / motion or path planning, or non-LLM planners only
+ E3 training method only (RL / fine-tuning) with no inference-time strategy comparison
+ E4 no planning-strategy comparison (one new method vs baselines, demo, system description)
+ E5 not about planning (other meaning of 'planning', e.g. urban/financial/treatment planning)
+
+"unsure" = abstract does not let you decide (e.g. a new planning method that may be compared with
+plan-then-act / ReAct variants). Between include and unsure, be inclusive. Clear excludes: be decisive.
+
+OUTPUT: CSV with header  rid,decision,code
+ decision in {include, exclude, unsure}; code = I for include/unsure, E1..E5 for exclude.
+ Exactly one line per record, every RID in the batch.

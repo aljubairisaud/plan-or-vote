@@ -1,0 +1,21 @@
+{
+ "protocol_sha256": "8e1a8d2b96b6201eef8f718840063cc5cf1bdb69e5fa7d7e5ec0f9066d101300",
+ "config_version": "r7-config-v2",
+ "prespec": "R7_PRESPEC v1.0",
+ "manifest": "np-cal-full-v1",
+ "n_tasks": 1000,
+ "subset": null,
+ "arms": [
+  "B",
+  "C",
+  "D",
+  "V",
+  "T0",
+  "S5",
+  "Bb"
+ ],
+ "backend": "batch",
+ "model": "gpt-4o-mini-2024-07-18",
+ "prompts_r7_sha256": "9dc06e7ba07f7d049e10c7873b505c07a26d943ed606ce25275248822b53d2d4",
+ "recorded": "2026-12-04T13:31:12+00:00"
+}

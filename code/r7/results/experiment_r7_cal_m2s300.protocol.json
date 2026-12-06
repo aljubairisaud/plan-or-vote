@@ -1,0 +1,19 @@
+{
+ "protocol_sha256": "df6dc0c869a905dd8d89bf8c4ea800a6124ca9492e75cb0bc1a52db8f93e930b",
+ "config_version": "r7-config-v2",
+ "prespec": "R7_PRESPEC v1.0",
+ "manifest": "np-cal-full-v1",
+ "n_tasks": 300,
+ "subset": "r7/qwen_subset300.json",
+ "arms": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "V"
+ ],
+ "backend": "qwen",
+ "model": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+ "prompts_r7_sha256": "9dc06e7ba07f7d049e10c7873b505c07a26d943ed606ce25275248822b53d2d4",
+ "recorded": "2026-12-04T14:23:15+00:00"
+}

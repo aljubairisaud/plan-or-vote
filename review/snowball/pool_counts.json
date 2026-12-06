@@ -1,0 +1,16 @@
+{
+  "seeds": 70,
+  "seeds_resolved": 70,
+  "seed_lookups_not_found": [],
+  "reference_rows": 2833,
+  "citation_rows": 1358,
+  "rows_total": 4191,
+  "unique_candidates": 3311,
+  "already_in_records": 204,
+  "new_after_dedup": 3107,
+  "no_year": 489,
+  "new_in_window": 2233,
+  "in_window_missing_abstract": 172,
+  "pass_concept_filter": 254,
+  "pass_concept_filter_strict_B_in_title": 4
+}

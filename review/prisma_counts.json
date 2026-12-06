@@ -1,0 +1,170 @@
+{
+  "identified": {
+    "arxiv": 868,
+    "semantic_scholar": 1318,
+    "ieee": 268
+  },
+  "identified_total": 2454,
+  "duplicates_removed": 1064,
+  "unique_records": 1390,
+  "title_abstract_screening": {
+    "screened_by_both": 1390,
+    "only_A": 0,
+    "only_B": 0,
+    "to_fulltext": 356,
+    "excluded_title_abstract": 1034,
+    "exclusion_codes": {
+      "E1": 42,
+      "E2": 359,
+      "E3": 71,
+      "E4": 312,
+      "E5": 250
+    },
+    "kappa_keep_vs_exclude": 0.897,
+    "agreement_keep_vs_exclude": 0.963,
+    "kappa_3way": 0.856,
+    "agreement_3way": 0.945
+  },
+  "fulltext_ai_readers": {
+    "assessed_by_both": 297,
+    "only_A": 0,
+    "only_B": 0,
+    "both_include": 200,
+    "both_exclude": 64,
+    "disagree": 33,
+    "kappa": 0.72,
+    "agreement": 0.889,
+    "exclusion_codes_both_exclude": {
+      "E2": 10,
+      "E4": 42,
+      "E5": 11,
+      "E6": 1
+    },
+    "author_check_rows": 239,
+    "agreed_exclude_sample": 6
+  },
+  "included": {
+    "included": 209,
+    "duplicates_at_fulltext": 9,
+    "core_set": 70,
+    "core_rule": "(C or R) and Qtotal>=6",
+    "C": 45,
+    "R": 76,
+    "H": 114,
+    "Q_means": {
+      "Q1": 1.2,
+      "Q2": 0.75,
+      "Q3": 0.64,
+      "Q4": 1.42,
+      "Q5": 0.58,
+      "Q6": 0.87
+    },
+    "planning_helps_all": {
+      "yes": 133,
+      "depends": 34,
+      "mixed": 30,
+      "no": 12
+    },
+    "planning_helps_core": {
+      "yes": 45,
+      "depends": 15,
+      "mixed": 9,
+      "no": 1
+    },
+    "year": {
+      "2022": 1,
+      "2023": 12,
+      "2024": 34,
+      "2025": 65,
+      "2026": 97
+    }
+  },
+  "snowball": {
+    "date": "2026-12-04",
+    "rounds": 1,
+    "source": "Semantic Scholar Graph API references+citations",
+    "seeds": 70,
+    "seeds_resolved": 70,
+    "reference_rows": 2833,
+    "citation_rows": 1358,
+    "unique_candidates": 3311,
+    "already_in_records": 204,
+    "new_after_dedup": 3107,
+    "new_in_window_2021plus": 2233,
+    "pass_concept_filter": 254,
+    "pass_concept_filter_strict_B_in_title": 4,
+    "screened_title_abstract": 254,
+    "include": 10,
+    "unsure": 34,
+    "exclude": 210,
+    "to_fulltext": 44,
+    "exclusion_codes": {
+      "E1": 37,
+      "E2": 25,
+      "E3": 21,
+      "E4": 113,
+      "E5": 14
+    },
+    "screener": "single AI screener (Claude Opus)",
+    "known_studies_missed_by_db": {
+      "NATURAL PLAN": "in pool (1 seeds) but failed concept filter (missing block C)",
+      "To CoT or not to CoT": "not in snowball pool",
+      "AgencyBench": "not in snowball pool",
+      "ReAct": "in pool (42 seeds) but failed concept filter (missing block C)",
+      "ReflAct": "recovered (S0006, include)",
+      "tau-bench": "in pool (7 seeds) but failed concept filter (missing block A+B)"
+    }
+  },
+  "snowball_fulltext": {
+    "date": "2026-12-04",
+    "sought": 44,
+    "retrieved": 43,
+    "not_retrieved": 1,
+    "not_retrieved_sids": [
+      "S0176"
+    ],
+    "assessed_fulltext": 43,
+    "excluded": 6,
+    "exclusion_codes": {
+      "E4": 4,
+      "E5": 1,
+      "E6": 1
+    },
+    "included": 38,
+    "duplicates_of_included": 0,
+    "core_set": 8,
+    "core_rule": "(C or R) and Qtotal>=6",
+    "C": 4,
+    "R": 12,
+    "H": 16,
+    "Q_means": {
+      "Q1": 1.18,
+      "Q2": 0.61,
+      "Q3": 0.71,
+      "Q4": 1.42,
+      "Q5": 0.53,
+      "Q6": 0.95
+    },
+    "planning_helps_all": {
+      "yes": 30,
+      "mixed": 6,
+      "depends": 2
+    },
+    "planning_helps_core": {
+      "yes": 6,
+      "mixed": 1,
+      "depends": 1
+    },
+    "core_sids": [
+      "S0039",
+      "S0045",
+      "S0061",
+      "S0088",
+      "S0090",
+      "S0169",
+      "S0233",
+      "S0245"
+    ],
+    "reader": "single AI reader (Claude Opus) for full-text eligibility, quality and extraction; no second reader, no agreement statistic"
+  }
+}

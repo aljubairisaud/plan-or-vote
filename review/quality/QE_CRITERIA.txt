@@ -1,0 +1,30 @@
+QUALITY APPRAISAL + DATA EXTRACTION (PRISMA systematic review; fixed 30 Nov 2026)
+
+Review question: how do empirical studies compare planning strategies (direct acting/ReAct, plan-then-act,
+replanning, hierarchical decomposition, learned when-to-plan) for LLM agents on long multi-step tasks, and under
+what resource conditions (compute, sampling, reliability, task length) does planning help?
+
+Paper text: ..\fulltext\view\<rid>.txt (start + experiment parts); full text ..\fulltext\txt\<rid>.txt — grep it
+(e.g. "token", "cost", "budget", "seed", "runs", "std", "variance", "confidence", "p <", "significan", "github",
+"code is available", "horizon", "length", "difficulty") before scoring. Score only what the paper itself reports.
+
+QUALITY ITEMS (0 = no, 1 = partly, 2 = yes):
+ Q1 compute reported: tokens / LLM calls / cost / latency per strategy (2 = per strategy, 1 = overall only)
+ Q2 equal budget: strategies compared at matched compute/calls/tokens (2 = explicit matching, 1 = reported but not matched)
+ Q3 repeated runs: >1 run/seed or variance reported (2 = >=3 runs with spread, 1 = 2 runs or spread without runs info)
+ Q4 several task lengths/difficulties analysed (2 = results broken down by length/difficulty, 1 = several tasks but no breakdown)
+ Q5 statistics: significance test or confidence intervals (2 = test/CI on main comparison, 1 = error bars only)
+ Q6 code or data released (2 = code + data link, 1 = one of them or "will be released")
+
+EXTRACTION (short, factual, from the paper):
+ strategies: planning strategies compared (e.g. "ReAct; Plan-and-Execute; hierarchical; ours=adaptive replanning")
+ models: LLMs used (max 4, e.g. "GPT-4o; Llama-3-70B")
+ benchmark: task suite(s) (e.g. "WebShop; ALFWorld-text; TravelPlanner")
+ metric: main metric (e.g. "success rate")
+ finding: max 30 words, what the paper's own results say about planning vs direct acting / between strategies
+ planning_helps: yes / no / mixed / depends  (does upfront/structured planning beat direct acting in their results?)
+ condition: max 15 words, the condition under which it helps or fails, if reported (else empty)
+
+OUTPUT: CSV, header
+ rid,Q1,Q2,Q3,Q4,Q5,Q6,strategies,models,benchmark,metric,finding,planning_helps,condition
+ All text fields in double quotes (escape inner quotes by doubling). Exactly one row per rid given.

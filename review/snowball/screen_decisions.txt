@@ -1,0 +1,254 @@
+S0001|E4|security defence (tool dependency graph) vs other defences; no planning-strategy comparison
+S0002|E4|benchmark of LLMs on task decomposition; compares models, not strategies
+S0003|E5|nutrition/treatment planning
+S0004|U|new hierarchical LLM planning agent (ALFWorld/PDDL/Jericho); may compare with ReAct/plan variants
+S0005|E2|embodied agents hallucination study
+S0006|I|reasoning backbone compared with ReAct and ReAct+Reflexion/WKM (planning-next-action vs goal-state reflection)
+S0007|E4|memory method; no planning-strategy comparison
+S0008|E4|memory framework vs baselines
+S0009|E4|chemistry memory library; single method
+S0010|E4|EDA agent system; single method
+S0011|E4|system description (HuggingGPT)
+S0012|U|model-based planner vs ReAct-style agents with compute efficiency
+S0013|E4|tool-retrieval structures, not planning strategies
+S0014|E3|training method (tool reflection learning)
+S0015|U|subgoal-planning agent compared with SayCan/ReAct/Reflexion on ScienceWorld
+S0016|E5|incentive layer; not planning
+S0017|E4|agent economy vs monolithic baselines
+S0018|E5|tax-policy planner (economic sense)
+S0019|U|fine- vs coarse-grained task decomposition compared (trading)
+S0020|E4|single-agent vs multi-agent workflow; not planning strategies
+S0021|E1|survey
+S0022|E4|memory method for SWE agents
+S0023|U|fixed agentless pipeline vs autonomous agents on SWE-bench
+S0024|E1|conceptual framework/survey
+S0025|E4|believability simulation; no task-success planning comparison
+S0026|E4|incident-response system; single method
+S0027|E4|incident-response agent; single method
+S0028|E1|book chapter / position
+S0029|E4|LLM vs RL cyber defenders; no planning-strategy comparison
+S0030|E4|game benchmark of LLMs
+S0031|E4|Minecraft causal agent; single method
+S0032|I|benchmark compares CoT vs Reasoning-via-Planning scaffolds
+S0033|E4|benchmark of LLMs; no strategy comparison
+S0034|I|one-step lookahead (self-simulation) vs direct acting in ALFWorld
+S0035|U|MPPI-style lookahead planner; may compare with ReAct/plan variants
+S0036|E2|robotics world-language-action model
+S0037|E4|world-model beliefs; single method
+S0038|E4|reward prediction representation
+S0039|U|planner/builder framework; may compare with ReAct/planning baselines
+S0040|E4|memory-augmented web agent; single method
+S0041|E4|exemplar prompting/memory for computer control
+S0042|E4|imitation-learning hierarchical SC2 agent; single method
+S0043|E2|embodied low-level control policy (Minecraft)
+S0044|E4|SC2 summarisation method; single method
+S0045|U|world model for planning; reports long-horizon planning degradation
+S0046|E4|causal world model; single method
+S0047|E4|world-model rule learning; single method
+S0048|E4|precondition/effect world model (fine-tuned)
+S0049|E3|agent tuning (training only)
+S0050|E4|world-model alignment; single method (same work as S0189)
+S0051|E1|survey
+S0052|U|MCTS planning web agent; may compare with ReAct/plan baselines
+S0053|E4|GPU kernel multi-agent system
+S0054|E1|review
+S0055|E4|failure analysis of agent frameworks; no planning-strategy comparison
+S0056|E1|survey
+S0057|E1|literature review
+S0058|E5|video generation
+S0059|E1|critique/position
+S0060|E2|world model for embodied/video simulation
+S0061|U|compiled skill plan vs per-step LLM orchestration; token efficiency
+S0062|E1|survey/taxonomy
+S0063|E1|survey
+S0064|E4|benchmark of LLMs
+S0065|E1|survey
+S0066|E4|benchmark of OS agents
+S0067|U|component-wise analysis shows planning component effect on long-horizon task success
+S0068|E4|harness-slot optimisation; not planning strategies
+S0069|E4|tool framework vs other frameworks
+S0070|E4|tool benchmark of LLMs
+S0071|I|inference-time tree search vs base agents; reports compute scaling
+S0072|I|compares single-shot vs step-by-step planning, with/without feedback
+S0073|U|A* planning vs ReAct/ToT-style baselines with efficiency
+S0074|E3|learned value function tree search for decoding (training; reasoning tasks)
+S0075|E3|RL training recipe
+S0076|E3|training of lightweight GUI agents
+S0077|E3|RFT training
+S0078|E1|survey
+S0079|E3|RL training
+S0080|E4|user-interaction task formulation
+S0081|U|experience-augmented hierarchical planning; may compare planning variants
+S0082|U|planning agent vs single-agent architecture (mobile)
+S0083|E4|system description
+S0084|U|MCTS test-time scaling with search cost
+S0085|E4|verification architecture pilot; no planning comparison
+S0086|E4|procedural world model; single method
+S0087|E4|perception vs planning diagnostic on grid puzzles; no agent strategy comparison
+S0088|I|extreme decomposition + voting; reliability over a million steps
+S0089|E4|game benchmark with scaffolds
+S0090|U|static plans vs simulate-before-acting in a dynamic travel/driving day
+S0091|E4|harness evolution vs weight training
+S0092|E4|context method; single method
+S0093|E4|executive-control architecture; single method
+S0094|E4|tool-use optimisation benchmark
+S0095|E3|trained harness generator
+S0096|E4|agent benchmark
+S0097|E4|multi-agent coordination benchmark
+S0098|E4|RTS multi-agent framework; single method
+S0099|E1|review
+S0100|E4|time-aware environment benchmark
+S0101|E4|cognitive-architecture proof of concept
+S0102|U|ReAct vs SPIRAL with/without world-model lookahead on MCP-Bench
+S0103|U|automaton-constrained plan generation; may compare planning variants
+S0104|U|reason-for-future/act-for-now planner vs ReAct-style agents
+S0105|E3|flow-matching trained tool-chain generator
+S0106|E4|asynchronous execution benchmark
+S0107|U|hierarchical recursive planning extension; LLM calls/tokens vs ReCAP
+S0108|E4|monitor/advisor vs base agent only
+S0109|E3|SFT + RL hierarchical agent
+S0110|E4|table reasoning method
+S0111|E1|survey/position
+S0112|E5|time estimation, not planning
+S0113|E1|overview
+S0114|U|learned when-to-query-LLM-planner vs fixed querying; cost (RL, gridworld)
+S0115|E4|API agent benchmark
+S0116|E1|review
+S0117|E1|methodology/position
+S0118|E4|multi-agent SE system
+S0119|E4|benchmark of LLMs
+S0120|E2|embodied value planner with PDDL
+S0121|E5|scheduling of weathering tests
+S0122|E4|Minecraft framework; single method
+S0123|E4|smart-contract generation framework
+S0124|E4|code-generation framework
+S0125|E4|competitive-programming framework
+S0126|E1|doctoral proposal
+S0127|E1|vision paper
+S0128|E1|survey
+S0129|E4|memory orchestration
+S0130|U|constrained MCTS vs CoT/ToT on multi-step planning domains
+S0131|E3|data-centric training
+S0132|I|plan upfront + selective rectification vs iterative execution; cost
+S0133|E4|geospatial multi-agent system
+S0134|E5|policy compilation/guardrails
+S0135|E2|robot VLA orchestration
+S0136|E4|workflow optimisation
+S0137|E1|scoping review
+S0138|E4|procedural graph vs memory baselines
+S0139|E1|systematic review
+S0140|E1|reference architecture/survey
+S0141|E2|human-robot coordination
+S0142|E4|benchmark
+S0143|E2|embodied MARL
+S0144|E4|math reasoning decomposition; not agent tasks
+S0145|U|holistic plan + local policy with replanning vs baselines (ALFWorld)
+S0146|E4|composable inference framework
+S0147|E4|workflow orchestration method
+S0148|E4|AI search agent
+S0149|E1|perspective
+S0150|E1|survey
+S0151|E3|trained critic/actor
+S0152|E2|motion/path planning
+S0153|E3|agent tuning
+S0154|U|dynamic workflow refinement (replanning) vs static frameworks
+S0155|E5|dialogue data synthesis
+S0156|E4|toolkit/system description
+S0157|E4|multi-agent search vs ReAct/Reflexion; single method
+S0158|E2|multi-robot teamwork
+S0159|U|plan + anticipatory reflection/backtracking vs baselines on WebArena
+S0160|E2|embodied creative agents
+S0161|I|benchmark evaluates ReAct vs Plan&Solve
+S0162|U|decomposed prompting vs CoT on multi-step tasks
+S0163|E1|review
+S0164|E4|actor-critic multi-agent; single method
+S0165|E3|RL fine-tuning
+S0166|E5|bug study
+S0167|E5|crowd simulation
+S0168|E1|survey
+S0169|U|compiled skill graph with local repair vs replanning baselines
+S0170|E4|coordination strategies, not planning
+S0171|U|online subgoal planning for long-horizon web agents (plus RL)
+S0172|E2|robotics
+S0173|E4|human-feedback module; single method
+S0174|E1|SoK
+S0175|I|oracle planning vs other oracles across tunable task complexity
+S0176|U|graph planning vs plan-centric/reactive trade-off (Minecraft)
+S0177|E4|architecture stability method
+S0178|E2|autonomous vehicles
+S0179|E1|review
+S0180|E1|survey
+S0181|E4|GUI knowledge-graph agent
+S0182|U|planning + information seeking vs LLM planning agents
+S0183|E1|review
+S0184|E1|survey
+S0185|U|backward vs forward reasoning planning (Minecraft)
+S0186|I|compares self-reflection, heuristic mutation and planning prompting across model sizes
+S0187|E2|UAV navigation
+S0188|E2|embodied systems profiling
+S0189|E4|world-model alignment; single method (same work as S0050)
+S0190|E4|action-knowledge refinement
+S0191|E2|embodied acceleration
+S0192|E3|BC + RL fine-tuning
+S0193|E4|theoretical cognitive architecture
+S0194|E5|recommendation explanations
+S0195|E4|self-evolving embodied agent; single method
+S0196|E4|experience-augmented planner; single method
+S0197|E4|benchmark
+S0198|E2|low-level controller
+S0199|E4|scene generation agent
+S0200|E4|talker-reasoner architecture
+S0201|E3|imitation learning
+S0202|E4|VLM game agent
+S0203|E3|fine-tuned agent
+S0204|E4|memory module
+S0205|E1|survey
+S0206|E1|survey
+S0207|E4|tool-assisted framework
+S0208|E1|survey
+S0209|E4|prompting framework
+S0210|E4|multi-agent navigation
+S0211|E2|embodied instruction following
+S0212|E4|NetHack agent
+S0213|E3|RL + code-as-policy
+S0214|E4|video agent
+S0215|E2|embodied Minecraft system
+S0216|E3|co-training
+S0217|E2|embodied instruction following
+S0218|E1|reference architecture
+S0219|E2|3D embodied agent
+S0220|E2|embodied robot agent
+S0221|E3|trained multimodal model
+S0222|E4|ToM evaluation vs MARL
+S0223|E4|cyber campaign prompting exploration
+S0224|E4|game agent
+S0225|E4|gaming infrastructure
+S0226|E4|cyber agents
+S0227|E2|embodied cooperation
+S0228|E4|autotelic agents
+S0229|E3|fine-tuning
+S0230|E2|low-level controller
+S0231|E5|multi-agent debate
+S0232|E4|world-model rulebook
+S0233|U|programmatic plan spec vs per-step FM agent; cost/robustness
+S0234|E4|competitive programming
+S0235|E1|design-pattern study of literature
+S0236|E5|code evaluation
+S0237|E4|code world models
+S0238|E4|legal verification architecture
+S0239|E2|robot safety constraints
+S0240|E4|sandbox
+S0241|E5|recommendation
+S0242|E4|ML discovery
+S0243|E4|AutoML
+S0244|E4|data science agent
+S0245|U|single vs multi-agent architectures at standardised compute
+S0246|E4|human-in-the-loop interface
+S0247|E4|cyber benchmark
+S0248|E4|cyber agent
+S0249|U|hierarchical planning agent + subagents vs single agent
+S0250|E4|biomedical agent
+S0251|E4|benchmark
+S0252|E4|bioinformatics MAS
+S0253|E4|single-cell MAS
+S0254|E4|bioinformatics agent

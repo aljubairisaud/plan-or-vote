@@ -1,0 +1,16 @@
+r7_meet_m1 np_meeting: 500 paired tasks; incomplete none; A = V1 (first sample of the V call)
+series   tokens  pass/run  pass^3  pass@3   cap
+A          1063     0.208   0.158   0.262  0.00
+B          2448     0.079   0.012   0.168  0.00
+Bb         2260     0.133   0.060   0.202  0.00
+V1         1063     0.208   0.158   0.262  0.00
+V3         1602     0.213   0.168   0.264  0.00
+V5         2140     0.216   0.176   0.262  0.00
+PRIMARY (P - spend-matched vote)
+  B                  pass3    -0.164 95%[-0.198,-0.132] p_holm=0.000 equiv±.05=False
+  B                  pass_run -0.137 95%[-0.171,-0.105] p_holm=0.000 equiv±.05=False
+SECONDARY
+  Bb-B               pass3    +0.048 95%[+0.024,+0.072] p_holm=0.000 equiv±.05=False
+  Bb-B               pass_run +0.054 95%[+0.026,+0.082] p_holm=0.000 equiv±.05=False
+  Bb-vote(matched)   pass3    -0.116 95%[-0.146,-0.086] p_holm=0.000 equiv±.05=False
+  Bb-vote(matched)   pass_run -0.083 95%[-0.109,-0.058] p_holm=0.000 equiv±.05=False

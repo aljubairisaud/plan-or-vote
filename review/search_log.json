@@ -1,0 +1,56 @@
+{
+  "run_date": "2026-11-23",
+  "window": "2021-2026",
+  "blocks": {
+    "A": [
+      "\"large language model\"",
+      "\"language model agent\"",
+      "\"LLM agent\"",
+      "\"LLM-based agent\"",
+      "LLM",
+      "LLMs"
+    ],
+    "B": [
+      "planning",
+      "planner",
+      "\"plan-and-act\"",
+      "\"plan-then-act\"",
+      "\"plan-and-execute\"",
+      "replanning",
+      "\"task decomposition\"",
+      "\"hierarchical planning\""
+    ],
+    "C": [
+      "agent",
+      "agents",
+      "\"long-horizon\"",
+      "\"multi-step\""
+    ],
+    "D": [
+      "benchmark",
+      "evaluation",
+      "comparison",
+      "compare",
+      "\"empirical study\""
+    ]
+  },
+  "sources": {
+    "arxiv": {
+      "query": "(abs:\"large language model\" OR abs:\"language model agent\" OR abs:\"LLM agent\" OR abs:\"LLM-based agent\" OR abs:LLM OR abs:LLMs) AND (ti:plan OR ti:plans OR ti:planning OR ti:planner OR ti:planners OR ti:replanning OR ti:decomposition) AND (abs:agent OR abs:agents OR abs:\"long-horizon\" OR abs:\"multi-step\")",
+      "reported_total": 868,
+      "records_saved": 868
+    },
+    "semantic_scholar": {
+      "query": "(\"large language model\" | \"language model agent\" | \"LLM agent\" | \"LLM-based agent\" | LLM | LLMs) + (planning | planner | \"plan-and-act\" | \"plan-then-act\" | \"plan-and-execute\" | replanning | \"task decomposition\" | \"hierarchical planning\") + (agent | agents | \"long-horizon\" | \"multi-step\")   [then title must match \\b(plan|plans|planning|planner|planners|replanning|decomposition)\\b; 6419 fetched before this filter]",
+      "reported_total": 6419,
+      "records_saved": 1318
+    },
+    "ieee": {
+      "query": "(\"Abstract\":\"large language model\" OR \"Abstract\":\"language model agent\" OR \"Abstract\":\"LLM agent\" OR \"Abstract\":\"LLM-based agent\" OR \"Abstract\":LLM OR \"Abstract\":LLMs) AND (\"Document Title\":plan OR \"Document Title\":plans OR \"Document Title\":planning OR \"Document Title\":planner OR \"Document Title\":planners OR \"Document Title\":replanning OR \"Document Title\":decomposition) AND (\"Abstract\":agent OR \"Abstract\":agents OR \"Abstract\":\"long-horizon\" OR \"Abstract\":\"multi-step\")",
+      "reported_total": 268,
+      "records_saved": 268,
+      "run_date": "2026-11-24",
+      "interface": "web (KFU access), year filter 2021-2026"
+    }
+  }
+}

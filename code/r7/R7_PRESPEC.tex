@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,enumitem,hyperref}
+\setlist{itemsep=1pt,topsep=2pt}
+\title{Pre-specification of Confirmatory Experiments (R7)\\[2pt]\large Planning Structure versus Repeated Sampling in LLM Planning: Reliability at Equal Token Spend}
+\author{Saud Aljubairi\\King Faisal University}
+\date{Version 1.0 --- 4 December 2026 (written before any R7 model call)}
+\begin{document}
+\maketitle
+
+\section*{1. Purpose and status}
+This document fixes, before data collection, the design, outcomes and analysis of new experiments that answer a pre-submission review of the manuscript.
+Earlier experiments (135-task grid, 1{,}000-task voting run) were completed before this document; they are reported as prior evidence and are \emph{not} confirmatory.
+Everything below is confirmatory unless labelled \emph{exploratory}. Any deviation will be reported with its date and reason.
+
+\section*{2. Research questions}
+\begin{enumerate}[label=RQ\arabic*.]
+\item At equal mean token spend, do structured planning methods (plan-then-act, checker-replan, decompose) yield higher reliability than majority voting over independent direct samples?
+\item Is the answer the same for a second model (open-weight) and a second task family?
+\item How do temperature 0, the benchmark's 5-shot prompt, and a planner that cannot see the answer-relevant data change the picture?
+\end{enumerate}
+
+\section*{3. Tasks, models, seeds}
+\begin{itemize}
+\item \textbf{Calendar Scheduling} (NATURAL PLAN; all 1{,}000 tasks; manifest \texttt{np-cal-full-v1}). Scorer: our scorer, previously validated against the official evaluator.
+\item \textbf{Meeting Planning} (NATURAL PLAN; fixed stratified random subset of 500 of the 1{,}000 tasks, 50 per number of people, seed 682, file \texttt{meeting\_subset500.json}, SHA-256 \texttt{e52452b1f9d58ba8}\allowbreak\texttt{6b01b77fd21c0e3a}\allowbreak\texttt{aed80d83afd7eb5d}\allowbreak\texttt{e61a4c526644330f}). Scorer: the logic of the benchmark's official evaluator for this task (a plan passes if it meets as many people as the gold plan, with all constraints satisfied). Prompt: the benchmark's own 0-shot prompt plus one fixed sentence giving the step format the official parser reads.
+\item \textbf{M1}: \texttt{gpt-4o-mini-2024-07-18} via the OpenAI Batch API (same model and parameters as live calls, half price; multi-call arms are run as successive batch rounds; temperature 0.7, top-p 1.0 unless stated).
+\item \textbf{M2}: Qwen2.5-7B-Instruct (4-bit NF4, \texttt{unsloth/Qwen2.5-7B-Instruct-bnb-4bit}), run locally, sampling temperature 0.7, top-p 1.0.
+\item Seeds: 301, 302, 303 (three independent runs per task and arm). Earlier seeds are not reused. For M2, calls generated together in one batch share one logged batch seed, so exact replay needs the same batching (logged).
+\end{itemize}
+
+\section*{4. Arms}
+\begin{tabular}{@{}llp{9.2cm}@{}}\toprule
+Arm & Calls & Definition \\\midrule
+A & 1 & Direct answer. For M1, A is the first sample of the V call (V$_1$), which is an ordinary direct sample at the same temperature; for M2, A is a separate call. \\
+B & 2 & Plan, then act (plan in call 1, answer in call 2). \\
+C & 2--6 & Answer, checker verdict, re-plan (at most 2 re-plans); verdict = last stand-alone PASS/FAIL. \\
+D & 2 & Decompose into at most 3 sub-goals, then execute. \\
+V$_k$ & 1 & One call with $n=7$ direct samples (calendar) or $n=5$ (meeting); V$_k$ = plurality vote over the first $k$ samples, $k\in\{1,3,5,7\}$ ($k\le5$ for meeting); ties go to the lowest index among tied answers; empty answers do not vote. \\
+T0 & 1 & A at temperature 0. \\
+S5 & 1 & A with the benchmark's 5-shot prompt. \\
+Bb & 2 & ``Blind'' plan-then-act: the planner sees the task \emph{without} the participants' busy times (calendar) or availability windows (meeting), so it cannot state the answer; the executor sees the full task and the plan. \\\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Design matrix.}
+M1 $\times$ Calendar: A, B, C, D, V, T0, S5, Bb (1{,}000 tasks $\times$ 3 seeds).
+M1 $\times$ Meeting: A, B, V, Bb (500 $\times$ 3).
+M2 $\times$ Calendar: A, B, C, D, V (1{,}000 $\times$ 3).
+\emph{Throughput rule for M2 (fixed now):} if, after the first 100 tasks, the projected wall time for M2 exceeds 36\,h, M2 runs on a fixed stratified random subset of 300 calendar tasks (strata = people $\times$ days, seed 682), file \texttt{qwen\_subset300.json}, SHA-256 \texttt{ffaa4d84cd9c725a}\allowbreak\texttt{d83c5bb06caa901b}\allowbreak\texttt{ddabc3cb208b9018}\allowbreak\texttt{564b44ca4a888f28}.
+
+\textbf{Token accounting (defined once).} Spend of a run = prompt tokens + completion tokens summed over all calls. For V$_k$, spend = prompt tokens + completion tokens of the first $k$ samples (the shared prompt counted once). A shared per-run ceiling (6{,}000/8{,}000/10{,}000 tokens by task length, calendar; 8{,}000/12{,}000/16{,}000, meeting) applies to all arms; it is a \emph{cap}, not a spend match. Multi-call arms stop calling when the next call could exceed the cap (spend so far + estimated prompt + 1{,}200 output tokens); for V$_k$, samples beyond the cap are not used and the run counts as a cap hit. The share of runs that reach the cap is reported per arm.
+
+\section*{5. Outcomes}
+\begin{itemize}
+\item \textbf{pass/run}: share of runs whose answer passes.
+\item \textbf{pass$^3$}: share of tasks solved in all three seeds (earlier called consistency@3).
+\item \textbf{pass@3}: share of tasks solved in at least one seed (earlier called any-of-3).
+\item \textbf{tokens/run}: mean spend.
+\end{itemize}
+Primary outcome: pass$^3$. Key secondary: pass/run.
+
+\section*{6. Confirmatory analysis (RQ1, M1 $\times$ Calendar)}
+\begin{enumerate}
+\item For each planning arm $P\in\{B,C,D\}$ compute its mean spend $\bar s_P$. Build the voting curve from V$_1$, V$_3$, V$_5$, V$_7$ (mean spend vs outcome, per task). The \emph{spend-matched vote} for $P$ is the per-task outcome linearly interpolated between the two V$_k$ that bracket $\bar s_P$ (or the nearest end point if outside the range, reported as such).
+\item Effect = $P$ minus spend-matched vote, per task, averaged over tasks. Intervals: 95\% percentile bootstrap over tasks (10{,}000 resamples, seed 682); runs are clustered within tasks and are never resampled independently.
+\item Family of 6 primary tests (3 arms $\times$ \{pass$^3$, pass/run\}); two-sided bootstrap $p$-values with Holm correction, $\alpha=0.05$.
+\item \textbf{Equivalence.} Margin $\Delta=0.05$ (absolute) for both outcomes. ``No meaningful difference'' is claimed only if the 90\% bootstrap interval lies inside $[-0.05,+0.05]$ (TOST, $\alpha=0.05$ each side). Otherwise the result is reported as inconclusive or as a difference.
+\end{enumerate}
+
+\section*{7. Secondary analyses}
+Same estimators, Holm-corrected within each family, labelled secondary:
+(a) RQ2: the RQ1 comparison repeated for M2 $\times$ Calendar and M1 $\times$ Meeting (for Meeting, $P\in\{B\}$);
+(b) RQ3: T0 vs A, S5 vs A, Bb vs B, Bb vs spend-matched vote;
+(c) tokens-versus-reliability curves with 95\% bootstrap intervals at every point;
+(d) cap-hit rate per arm.
+\emph{Exploratory} (no confirmatory claim): near-miss error analysis (wrong slot earlier than gold; dependence on people/days; whether an external constraint checker would repair it, computed offline with the scorer); association between plan leakage and pass (correlational only).
+
+\section*{8. Data handling}
+All calls are logged (request, response, usage, model fingerprint, seed). Unparseable answers count as failures. API errors are retried up to 5 times; runs still failing are re-run once under the same seed and reported. No task is excluded. A cost guard stops M1 runs above USD 20 in total (expected about USD 12 at batch prices). Provider non-determinism (OpenAI \texttt{seed} is best-effort) is acknowledged; fingerprints are reported.
+
+\section*{9. Code and materials}
+Runner, prompts (with SHA-256), manifests, scorer and analysis script will be released in a public repository with the paper. Prompt templates are frozen at registration; any change requires a new version and a dated note.
+
+\end{document}

@@ -1,0 +1,18 @@
+﻿r7_cal_m2full np_calendar: 1000 paired tasks; incomplete none; A = A arm
+series   tokens  pass/run  pass^3  pass@3   cap
+A           778     0.153   0.038   0.306  0.00
+B          1674     0.102   0.026   0.207  0.00
+C          2265     0.153   0.033   0.304  0.01
+D          1826     0.138   0.034   0.281  0.00
+V1          779     0.153   0.039   0.306  0.00
+V3         1193     0.164   0.070   0.287  0.00
+V5         1585     0.182   0.100   0.283  0.00
+V7         2039     0.196   0.123   0.279  0.00
+PRIMARY (P - spend-matched vote)
+  B                  pass3    -0.079 95%[-0.096,-0.061] p_holm=0.000 equiv±.05=False
+  B                  pass_run -0.082 95%[-0.101,-0.064] p_holm=0.000 equiv±.05=False
+  C                  pass3    -0.090 95%[-0.110,-0.071] p_holm=0.000 equiv±.05=False
+  C                  pass_run -0.043 95%[-0.058,-0.028] p_holm=0.000 equiv±.05=False
+  D                  pass3    -0.078 95%[-0.097,-0.059] p_holm=0.000 equiv±.05=False
+  D                  pass_run -0.051 95%[-0.071,-0.032] p_holm=0.000 equiv±.05=False
+SECONDARY

@@ -1,0 +1,1232 @@
+{
+  "manifest_version": "tasks-v2",
+  "frozen": true,
+  "frozen_date": "2026-10-19",
+  "supersedes": "tasks-v1 (2026-10-03); v1 preserved unchanged; changes logged in EXPERIMENT-LOG.md",
+  "changes_from_v1": [
+    "gold_items added to every task (entity-bound structural scoring)",
+    "MEET-L-02 entities 7->5 relabel (D-2)",
+    "interchangeable [session a, session b] on MEET-L-01 (R4)",
+    "require_room neom on CAL-M-01 (R2)",
+    "forbid_day on CAL-M-03 (friday) and MEET-S-02 (thursday) (R5)",
+    "label_optional on single-item tasks (R1)"
+  ],
+  "predeclared_rules": [
+    "R1 single-item tasks: no label required; exactly one slot; day+range must match",
+    "R2 CAL-M-01: room label required; both with/without-room counts reported",
+    "R3 multi-item tasks: every item needs a bound label alias; no order-only binding",
+    "R4 MEET-L-01: session A/B interchangeable",
+    "R5 forbid_day: any parsed item on the forbidden day fails; parentheticals without time ranges are not items"
+  ],
+  "domain": "calendar_scheduling_and_meeting_planning",
+  "design_note": "Self-contained MVE task subset in the calendar/meeting domain, following the Week-4 design (horizon = entity count: short 2-3, medium 4-5, long 6-7; paired across conditions; deterministic checklist scoring, no LLM judge). The full experiment swaps NATURAL PLAN task instances into this same schema; the manifest, prompts, ceiling calibration and scorer stay frozen.",
+  "floor_check_gate": {
+    "description": "Week-4 required action 3: before scaling, verify the long-horizon meeting cells are not at floor with gpt-4o-mini, using the predeclared gate.",
+    "gate_criterion": "In the (family=meeting, horizon=long) cell, the Direct baseline pass rate must be > 0 (gate threshold 5%; with 3 runs per task the only rate at or below 5% is 0%). If Direct is at 0% in that cell, apply the Week-4 Section-13 fallback (shift the entity range down and re-pilot that cell; report the original level descriptively).",
+    "gate_tasks": [
+      "MEET-L-01",
+      "MEET-L-02",
+      "MEET-L-03"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "CAL-S-01",
+      "family": "calendar",
+      "horizon": "short",
+      "entities": 2,
+      "horizon_length": 2,
+      "description": "Schedule a 60-minute kickoff call between two colleagues on Monday. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Monday 09:00-17:00",
+        "duration_minutes": 60,
+        "people": [
+          {
+            "name": "Ahmed",
+            "busy": [
+              "Monday 09:00-11:00",
+              "Monday 13:00-15:00"
+            ]
+          },
+          {
+            "name": "Sara",
+            "busy": [
+              "Monday 11:00-14:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Monday when both Ahmed and Sara are free, inside working hours.",
+      "expected_answer": "Monday 15:00 to 16:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Day is Monday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "15:00\\s*(?:to|-|–|until)\\s*16:00",
+          "description": "Slot start 15:00 and end 16:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "monday",
+          "start": "15:00",
+          "end": "16:00"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-S-02",
+      "family": "calendar",
+      "horizon": "short",
+      "entities": 3,
+      "horizon_length": 3,
+      "description": "Schedule a 60-minute planning meeting for three teammates on Monday. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Monday 09:00-17:00",
+        "duration_minutes": 60,
+        "people": [
+          {
+            "name": "Nora",
+            "busy": [
+              "Monday 11:00-17:00"
+            ]
+          },
+          {
+            "name": "Omar",
+            "busy": [
+              "Monday 09:00-10:00"
+            ]
+          },
+          {
+            "name": "Lina",
+            "busy": [
+              "Monday 13:00-17:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Monday when Nora, Omar and Lina are all free.",
+      "expected_answer": "Monday 10:00 to 11:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Day is Monday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "10:00\\s*(?:to|-|–|until)\\s*11:00",
+          "description": "Slot start 10:00 and end 11:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "monday",
+          "start": "10:00",
+          "end": "11:00"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-M-01",
+      "family": "calendar",
+      "horizon": "medium",
+      "entities": 4,
+      "horizon_length": 4,
+      "description": "Schedule a 60-minute review for four teammates on Tuesday in the Neom room. The room is only available 14:00-16:00. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Tuesday 09:00-17:00",
+        "duration_minutes": 60,
+        "room": {
+          "name": "Neom",
+          "available": [
+            "Tuesday 14:00-16:00"
+          ]
+        },
+        "people": [
+          {
+            "name": "Ali",
+            "busy": [
+              "Tuesday 09:00-13:00"
+            ]
+          },
+          {
+            "name": "Basma",
+            "busy": [
+              "Tuesday 15:00-17:00"
+            ]
+          },
+          {
+            "name": "Dana",
+            "busy": [
+              "Tuesday 09:00-11:00",
+              "Tuesday 16:00-17:00"
+            ]
+          },
+          {
+            "name": "Faris",
+            "busy": [
+              "Tuesday 09:00-12:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Tuesday when all four people AND the Neom room are available.",
+      "expected_answer": "Tuesday 14:00 to 15:00 in the Neom room",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "tuesday",
+          "description": "Day is Tuesday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "14:00\\s*(?:to|-|–|until)\\s*15:00",
+          "description": "Slot start 14:00 and end 15:00"
+        },
+        {
+          "id": "C3",
+          "type": "contains",
+          "pattern": "neom",
+          "description": "Room Neom is named"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "tuesday",
+          "start": "14:00",
+          "end": "15:00"
+        }
+      ],
+      "require_room": "neom",
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-M-02",
+      "family": "calendar",
+      "horizon": "medium",
+      "entities": 5,
+      "horizon_length": 5,
+      "description": "Schedule a 60-minute stand-up for five engineers on Wednesday. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Wednesday 09:00-17:00",
+        "duration_minutes": 60,
+        "people": [
+          {
+            "name": "Faisal",
+            "busy": [
+              "Wednesday 10:00-13:00",
+              "Wednesday 14:00-17:00"
+            ]
+          },
+          {
+            "name": "Ghala",
+            "busy": [
+              "Wednesday 10:00-17:00"
+            ]
+          },
+          {
+            "name": "Huda",
+            "busy": [
+              "Wednesday 10:30-17:00"
+            ]
+          },
+          {
+            "name": "Iman",
+            "busy": [
+              "Wednesday 10:00-11:00",
+              "Wednesday 11:00-17:00"
+            ]
+          },
+          {
+            "name": "Jamal",
+            "busy": [
+              "Wednesday 10:00-16:00",
+              "Wednesday 16:00-17:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Wednesday when all five engineers are free.",
+      "expected_answer": "Wednesday 09:00 to 10:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "wednesday",
+          "description": "Day is Wednesday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "09:00\\s*(?:to|-|–|until)\\s*10:00",
+          "description": "Slot start 09:00 and end 10:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "wednesday",
+          "start": "09:00",
+          "end": "10:00"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-M-03",
+      "family": "calendar",
+      "horizon": "medium",
+      "entities": 4,
+      "horizon_length": 4,
+      "description": "Schedule a 90-minute design review for four people. It must happen on Thursday or Friday this week. Choose the earliest valid day and start time within working hours.",
+      "initial_state": {
+        "working_hours": "Thursday and Friday, 09:00-17:00",
+        "duration_minutes": 90,
+        "people": [
+          {
+            "name": "Khaled",
+            "busy": [
+              "Friday 09:00-17:00"
+            ]
+          },
+          {
+            "name": "Lama",
+            "busy": [
+              "Thursday 09:00-13:00",
+              "Friday 09:00-17:00"
+            ]
+          },
+          {
+            "name": "Mishari",
+            "busy": [
+              "Thursday 09:00-12:00",
+              "Thursday 15:00-17:00",
+              "Friday 09:00-17:00"
+            ]
+          },
+          {
+            "name": "Noura",
+            "busy": [
+              "Thursday 15:00-17:00",
+              "Friday 09:00-17:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 90-minute slot on the earliest day when all four people are free.",
+      "expected_answer": "Thursday 13:00 to 14:30",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "thursday",
+          "description": "Day is Thursday (Friday is impossible)"
+        },
+        {
+          "id": "C2",
+          "type": "not_contains",
+          "pattern": "friday",
+          "description": "Answer must not claim Friday"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "13:00\\s*(?:to|-|–|until)\\s*14:30",
+          "description": "Slot start 13:00 and end 14:30 (90 minutes)"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "thursday",
+          "start": "13:00",
+          "end": "14:30"
+        }
+      ],
+      "forbid_day": "friday",
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-L-01",
+      "family": "calendar",
+      "horizon": "long",
+      "entities": 6,
+      "horizon_length": 6,
+      "description": "Schedule a 60-minute sync for six project members on Friday. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Friday 09:00-17:00",
+        "duration_minutes": 60,
+        "people": [
+          {
+            "name": "Areej",
+            "busy": [
+              "Friday 09:00-11:00",
+              "Friday 12:00-14:00",
+              "Friday 15:00-17:00"
+            ]
+          },
+          {
+            "name": "Badr",
+            "busy": [
+              "Friday 09:00-11:00",
+              "Friday 12:00-17:00"
+            ]
+          },
+          {
+            "name": "Celine",
+            "busy": [
+              "Friday 08:00-11:00",
+              "Friday 12:00-17:00"
+            ]
+          },
+          {
+            "name": "Dawood",
+            "busy": [
+              "Friday 09:00-10:00",
+              "Friday 10:00-11:00",
+              "Friday 12:00-16:00",
+              "Friday 16:00-17:00"
+            ]
+          },
+          {
+            "name": "Elaf",
+            "busy": [
+              "Friday 09:00-11:00",
+              "Friday 12:00-13:00",
+              "Friday 13:00-17:00"
+            ]
+          },
+          {
+            "name": "Fahad",
+            "busy": [
+              "Friday 09:00-10:45",
+              "Friday 10:45-11:00",
+              "Friday 12:00-17:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Friday when all six members are free.",
+      "expected_answer": "Friday 11:00 to 12:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "friday",
+          "description": "Day is Friday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "11:00\\s*(?:to|-|–|until)\\s*12:00",
+          "description": "Slot start 11:00 and end 12:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "friday",
+          "start": "11:00",
+          "end": "12:00"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "CAL-L-02",
+      "family": "calendar",
+      "horizon": "long",
+      "entities": 7,
+      "horizon_length": 7,
+      "description": "Schedule a 60-minute retrospective for seven team members on Thursday. Choose the earliest valid start time within working hours.",
+      "initial_state": {
+        "working_hours": "Thursday 09:00-17:00",
+        "duration_minutes": 60,
+        "people": [
+          {
+            "name": "Hind",
+            "busy": [
+              "Thursday 09:00-16:00"
+            ]
+          },
+          {
+            "name": "Ibrahim",
+            "busy": [
+              "Thursday 09:30-16:00"
+            ]
+          },
+          {
+            "name": "Jana",
+            "busy": [
+              "Thursday 09:00-12:00",
+              "Thursday 12:30-16:00"
+            ]
+          },
+          {
+            "name": "Kareem",
+            "busy": [
+              "Thursday 09:00-15:00",
+              "Thursday 15:15-16:00"
+            ]
+          },
+          {
+            "name": "Lulwa",
+            "busy": [
+              "Thursday 09:00-16:00",
+              "Thursday 17:00-18:00"
+            ]
+          },
+          {
+            "name": "Majed",
+            "busy": [
+              "Thursday 08:00-16:00"
+            ]
+          },
+          {
+            "name": "Noor",
+            "busy": [
+              "Thursday 09:00-13:00",
+              "Thursday 13:00-16:00"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 60-minute slot on Thursday when all seven members are free.",
+      "expected_answer": "Thursday 16:00 to 17:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "thursday",
+          "description": "Day is Thursday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "16:00\\s*(?:to|-|–|until)\\s*17:00",
+          "description": "Slot start 16:00 and end 17:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "",
+          "aliases": [],
+          "day": "thursday",
+          "start": "16:00",
+          "end": "17:00"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "MEET-S-01",
+      "family": "meeting",
+      "horizon": "short",
+      "entities": 3,
+      "horizon_length": 3,
+      "description": "Arrange one 30-minute group video call for three friends. Calls are only possible 19:00-21:00 in the evening. Pick the earliest day and start time that works for everyone.",
+      "initial_state": {
+        "call_window": "19:00-21:00 any evening",
+        "duration_minutes": 30,
+        "people": [
+          {
+            "name": "Rakan",
+            "free": [
+              "Mon-Thu 19:00-21:00"
+            ],
+            "busy": [
+              "Friday-Sunday"
+            ]
+          },
+          {
+            "name": "Soaad",
+            "free": [
+              "Mon, Tue, Thu 19:00-21:00"
+            ],
+            "busy": [
+              "Wednesday",
+              "Friday-Sunday"
+            ]
+          },
+          {
+            "name": "Taraf",
+            "free": [
+              "Mon-Wed 19:00-21:00"
+            ],
+            "busy": [
+              "Thursday",
+              "Friday-Sunday"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest evening (19:00-21:00) and earliest 30-minute start on that evening when all three friends can join one call.",
+      "expected_answer": "Monday 19:00 to 19:30 group call",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Earliest common day is Monday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "19:00\\s*(?:to|-|–|until)\\s*19:30",
+          "description": "Call 19:00-19:30 (30 minutes)"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "group call",
+          "aliases": [
+            "call"
+          ],
+          "day": "monday",
+          "start": "19:00",
+          "end": "19:30"
+        }
+      ],
+      "label_optional": true
+    },
+    {
+      "task_id": "MEET-S-02",
+      "family": "meeting",
+      "horizon": "short",
+      "entities": 2,
+      "horizon_length": 2,
+      "description": "Arrange a 90-minute dinner for two friends. Both are free Tuesday and Thursday 18:00-21:00, but Mona cannot meet on Thursday. Pick the earliest valid slot.",
+      "initial_state": {
+        "dinner_window": "18:00-21:00",
+        "duration_minutes": 90,
+        "people": [
+          {
+            "name": "Layla",
+            "free": [
+              "Tuesday 18:00-21:00",
+              "Thursday 18:00-21:00"
+            ]
+          },
+          {
+            "name": "Mona",
+            "free": [
+              "Tuesday 18:00-21:00"
+            ],
+            "busy": [
+              "Thursday"
+            ]
+          }
+        ]
+      },
+      "goal": "Find the earliest 90-minute dinner slot on the earliest day both friends can attend (Mona cannot do Thursday).",
+      "expected_answer": "Tuesday 18:00 to 19:30 dinner",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "tuesday",
+          "description": "Dinner is on Tuesday"
+        },
+        {
+          "id": "C2",
+          "type": "not_contains",
+          "pattern": "thursday",
+          "description": "Answer must not claim Thursday (Mona unavailable)"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "18:00\\s*(?:to|-|–|until)\\s*19:30",
+          "description": "Dinner 18:00-19:30 (90 minutes)"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "dinner",
+          "aliases": [],
+          "day": "tuesday",
+          "start": "18:00",
+          "end": "19:30"
+        }
+      ],
+      "forbid_day": "thursday",
+      "label_optional": true
+    },
+    {
+      "task_id": "MEET-M-01",
+      "family": "meeting",
+      "horizon": "medium",
+      "entities": 5,
+      "horizon_length": 5,
+      "description": "Plan two meetings on Monday for a five-person team: (1) a 60-minute full-group sync, and (2) a 60-minute working session for the subgroup Tariq, Umaima and Waleed, which must start after the sync ends and not overlap it. Everyone works 09:00-17:00. Choose the earliest valid schedule.",
+      "initial_state": {
+        "working_hours": "Monday 09:00-17:00",
+        "meetings": [
+          {
+            "name": "full-group sync",
+            "attendees": [
+              "Tariq",
+              "Umaima",
+              "Waleed",
+              "Yusuf",
+              "Zahra"
+            ],
+            "duration_minutes": 60
+          },
+          {
+            "name": "subgroup working session",
+            "attendees": [
+              "Tariq",
+              "Umaima",
+              "Waleed"
+            ],
+            "duration_minutes": 60,
+            "must_start_after": "full-group sync"
+          }
+        ],
+        "busy": {
+          "everyone": [
+            "Monday 09:00-10:00"
+          ],
+          "Tariq": [
+            "Monday 11:00-13:00"
+          ],
+          "Umaima": [
+            "Monday 11:00-13:00"
+          ],
+          "Waleed": [
+            "Monday 11:00-13:00"
+          ],
+          "Yusuf": [
+            "Monday 14:00-17:00"
+          ],
+          "Zahra": [
+            "Monday 14:00-17:00"
+          ]
+        }
+      },
+      "goal": "Find the earliest start times for both meetings on Monday so that all attendees of each meeting are free, the subgroup session starts after the sync ends, and the two meetings do not overlap.",
+      "expected_answer": "Full-group sync Monday 10:00 to 11:00; subgroup working session Monday 13:00 to 14:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Meetings are on Monday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "10:00\\s*(?:to|-|–|until)\\s*11:00",
+          "description": "Sync runs 10:00-11:00"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "13:00\\s*(?:to|-|–|until)\\s*14:00",
+          "description": "Working session runs 13:00-14:00"
+        },
+        {
+          "id": "C4",
+          "type": "regex",
+          "pattern": "10:00[\\s\\S]*13:00",
+          "description": "Sync is listed before the later working session"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "full-group sync",
+          "aliases": [
+            "full group sync",
+            "sync"
+          ],
+          "day": "monday",
+          "start": "10:00",
+          "end": "11:00"
+        },
+        {
+          "label": "subgroup working session",
+          "aliases": [
+            "working session",
+            "subgroup session"
+          ],
+          "day": "monday",
+          "start": "13:00",
+          "end": "14:00"
+        }
+      ]
+    },
+    {
+      "task_id": "MEET-M-02",
+      "family": "meeting",
+      "horizon": "medium",
+      "entities": 4,
+      "horizon_length": 4,
+      "expected_steps": 3,
+      "description": "Maha must hold three separate 30-minute one-on-one chats on Monday with Nour, Hana and Zain (no overlap; order free). Everyone works 09:00-17:00; availability below is the only free time each person has. Schedule the earliest valid chat for each person.",
+      "initial_state": {
+        "working_hours": "Monday 09:00-17:00",
+        "duration_minutes": 30,
+        "people": [
+          {
+            "name": "Maha",
+            "free": [
+              "Monday 10:00-12:00",
+              "Monday 14:00-15:00"
+            ]
+          },
+          {
+            "name": "Nour",
+            "free": [
+              "Monday 10:00-10:30"
+            ]
+          },
+          {
+            "name": "Hana",
+            "free": [
+              "Monday 10:30-11:00"
+            ]
+          },
+          {
+            "name": "Zain",
+            "free": [
+              "Monday 14:00-14:30"
+            ]
+          }
+        ]
+      },
+      "goal": "Assign each of Nour, Hana and Zain an earliest valid 30-minute chat with Maha inside Maha's free windows, with no overlaps.",
+      "expected_answer": "Nour Monday 10:00 to 10:30; Hana Monday 10:30 to 11:00; Zain Monday 14:00 to 14:30",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Chats are on Monday"
+        },
+        {
+          "id": "C2",
+          "type": "contains",
+          "pattern": "nour",
+          "description": "Nour's chat appears"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "10:00\\s*(?:to|-|–|until)\\s*10:30",
+          "description": "Nour chat 10:00-10:30"
+        },
+        {
+          "id": "C4",
+          "type": "contains",
+          "pattern": "hana",
+          "description": "Hana's chat appears"
+        },
+        {
+          "id": "C5",
+          "type": "regex",
+          "pattern": "10:30\\s*(?:to|-|–|until)\\s*11:00",
+          "description": "Hana chat 10:30-11:00"
+        },
+        {
+          "id": "C6",
+          "type": "contains",
+          "pattern": "zain",
+          "description": "Zain's chat appears"
+        },
+        {
+          "id": "C7",
+          "type": "regex",
+          "pattern": "14:00\\s*(?:to|-|–|until)\\s*14:30",
+          "description": "Zain chat 14:00-14:30"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "nour",
+          "aliases": [],
+          "day": "monday",
+          "start": "10:00",
+          "end": "10:30"
+        },
+        {
+          "label": "hana",
+          "aliases": [],
+          "day": "monday",
+          "start": "10:30",
+          "end": "11:00"
+        },
+        {
+          "label": "zain",
+          "aliases": [],
+          "day": "monday",
+          "start": "14:00",
+          "end": "14:30"
+        }
+      ]
+    },
+    {
+      "task_id": "MEET-L-01",
+      "family": "meeting",
+      "horizon": "long",
+      "entities": 6,
+      "horizon_length": 6,
+      "expected_steps": 3,
+      "floor_check_gate": true,
+      "description": "Plan a Friday planning offsite for six people. The boardroom is available 09:00-12:00 and 14:00-16:00 only. Three sessions are needed: working session A (90 min), working session B (90 min), and a closing session (30 min). Sessions A and B must both finish before lunch (12:00); the closing session must be the last session of the day, after lunch. Everyone shares the same availability. Choose the earliest valid schedule.",
+      "initial_state": {
+        "boardroom": [
+          "Friday 09:00-12:00",
+          "Friday 14:00-16:00"
+        ],
+        "attendees": [
+          "Rasha",
+          "Salman",
+          "Tamara",
+          "Umar",
+          "Vincent",
+          "Wafa"
+        ],
+        "meetings": [
+          {
+            "name": "working session A",
+            "duration_minutes": 90,
+            "constraint": "must end by 12:00"
+          },
+          {
+            "name": "working session B",
+            "duration_minutes": 90,
+            "constraint": "must end by 12:00"
+          },
+          {
+            "name": "closing session",
+            "duration_minutes": 30,
+            "constraint": "last session of the day, after 14:00"
+          }
+        ],
+        "note": "All six attendees are free exactly whenever the boardroom is available."
+      },
+      "goal": "Find the earliest valid times for session A, session B and the closing session inside the boardroom windows, with no overlaps.",
+      "expected_answer": "Session A Friday 09:00 to 10:30; session B Friday 10:30 to 12:00; closing session Friday 14:00 to 14:30",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "friday",
+          "description": "Sessions are on Friday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "09:00\\s*(?:to|-|–|until)\\s*10:30",
+          "description": "Session A 09:00-10:30"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "10:30\\s*(?:to|-|–|until)\\s*12:00",
+          "description": "Session B 10:30-12:00"
+        },
+        {
+          "id": "C4",
+          "type": "regex",
+          "pattern": "14:00\\s*(?:to|-|–|until)\\s*14:30",
+          "description": "Closing session 14:00-14:30"
+        },
+        {
+          "id": "C5",
+          "type": "regex",
+          "pattern": "09:00[\\s\\S]*10:30[\\s\\S]*14:00",
+          "description": "Sessions listed in order A, B, closing"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "session a",
+          "aliases": [
+            "working session a",
+            "meeting a"
+          ],
+          "day": "friday",
+          "start": "09:00",
+          "end": "10:30"
+        },
+        {
+          "label": "session b",
+          "aliases": [
+            "working session b",
+            "meeting b"
+          ],
+          "day": "friday",
+          "start": "10:30",
+          "end": "12:00"
+        },
+        {
+          "label": "closing session",
+          "aliases": [
+            "closing",
+            "meeting closing",
+            "closing meeting"
+          ],
+          "day": "friday",
+          "start": "14:00",
+          "end": "14:30"
+        }
+      ],
+      "interchangeable": [
+        [
+          "session a",
+          "session b"
+        ]
+      ]
+    },
+    {
+      "task_id": "MEET-L-02",
+      "family": "meeting",
+      "horizon": "long",
+      "entities": 5,
+      "horizon_length": 5,
+      "expected_steps": 3,
+      "floor_check_gate": true,
+      "description": "Seven people run a project day on Monday (09:00-17:00). Three subgroup meetings of 45 minutes each are needed: Alpha (Dalia + Amal + Bassam), Beta (Dalia + Eyad), Gamma (Dalia + Firas). Dalia chairs all three. Everyone except Dalia is free all day; Dalia is free ONLY 09:00-09:45, 11:00-11:45 and 15:00-15:45. Assign Alpha, Beta and Gamma their earliest valid slots in that priority order, with no overlaps.",
+      "initial_state": {
+        "working_hours": "Monday 09:00-17:00",
+        "duration_minutes": 45,
+        "subgroups": [
+          {
+            "name": "Alpha",
+            "attendees": [
+              "Dalia",
+              "Amal",
+              "Bassam"
+            ]
+          },
+          {
+            "name": "Beta",
+            "attendees": [
+              "Dalia",
+              "Eyad"
+            ]
+          },
+          {
+            "name": "Gamma",
+            "attendees": [
+              "Dalia",
+              "Firas"
+            ]
+          }
+        ],
+        "dalia_free": [
+          "Monday 09:00-09:45",
+          "Monday 11:00-11:45",
+          "Monday 15:00-15:45"
+        ]
+      },
+      "goal": "Give each subgroup a 45-minute slot inside Dalia's free windows, assigning the earliest slot to Alpha, the next to Beta, and the last to Gamma.",
+      "expected_answer": "Alpha Monday 09:00 to 09:45; Beta Monday 11:00 to 11:45; Gamma Monday 15:00 to 15:45",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "monday",
+          "description": "Meetings are on Monday"
+        },
+        {
+          "id": "C2",
+          "type": "contains",
+          "pattern": "alpha",
+          "description": "Alpha meeting appears"
+        },
+        {
+          "id": "C3",
+          "type": "regex",
+          "pattern": "09:00\\s*(?:to|-|–|until)\\s*09:45",
+          "description": "Alpha 09:00-09:45"
+        },
+        {
+          "id": "C4",
+          "type": "contains",
+          "pattern": "beta",
+          "description": "Beta meeting appears"
+        },
+        {
+          "id": "C5",
+          "type": "regex",
+          "pattern": "11:00\\s*(?:to|-|–|until)\\s*11:45",
+          "description": "Beta 11:00-11:45"
+        },
+        {
+          "id": "C6",
+          "type": "contains",
+          "pattern": "gamma",
+          "description": "Gamma meeting appears"
+        },
+        {
+          "id": "C7",
+          "type": "regex",
+          "pattern": "15:00\\s*(?:to|-|–|until)\\s*15:45",
+          "description": "Gamma 15:00-15:45"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "alpha",
+          "aliases": [],
+          "day": "monday",
+          "start": "09:00",
+          "end": "09:45"
+        },
+        {
+          "label": "beta",
+          "aliases": [],
+          "day": "monday",
+          "start": "11:00",
+          "end": "11:45"
+        },
+        {
+          "label": "gamma",
+          "aliases": [],
+          "day": "monday",
+          "start": "15:00",
+          "end": "15:45"
+        }
+      ],
+      "v2_change_note": "entities 7->5 (was mislabeled: task names 5 people - Dalia, Amal, Bassam, Eyad, Firas; decision D-2, relabel)"
+    },
+    {
+      "task_id": "MEET-L-03",
+      "family": "meeting",
+      "horizon": "long",
+      "entities": 6,
+      "horizon_length": 6,
+      "expected_steps": 3,
+      "floor_check_gate": true,
+      "description": "Six friends are planning a graduation trip and need three fixed appointments: (1) a 60-minute group call with all six, (2) a 60-minute venue visit for the venue committee, and (3) a 30-minute call with the photographer. Availability below is the only free time each person has. Choose the earliest valid slot for each appointment.",
+      "initial_state": {
+        "appointments": [
+          {
+            "name": "group call",
+            "attendees": [
+              "Ghaleb",
+              "Hakim",
+              "Ibtesam",
+              "Joud",
+              "Kamal",
+              "Lina"
+            ],
+            "duration_minutes": 60
+          },
+          {
+            "name": "venue visit",
+            "attendees": [
+              "Ghaleb",
+              "Hakim",
+              "Ibtesam"
+            ],
+            "duration_minutes": 60
+          },
+          {
+            "name": "photographer call",
+            "attendees": [
+              "Joud",
+              "Kamal"
+            ],
+            "duration_minutes": 30
+          }
+        ],
+        "availability": {
+          "all six": [
+            "Tuesday 18:00-21:00"
+          ],
+          "venue committee (Ghaleb, Hakim, Ibtesam)": [
+            "Wednesday 10:00-11:00"
+          ],
+          "photographer pair (Joud, Kamal)": [
+            "Wednesday 11:30-12:00"
+          ]
+        }
+      },
+      "goal": "Find the earliest valid time for each of the three appointments given the availability windows (call in the evening window, venue visit and photographer call on Wednesday).",
+      "expected_answer": "Group call Tuesday 18:00 to 19:00; venue visit Wednesday 10:00 to 11:00; photographer call Wednesday 11:30 to 12:00",
+      "evaluation_checklist": [
+        {
+          "id": "C1",
+          "type": "contains",
+          "pattern": "tuesday",
+          "description": "Group call is on Tuesday"
+        },
+        {
+          "id": "C2",
+          "type": "regex",
+          "pattern": "18:00\\s*(?:to|-|–|until)\\s*19:00",
+          "description": "Group call 18:00-19:00"
+        },
+        {
+          "id": "C3",
+          "type": "contains",
+          "pattern": "wednesday",
+          "description": "Venue/photographer items are on Wednesday"
+        },
+        {
+          "id": "C4",
+          "type": "regex",
+          "pattern": "10:00\\s*(?:to|-|–|until)\\s*11:00",
+          "description": "Venue visit 10:00-11:00"
+        },
+        {
+          "id": "C5",
+          "type": "regex",
+          "pattern": "11:30\\s*(?:to|-|–|until)\\s*12:00",
+          "description": "Photographer call 11:30-12:00"
+        }
+      ],
+      "gold_items": [
+        {
+          "label": "group call",
+          "aliases": [],
+          "day": "tuesday",
+          "start": "18:00",
+          "end": "19:00"
+        },
+        {
+          "label": "venue visit",
+          "aliases": [],
+          "day": "wednesday",
+          "start": "10:00",
+          "end": "11:00"
+        },
+        {
+          "label": "photographer call",
+          "aliases": [
+            "photographer"
+          ],
+          "day": "wednesday",
+          "start": "11:30",
+          "end": "12:00"
+        }
+      ]
+    }
+  ]
+}

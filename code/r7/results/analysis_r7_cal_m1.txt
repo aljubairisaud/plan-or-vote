@@ -1,0 +1,29 @@
+r7_cal_m1 np_calendar: 1000 paired tasks; incomplete none; A = V1 (first sample of the V call)
+series   tokens  pass/run  pass^3  pass@3   cap
+A           897     0.335   0.127   0.570  0.00
+B          1770     0.300   0.109   0.519  0.00
+C          3377     0.346   0.107   0.608  0.11
+D          2488     0.341   0.136   0.581  0.00
+T0          922     0.356   0.231   0.490  0.00
+S5         1815     0.294   0.235   0.350  0.00
+Bb         1678     0.337   0.140   0.552  0.00
+V1          897     0.335   0.127   0.570  0.00
+V3         1804     0.369   0.181   0.573  0.00
+V5         2705     0.398   0.224   0.576  0.00
+V7         3605     0.407   0.260   0.561  0.00
+PRIMARY (P - spend-matched vote)
+  B                  pass3    -0.070 95%[-0.095,-0.046] p_holm=0.000 equiv±.05=False
+  B                  pass_run -0.068 95%[-0.090,-0.046] p_holm=0.000 equiv±.05=False
+  C                  pass3    -0.144 95%[-0.170,-0.120] p_holm=0.000 equiv±.05=False
+  C                  pass_run -0.059 95%[-0.078,-0.039] p_holm=0.000 equiv±.05=False
+  D                  pass3    -0.078 95%[-0.102,-0.055] p_holm=0.000 equiv±.05=False
+  D                  pass_run -0.050 95%[-0.071,-0.029] p_holm=0.000 equiv±.05=False
+SECONDARY
+  T0-A               pass3    +0.104 95%[+0.079,+0.130] p_holm=0.000 equiv±.05=False
+  T0-A               pass_run +0.020 95%[-0.001,+0.042] p_holm=0.065 equiv±.05=True
+  S5-A               pass3    +0.108 95%[+0.079,+0.137] p_holm=0.000 equiv±.05=False
+  S5-A               pass_run -0.041 95%[-0.070,-0.014] p_holm=0.019 equiv±.05=False
+  Bb-B               pass3    +0.031 95%[+0.005,+0.057] p_holm=0.049 equiv±.05=False
+  Bb-B               pass_run +0.037 95%[+0.014,+0.061] p_holm=0.011 equiv±.05=False
+  Bb-vote(matched)   pass3    -0.034 95%[-0.059,-0.007] p_holm=0.046 equiv±.05=False
+  Bb-vote(matched)   pass_run -0.028 95%[-0.049,-0.006] p_holm=0.049 equiv±.05=True

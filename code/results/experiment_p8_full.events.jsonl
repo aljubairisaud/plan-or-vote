@@ -1,0 +1,122 @@
+{"t": "2026-11-09T17:46:38+00:00", "kind": "start", "experiment": "p8_full", "mode": "live", "arms": ["a_vote5", "a_t03"], "seeds": [201, 202, 203], "protocol": "72c88ae36b9bf49f", "resume": 0, "spent": 0.0}
+{"t": "2026-11-09T17:52:15+00:00", "kind": "progress", "written": 50, "total": 6000, "spent": 0.0433, "rate": 0.15, "warns": {"vote_tie": 9}}
+{"t": "2026-11-09T17:58:53+00:00", "kind": "progress", "written": 100, "total": 6000, "spent": 0.0907, "rate": 0.14, "warns": {"vote_tie": 23}}
+{"t": "2026-11-09T18:05:42+00:00", "kind": "progress", "written": 150, "total": 6000, "spent": 0.1302, "rate": 0.13, "warns": {"vote_tie": 30}}
+{"t": "2026-11-09T18:13:02+00:00", "kind": "progress", "written": 200, "total": 6000, "spent": 0.175, "rate": 0.13, "warns": {"vote_tie": 41}}
+{"t": "2026-11-09T18:20:14+00:00", "kind": "progress", "written": 250, "total": 6000, "spent": 0.2162, "rate": 0.12, "warns": {"vote_tie": 48}}
+{"t": "2026-11-09T18:27:36+00:00", "kind": "progress", "written": 300, "total": 6000, "spent": 0.2648, "rate": 0.12, "warns": {"vote_tie": 54, "finish_length": 1}}
+{"t": "2026-11-09T18:35:10+00:00", "kind": "progress", "written": 350, "total": 6000, "spent": 0.3027, "rate": 0.12, "warns": {"vote_tie": 63, "finish_length": 1}}
+{"t": "2026-11-09T18:43:21+00:00", "kind": "progress", "written": 400, "total": 6000, "spent": 0.3494, "rate": 0.12, "warns": {"vote_tie": 76, "finish_length": 1}}
+{"t": "2026-11-09T18:51:10+00:00", "kind": "progress", "written": 450, "total": 6000, "spent": 0.3949, "rate": 0.12, "warns": {"vote_tie": 89, "finish_length": 1}}
+{"t": "2026-11-09T18:57:16+00:00", "kind": "progress", "written": 500, "total": 6000, "spent": 0.4361, "rate": 0.12, "warns": {"vote_tie": 104, "finish_length": 1}}
+{"t": "2026-11-09T19:03:39+00:00", "kind": "progress", "written": 550, "total": 6000, "spent": 0.4875, "rate": 0.12, "warns": {"vote_tie": 115, "finish_length": 1}}
+{"t": "2026-11-09T19:09:54+00:00", "kind": "progress", "written": 600, "total": 6000, "spent": 0.5271, "rate": 0.12, "warns": {"vote_tie": 123, "finish_length": 1}}
+{"t": "2026-11-09T19:15:57+00:00", "kind": "progress", "written": 650, "total": 6000, "spent": 0.57, "rate": 0.12, "warns": {"vote_tie": 135, "finish_length": 1}}
+{"t": "2026-11-09T19:22:49+00:00", "kind": "progress", "written": 700, "total": 6000, "spent": 0.6181, "rate": 0.12, "warns": {"vote_tie": 148, "finish_length": 1}}
+{"t": "2026-11-09T19:29:37+00:00", "kind": "progress", "written": 750, "total": 6000, "spent": 0.661, "rate": 0.12, "warns": {"vote_tie": 155, "finish_length": 1}}
+{"t": "2026-11-09T19:36:09+00:00", "kind": "progress", "written": 800, "total": 6000, "spent": 0.7049, "rate": 0.12, "warns": {"vote_tie": 168, "finish_length": 2}}
+{"t": "2026-11-09T19:42:44+00:00", "kind": "progress", "written": 850, "total": 6000, "spent": 0.7544, "rate": 0.12, "warns": {"vote_tie": 181, "finish_length": 2}}
+{"t": "2026-11-09T19:49:54+00:00", "kind": "progress", "written": 900, "total": 6000, "spent": 0.7966, "rate": 0.12, "warns": {"vote_tie": 188, "finish_length": 2}}
+{"t": "2026-11-09T19:56:30+00:00", "kind": "progress", "written": 950, "total": 6000, "spent": 0.8341, "rate": 0.12, "warns": {"vote_tie": 199, "finish_length": 3, "empty_answer": 1}}
+{"t": "2026-11-09T20:02:57+00:00", "kind": "progress", "written": 1000, "total": 6000, "spent": 0.8813, "rate": 0.12, "warns": {"vote_tie": 207, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:09:53+00:00", "kind": "progress", "written": 1050, "total": 6000, "spent": 0.9313, "rate": 0.12, "warns": {"vote_tie": 218, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:16:28+00:00", "kind": "progress", "written": 1100, "total": 6000, "spent": 0.9751, "rate": 0.12, "warns": {"vote_tie": 225, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:23:09+00:00", "kind": "progress", "written": 1150, "total": 6000, "spent": 1.0171, "rate": 0.12, "warns": {"vote_tie": 233, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:29:31+00:00", "kind": "progress", "written": 1200, "total": 6000, "spent": 1.0613, "rate": 0.12, "warns": {"vote_tie": 245, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:35:52+00:00", "kind": "progress", "written": 1250, "total": 6000, "spent": 1.1062, "rate": 0.12, "warns": {"vote_tie": 254, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:42:27+00:00", "kind": "progress", "written": 1300, "total": 6000, "spent": 1.154, "rate": 0.12, "warns": {"vote_tie": 266, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:49:20+00:00", "kind": "progress", "written": 1350, "total": 6000, "spent": 1.2039, "rate": 0.12, "warns": {"vote_tie": 283, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T20:56:52+00:00", "kind": "progress", "written": 1400, "total": 6000, "spent": 1.2551, "rate": 0.12, "warns": {"vote_tie": 297, "finish_length": 4, "empty_answer": 1}}
+{"t": "2026-11-09T21:04:06+00:00", "kind": "progress", "written": 1450, "total": 6000, "spent": 1.3045, "rate": 0.12, "warns": {"vote_tie": 309, "finish_length": 4, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:10:45+00:00", "kind": "progress", "written": 1500, "total": 6000, "spent": 1.3519, "rate": 0.12, "warns": {"vote_tie": 318, "finish_length": 4, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:17:30+00:00", "kind": "progress", "written": 1550, "total": 6000, "spent": 1.3945, "rate": 0.12, "warns": {"vote_tie": 329, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:22:46+00:00", "kind": "progress", "written": 1600, "total": 6000, "spent": 1.4324, "rate": 0.12, "warns": {"vote_tie": 334, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:28:20+00:00", "kind": "progress", "written": 1650, "total": 6000, "spent": 1.4752, "rate": 0.12, "warns": {"vote_tie": 347, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:34:04+00:00", "kind": "progress", "written": 1700, "total": 6000, "spent": 1.5154, "rate": 0.12, "warns": {"vote_tie": 358, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:39:52+00:00", "kind": "progress", "written": 1750, "total": 6000, "spent": 1.5624, "rate": 0.13, "warns": {"vote_tie": 369, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:46:21+00:00", "kind": "progress", "written": 1800, "total": 6000, "spent": 1.604, "rate": 0.13, "warns": {"vote_tie": 379, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:52:25+00:00", "kind": "progress", "written": 1850, "total": 6000, "spent": 1.6511, "rate": 0.13, "warns": {"vote_tie": 387, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T21:59:32+00:00", "kind": "progress", "written": 1900, "total": 6000, "spent": 1.6988, "rate": 0.13, "warns": {"vote_tie": 397, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:06:34+00:00", "kind": "progress", "written": 1950, "total": 6000, "spent": 1.7429, "rate": 0.13, "warns": {"vote_tie": 403, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:13:18+00:00", "kind": "progress", "written": 2000, "total": 6000, "spent": 1.7811, "rate": 0.12, "warns": {"vote_tie": 413, "finish_length": 5, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:19:10+00:00", "kind": "progress", "written": 2050, "total": 6000, "spent": 1.8263, "rate": 0.13, "warns": {"vote_tie": 425, "finish_length": 6, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:24:37+00:00", "kind": "progress", "written": 2100, "total": 6000, "spent": 1.869, "rate": 0.13, "warns": {"vote_tie": 433, "finish_length": 6, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:30:03+00:00", "kind": "progress", "written": 2150, "total": 6000, "spent": 1.9108, "rate": 0.13, "warns": {"vote_tie": 439, "finish_length": 6, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:36:09+00:00", "kind": "progress", "written": 2200, "total": 6000, "spent": 1.9631, "rate": 0.13, "warns": {"vote_tie": 453, "finish_length": 6, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:41:30+00:00", "kind": "progress", "written": 2250, "total": 6000, "spent": 2.0082, "rate": 0.13, "warns": {"vote_tie": 465, "finish_length": 6, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:47:09+00:00", "kind": "progress", "written": 2300, "total": 6000, "spent": 2.054, "rate": 0.13, "warns": {"vote_tie": 475, "finish_length": 7, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:52:50+00:00", "kind": "progress", "written": 2350, "total": 6000, "spent": 2.0971, "rate": 0.13, "warns": {"vote_tie": 484, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T22:58:31+00:00", "kind": "progress", "written": 2400, "total": 6000, "spent": 2.1428, "rate": 0.13, "warns": {"vote_tie": 493, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:04:08+00:00", "kind": "progress", "written": 2450, "total": 6000, "spent": 2.1896, "rate": 0.13, "warns": {"vote_tie": 504, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:10:44+00:00", "kind": "progress", "written": 2500, "total": 6000, "spent": 2.2364, "rate": 0.13, "warns": {"vote_tie": 514, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:16:39+00:00", "kind": "progress", "written": 2550, "total": 6000, "spent": 2.2806, "rate": 0.13, "warns": {"vote_tie": 523, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:22:21+00:00", "kind": "progress", "written": 2600, "total": 6000, "spent": 2.3198, "rate": 0.13, "warns": {"vote_tie": 530, "finish_length": 8, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:28:00+00:00", "kind": "progress", "written": 2650, "total": 6000, "spent": 2.3665, "rate": 0.13, "warns": {"vote_tie": 542, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:34:14+00:00", "kind": "progress", "written": 2700, "total": 6000, "spent": 2.4103, "rate": 0.13, "warns": {"vote_tie": 549, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:40:48+00:00", "kind": "progress", "written": 2750, "total": 6000, "spent": 2.4533, "rate": 0.13, "warns": {"vote_tie": 558, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:48:00+00:00", "kind": "progress", "written": 2800, "total": 6000, "spent": 2.5022, "rate": 0.13, "warns": {"vote_tie": 568, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-09T23:54:46+00:00", "kind": "progress", "written": 2850, "total": 6000, "spent": 2.5422, "rate": 0.13, "warns": {"vote_tie": 581, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:02:11+00:00", "kind": "progress", "written": 2900, "total": 6000, "spent": 2.5867, "rate": 0.13, "warns": {"vote_tie": 589, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:09:16+00:00", "kind": "progress", "written": 2950, "total": 6000, "spent": 2.6327, "rate": 0.13, "warns": {"vote_tie": 599, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:15:57+00:00", "kind": "progress", "written": 3000, "total": 6000, "spent": 2.6759, "rate": 0.13, "warns": {"vote_tie": 613, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:22:21+00:00", "kind": "progress", "written": 3050, "total": 6000, "spent": 2.7206, "rate": 0.13, "warns": {"vote_tie": 623, "finish_length": 9, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:28:25+00:00", "kind": "progress", "written": 3100, "total": 6000, "spent": 2.7654, "rate": 0.13, "warns": {"vote_tie": 634, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:34:04+00:00", "kind": "progress", "written": 3150, "total": 6000, "spent": 2.8091, "rate": 0.13, "warns": {"vote_tie": 646, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:39:49+00:00", "kind": "progress", "written": 3200, "total": 6000, "spent": 2.8549, "rate": 0.13, "warns": {"vote_tie": 654, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:44:51+00:00", "kind": "progress", "written": 3250, "total": 6000, "spent": 2.896, "rate": 0.13, "warns": {"vote_tie": 662, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:49:58+00:00", "kind": "progress", "written": 3300, "total": 6000, "spent": 2.9413, "rate": 0.13, "warns": {"vote_tie": 675, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T00:55:35+00:00", "kind": "progress", "written": 3350, "total": 6000, "spent": 2.9797, "rate": 0.13, "warns": {"vote_tie": 685, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T01:00:36+00:00", "kind": "progress", "written": 3400, "total": 6000, "spent": 3.0133, "rate": 0.13, "warns": {"vote_tie": 692, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T01:07:15+00:00", "kind": "progress", "written": 3450, "total": 6000, "spent": 3.0595, "rate": 0.13, "warns": {"vote_tie": 699, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T01:13:41+00:00", "kind": "progress", "written": 3500, "total": 6000, "spent": 3.1017, "rate": 0.13, "warns": {"vote_tie": 706, "finish_length": 10, "empty_answer": 1, "ceiling_80": 1}}
+{"t": "2026-11-10T01:19:34+00:00", "kind": "progress", "written": 3550, "total": 6000, "spent": 3.1473, "rate": 0.13, "warns": {"vote_tie": 720, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:25:01+00:00", "kind": "progress", "written": 3600, "total": 6000, "spent": 3.1849, "rate": 0.13, "warns": {"vote_tie": 727, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:30:40+00:00", "kind": "progress", "written": 3650, "total": 6000, "spent": 3.2292, "rate": 0.13, "warns": {"vote_tie": 741, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:36:31+00:00", "kind": "progress", "written": 3700, "total": 6000, "spent": 3.2663, "rate": 0.13, "warns": {"vote_tie": 750, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:41:35+00:00", "kind": "progress", "written": 3750, "total": 6000, "spent": 3.3081, "rate": 0.13, "warns": {"vote_tie": 761, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:47:20+00:00", "kind": "progress", "written": 3800, "total": 6000, "spent": 3.3521, "rate": 0.13, "warns": {"vote_tie": 775, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:52:38+00:00", "kind": "progress", "written": 3850, "total": 6000, "spent": 3.3845, "rate": 0.13, "warns": {"vote_tie": 781, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T01:59:01+00:00", "kind": "progress", "written": 3900, "total": 6000, "spent": 3.4323, "rate": 0.13, "warns": {"vote_tie": 795, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:05:15+00:00", "kind": "progress", "written": 3950, "total": 6000, "spent": 3.472, "rate": 0.13, "warns": {"vote_tie": 801, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:11:45+00:00", "kind": "progress", "written": 4000, "total": 6000, "spent": 3.5079, "rate": 0.13, "warns": {"vote_tie": 809, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:18:12+00:00", "kind": "progress", "written": 4050, "total": 6000, "spent": 3.5524, "rate": 0.13, "warns": {"vote_tie": 824, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:26:32+00:00", "kind": "progress", "written": 4100, "total": 6000, "spent": 3.5963, "rate": 0.13, "warns": {"vote_tie": 834, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:32:22+00:00", "kind": "progress", "written": 4150, "total": 6000, "spent": 3.638, "rate": 0.13, "warns": {"vote_tie": 843, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:38:52+00:00", "kind": "progress", "written": 4200, "total": 6000, "spent": 3.6759, "rate": 0.13, "warns": {"vote_tie": 849, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:44:42+00:00", "kind": "progress", "written": 4250, "total": 6000, "spent": 3.7174, "rate": 0.13, "warns": {"vote_tie": 861, "finish_length": 10, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:51:45+00:00", "kind": "progress", "written": 4300, "total": 6000, "spent": 3.7668, "rate": 0.13, "warns": {"vote_tie": 869, "finish_length": 11, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T02:58:35+00:00", "kind": "progress", "written": 4350, "total": 6000, "spent": 3.8123, "rate": 0.13, "warns": {"vote_tie": 877, "finish_length": 11, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:05:24+00:00", "kind": "progress", "written": 4400, "total": 6000, "spent": 3.8542, "rate": 0.13, "warns": {"vote_tie": 885, "finish_length": 11, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:12:28+00:00", "kind": "progress", "written": 4450, "total": 6000, "spent": 3.895, "rate": 0.13, "warns": {"vote_tie": 894, "finish_length": 12, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:18:50+00:00", "kind": "progress", "written": 4500, "total": 6000, "spent": 3.9385, "rate": 0.13, "warns": {"vote_tie": 903, "finish_length": 13, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:25:42+00:00", "kind": "progress", "written": 4550, "total": 6000, "spent": 3.9865, "rate": 0.13, "warns": {"vote_tie": 916, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:32:46+00:00", "kind": "progress", "written": 4600, "total": 6000, "spent": 4.0379, "rate": 0.13, "warns": {"vote_tie": 926, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:39:57+00:00", "kind": "progress", "written": 4650, "total": 6000, "spent": 4.081, "rate": 0.13, "warns": {"vote_tie": 930, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:46:54+00:00", "kind": "progress", "written": 4700, "total": 6000, "spent": 4.1344, "rate": 0.13, "warns": {"vote_tie": 941, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:53:51+00:00", "kind": "progress", "written": 4750, "total": 6000, "spent": 4.1793, "rate": 0.13, "warns": {"vote_tie": 952, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T03:59:41+00:00", "kind": "progress", "written": 4800, "total": 6000, "spent": 4.2269, "rate": 0.13, "warns": {"vote_tie": 963, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:06:21+00:00", "kind": "progress", "written": 4850, "total": 6000, "spent": 4.2649, "rate": 0.13, "warns": {"vote_tie": 970, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:12:27+00:00", "kind": "progress", "written": 4900, "total": 6000, "spent": 4.3021, "rate": 0.13, "warns": {"vote_tie": 978, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:19:18+00:00", "kind": "progress", "written": 4950, "total": 6000, "spent": 4.3481, "rate": 0.13, "warns": {"vote_tie": 986, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:25:42+00:00", "kind": "progress", "written": 5000, "total": 6000, "spent": 4.3912, "rate": 0.13, "warns": {"vote_tie": 990, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:32:12+00:00", "kind": "progress", "written": 5050, "total": 6000, "spent": 4.4343, "rate": 0.13, "warns": {"vote_tie": 999, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:38:37+00:00", "kind": "progress", "written": 5100, "total": 6000, "spent": 4.4826, "rate": 0.13, "warns": {"vote_tie": 1008, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:45:33+00:00", "kind": "progress", "written": 5150, "total": 6000, "spent": 4.526, "rate": 0.13, "warns": {"vote_tie": 1017, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:51:50+00:00", "kind": "progress", "written": 5200, "total": 6000, "spent": 4.5684, "rate": 0.13, "warns": {"vote_tie": 1025, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T04:58:53+00:00", "kind": "progress", "written": 5250, "total": 6000, "spent": 4.6117, "rate": 0.13, "warns": {"vote_tie": 1035, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:06:51+00:00", "kind": "progress", "written": 5300, "total": 6000, "spent": 4.6616, "rate": 0.13, "warns": {"vote_tie": 1048, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:15:26+00:00", "kind": "progress", "written": 5350, "total": 6000, "spent": 4.7139, "rate": 0.13, "warns": {"vote_tie": 1059, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:22:14+00:00", "kind": "progress", "written": 5400, "total": 6000, "spent": 4.7566, "rate": 0.13, "warns": {"vote_tie": 1065, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:29:32+00:00", "kind": "progress", "written": 5450, "total": 6000, "spent": 4.8058, "rate": 0.13, "warns": {"vote_tie": 1075, "finish_length": 14, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:36:23+00:00", "kind": "progress", "written": 5500, "total": 6000, "spent": 4.8501, "rate": 0.13, "warns": {"vote_tie": 1089, "finish_length": 15, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:43:01+00:00", "kind": "progress", "written": 5550, "total": 6000, "spent": 4.8981, "rate": 0.13, "warns": {"vote_tie": 1099, "finish_length": 15, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:50:08+00:00", "kind": "progress", "written": 5600, "total": 6000, "spent": 4.9479, "rate": 0.13, "warns": {"vote_tie": 1114, "finish_length": 15, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T05:56:31+00:00", "kind": "progress", "written": 5650, "total": 6000, "spent": 4.9865, "rate": 0.13, "warns": {"vote_tie": 1124, "finish_length": 15, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:03:05+00:00", "kind": "progress", "written": 5700, "total": 6000, "spent": 5.0285, "rate": 0.13, "warns": {"vote_tie": 1134, "finish_length": 15, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:10:43+00:00", "kind": "progress", "written": 5750, "total": 6000, "spent": 5.071, "rate": 0.13, "warns": {"vote_tie": 1146, "finish_length": 16, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:18:11+00:00", "kind": "progress", "written": 5800, "total": 6000, "spent": 5.1153, "rate": 0.13, "warns": {"vote_tie": 1155, "finish_length": 16, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:25:03+00:00", "kind": "progress", "written": 5850, "total": 6000, "spent": 5.1598, "rate": 0.13, "warns": {"vote_tie": 1161, "finish_length": 16, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:31:33+00:00", "kind": "progress", "written": 5900, "total": 6000, "spent": 5.2056, "rate": 0.13, "warns": {"vote_tie": 1167, "finish_length": 16, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:38:41+00:00", "kind": "progress", "written": 5950, "total": 6000, "spent": 5.2494, "rate": 0.13, "warns": {"vote_tie": 1176, "finish_length": 17, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:46:23+00:00", "kind": "progress", "written": 6000, "total": 6000, "spent": 5.2973, "rate": 0.13, "warns": {"vote_tie": 1183, "finish_length": 17, "empty_answer": 1, "ceiling_80": 2}}
+{"t": "2026-11-10T06:46:24+00:00", "kind": "end", "runs": 6000, "cost": 5.2973, "gates": {"parseability": 0.9998, "exhaustion": 0.0, "warns": {"vote_tie": 1183, "finish_length": 17, "empty_answer": 1, "ceiling_80": 2}}}

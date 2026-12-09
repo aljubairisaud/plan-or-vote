@@ -32,8 +32,12 @@ METRICS = ("pass3", "pass_run")
 
 
 def load(exp: str, results_dir: Path):
+    """One log file, or experiment_<id>.partN.jsonl parts in order (GitHub 100 MB file limit)."""
     p = results_dir / f"experiment_{exp}.jsonl"
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    parts = [p] if p.exists() else sorted(results_dir.glob(f"experiment_{exp}.part*.jsonl"),
+                                          key=lambda q: int(q.name.split(".part")[1].split(".")[0]))
+    assert parts, f"no log for {exp} in {results_dir}"
+    return [json.loads(l) for q in parts for l in q.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 def vote_runs(rec: dict, task: dict, ks):

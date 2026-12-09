@@ -12,15 +12,40 @@ three runs per task and method, with gpt-4o-mini-2024-07-18 and Qwen2.5-7B-Instr
 - Benchmark: [NATURAL PLAN](https://github.com/google-deepmind/natural-plan), commit `ca76db336072ff8931db43bc1ca8d381038cf073`, Apache-2.0.
   Task files in `code/` are derived from it.
 
+## Reproduce all results (one command, no API key, no GPU)
+
+```bash
+pip install -r requirements.txt     # Python 3.11
+python reproduce.py
+```
+
+This re-runs the pre-specified analysis on the raw logs of all 40,500 confirmatory runs (10,000 task-bootstrap
+resamples, seed 682; TOST margin ±0.05; Holm correction), the exploratory near-miss analysis and the main figure
+(`fig_tokens_reliability.pdf`), then checks every primary effect against the values reported in the paper.
+It ends with `ALL PRIMARY RESULTS REPRODUCED` (about 10–20 minutes on a laptop).
+
+Individual steps (run inside `code/`):
+
+```bash
+python r7/analyze_r7.py --experiment r7_cal_m1  --family np_calendar   # -> r7/results/analysis_r7_cal_m1.json
+python r7/analyze_r7.py --experiment r7_meet_m1 --family np_meeting
+python r7/near_miss_r7.py r7_cal_m1                                     # exploratory near-miss / external checker
+python r7/plot_r7.py fig.pdf r7_cal_m1 r7_meet_m1 r7_cal_m2full
+```
+
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `code/r7/` | Confirmatory study: runner `run_r7.py`, prompts `prompts_r7.py` (+ frozen `../prompts.py`), batch helper, vLLM server script, task subsets, 5-shot examples |
-| `code/r7/results/` | Raw logs of every model call (`experiment_*.jsonl.gz`), run protocols, analysis outputs (`analysis_*.json/.txt`, `near_miss_*.json`) |
-| `code/` | Shared scorer (`scorer_v2.py`, matches the official evaluator), pilot runners and task manifests |
+| `reproduce.py` | One-command reproduction and check (above) |
+| `code/r7/` | Confirmatory study: runner `run_r7.py`, prompts `prompts_r7.py` (+ frozen `../prompts.py`), analysis, batch helper, vLLM server script, task subsets, 5-shot examples |
+| `code/r7/results/` | Raw log of every model call (`experiment_*.jsonl`, plain JSON lines), run protocols, analysis outputs (`analysis_*.json/.txt`, `near_miss_*.json`) |
+| `code/` | Shared scorer (`scorer_v2.py`, matches the official evaluator; test: `test_np_parity.py`), pilot runners and task manifests |
 | `code/results/` | Raw logs of the pilot studies (135-task comparison `p5_grid*`, voting study `p7_s1`, `p8_full`) |
-| `review/` | AI-assisted scoping review: search, screening (two runs A/B), quality scoring, snowballing, evidence matrix, PRISMA counts. Raw search-API responses are zipped. Full texts of papers are not included (copyright). |
+| `review/` | AI-assisted scoping review: search, screening (two independent runs A/B), quality scoring, snowballing, evidence matrix, PRISMA counts, raw search-API responses. Full texts of papers are not included (copyright). |
+
+No file is compressed. The gpt-4o-mini calendar log is larger than GitHub's 100 MB file limit, so it is stored
+as `experiment_r7_cal_m1.part1.jsonl` … `part3.jsonl` (whole lines); the analysis scripts read the parts automatically.
 
 ## Experiments
 
@@ -32,29 +57,15 @@ three runs per task and method, with gpt-4o-mini-2024-07-18 and Qwen2.5-7B-Instr
 | `r7_cal_m2s300` | Qwen2.5-7B, transformers | calendar (partial) | 742, exploratory engine check only |
 
 The two Qwen batches use identical settings (the runner refuses to extend an experiment with a different task
-list) and are merged for analysis as `r7_cal_m2full`.
+list); `reproduce.py` merges them into `r7_cal_m2full` for analysis.
 
-## Reproduce the analysis (no API calls)
+## Re-run the models (costs API credit / needs a GPU)
 
-Python 3.11, `pip install numpy matplotlib openai`.
-
-```bash
-cd code
-gunzip -k r7/results/*.jsonl.gz results/*.jsonl.gz
-cat r7/results/experiment_r7_cal_m2v.jsonl r7/results/experiment_r7_cal_m2v700.jsonl > r7/results/experiment_r7_cal_m2full.jsonl
-python r7/analyze_r7.py --experiment r7_cal_m1     --family np_calendar
-python r7/analyze_r7.py --experiment r7_meet_m1    --family np_meeting
-python r7/analyze_r7.py --experiment r7_cal_m2full --family np_calendar
-python r7/near_miss_r7.py r7_cal_m1               # exploratory near-miss / external checker
-python r7/plot_r7.py fig_tokens_reliability.pdf r7_cal_m1 r7_meet_m1 r7_cal_m2full
-```
-
-Bootstrap: 10,000 task resamples, seed 682; TOST margin ±0.05; Holm correction.
-
-## Re-run the models
-
-- gpt-4o-mini: set `OPENAI_API_KEY`, then `python r7/run_r7.py --batch build|submit|poll|ingest ...` (see `r7/batch_r7.py`).
-  Seeds are best-effort on the API, so re-runs are new samples, not exact replays.
+- gpt-4o-mini (about US$10 at batch prices): set `OPENAI_API_KEY`, then in `code/`
+  `python r7/run_r7.py --batch build --family np_calendar --experiment-id <id>` followed by `--batch submit`,
+  `--batch poll` and `--batch ingest`, repeated once per round (plan, check and replan steps need 2–6 rounds;
+see the header of `r7/batch_r7.py`). `--dry-run` simulates the round trip offline.
+  API seeds are best-effort, so re-runs are new samples, not exact replays.
 - Qwen2.5-7B: start `r7/serve_vllm085.sh` (vLLM 0.8.5, bitsandbytes 4-bit, `unsloth/Qwen2.5-7B-Instruct-bnb-4bit`),
   then `python r7/run_r7.py --backend vllm --family np_calendar --experiment-id <id> --subset r7/qwen_subset300.json --arms A,B,C,D,V`.
   vLLM batches requests, so seeded samples are not bit-for-bit replayable.

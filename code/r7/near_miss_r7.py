@@ -75,7 +75,9 @@ def slot_of(ans):
 
 
 def main(exp):
-    recs = [json.loads(l) for l in (R7 / "results" / f"experiment_{exp}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    sys.path.insert(0, str(R7))
+    from analyze_r7 import load  # reads split logs too
+    recs = load(exp, R7 / "results")
     C = {t: constraints(MAN[t]["description"]) for t in MAN}
     DUR = {t: round(float(MAN[t]["duration"]) * 60) for t in MAN}
     gold = {t: (g["day"], mins(*g["start"].split(":")), mins(*g["end"].split(":"))) for t in MAN for g in MAN[t]["gold_items"][:1]}

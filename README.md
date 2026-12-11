@@ -33,6 +33,14 @@ python r7/near_miss_r7.py r7_cal_m1                                     # explor
 python r7/plot_r7.py fig.pdf r7_cal_m1 r7_meet_m1 r7_cal_m2full
 ```
 
+Sensitivity analyses (not pre-specified; added in internal review):
+
+```bash
+python r7/analyze_r7.py --experiment r7_cal_m1 --prompt-per-sample   # vote prompt paid once per sample -> analysis_<exp>_promptk.json
+python r7/constraint_scoring_r7.py r7_cal_m1                          # 103 ambiguous-gold tasks scored by constraints -> results/constraint_scoring/ambiguous/
+python r7/constraint_scoring_r7.py r7_cal_m1 --all                    # every task scored by constraints -> results/constraint_scoring/all/
+```
+
 ## Layout
 
 | Path | Contents |

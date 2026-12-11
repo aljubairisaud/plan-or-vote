@@ -40,7 +40,7 @@ def load(exp: str, results_dir: Path):
     return [json.loads(l) for q in parts for l in q.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-def vote_runs(rec: dict, task: dict, ks):
+def vote_runs(rec: dict, task: dict, ks, prompt_per_sample=False):  # True = sensitivity: each sample pays the prompt again (as k separate calls would)
     """Expand one V record into V_k pseudo-runs."""
     samples, toks, ptok = rec["vote_samples"], rec["sample_completion_tokens"], rec["vote_prompt_tokens"] or 0
     if not toks or any(t is None for t in toks):  # fallback: split API total by characters (flagged)
@@ -51,9 +51,10 @@ def vote_runs(rec: dict, task: dict, ks):
     for k in ks:
         used, spend = 0, ptok
         for j in range(k):
-            if spend + toks[j] > rec["ceiling_tokens"]:
+            extra = ptok if (prompt_per_sample and j > 0) else 0
+            if spend + extra + toks[j] > rec["ceiling_tokens"]:
                 break
-            spend += toks[j]
+            spend += extra + toks[j]
             used += 1
         ans, _ = plurality(task, samples[:used])
         out[f"V{k}"] = {"pass": bool(score(task, ans)["pass"]) if used else False,
@@ -61,13 +62,13 @@ def vote_runs(rec: dict, task: dict, ks):
     return out
 
 
-def table(recs, tasks_by_id, ks):
+def table(recs, tasks_by_id, ks, prompt_per_sample=False):
     """series -> task -> seed -> (pass, tokens, cap_hit)"""
     S = {}
     for r in recs:
         task = tasks_by_id[r["task_id"]]
         if r["arm"] == "V":
-            for name, v in vote_runs(r, task, ks).items():
+            for name, v in vote_runs(r, task, ks, prompt_per_sample).items():
                 S.setdefault(name, {}).setdefault(r["task_id"], {})[r["seed"]] = (v["pass"], v["tokens"], v["cap_hit"])
         else:
             S.setdefault(r["arm"], {}).setdefault(r["task_id"], {})[r["seed"]] = (
@@ -130,6 +131,7 @@ def main(argv=None):
     ap.add_argument("--family", default=None)
     ap.add_argument("--results-dir", default=str(HERE / "results"))
     ap.add_argument("--boot", type=int, default=B_N)
+    ap.add_argument("--prompt-per-sample", action="store_true", help="sensitivity: vote prompt counted once per sample")
     args = ap.parse_args(argv)
     recs = load(args.experiment, Path(args.results_dir))
     fam = args.family or recs[0]["family"]
@@ -137,7 +139,7 @@ def main(argv=None):
     tasks_by_id = {t["task_id"]: t for t in man["tasks"]}
     ks = R7_CONFIG["vote_k"][fam]
     seeds = R7_CONFIG["seeds"]
-    S = table(recs, tasks_by_id, ks)
+    S = table(recs, tasks_by_id, ks, args.prompt_per_sample)
     a_source = "A arm"
     if "A" not in S and "V1" in S:  # M1 (config v2): no separate A arm; A := V1, the first sample of the V call
         S["A"], a_source = S["V1"], "V1 (first sample of the V call)"
@@ -192,7 +194,7 @@ def main(argv=None):
     out = {"experiment": args.experiment, "family": fam, "A_source": a_source, "n_tasks_paired": T, "incomplete_tasks": incomplete,
            "bootstrap": {"n": args.boot, "seed": SEED, "unit": "task"}, "margin": MARGIN,
            "curve": curve, "primary": prim, "secondary": sec}
-    (Path(args.results_dir) / f"analysis_{args.experiment}.json").write_text(json.dumps(out, indent=1))
+    (Path(args.results_dir) / f"analysis_{args.experiment}{'_promptk' if args.prompt_per_sample else ''}.json").write_text(json.dumps(out, indent=1))
     print(f"{args.experiment} {fam}: {T} paired tasks; incomplete {incomplete or 'none'}; A = {a_source}")
     print(f"{'series':6s} {'tokens':>8s} {'pass/run':>9s} {'pass^3':>7s} {'pass@3':>7s} {'cap':>5s}")
     for s, c in curve.items():

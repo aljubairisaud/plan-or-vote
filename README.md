@@ -50,7 +50,7 @@ python r7/constraint_scoring_r7.py r7_cal_m1 --all                    # every ta
 | `code/r7/results/` | Raw log of every model call (`experiment_*.jsonl`, plain JSON lines), run protocols, analysis outputs (`analysis_*.json/.txt`, `near_miss_*.json`) |
 | `code/` | Shared scorer (`scorer_v2.py`, matches the official evaluator; test: `test_np_parity.py`), pilot runners and task manifests |
 | `code/results/` | Raw logs of the pilot studies (135-task comparison `p5_grid*`, voting study `p7_s1`, `p8_full`) |
-| `review/` | AI-assisted scoping review: search, screening (two independent runs A/B), quality scoring, snowballing, evidence matrix, PRISMA counts, raw search-API responses, human screening check (`review/human_check/`) and the author full-text check of the 26 AI-excluded records it flagged (`review/fulltext_check_26/`: 4 studies added, 251 in total). Full texts of papers are not included (copyright). |
+| `review/` | AI-assisted scoping review: search, screening (two independent runs A/B), quality scoring, snowballing, evidence matrix, PRISMA counts, raw search-API responses, human screening check (`review/human_check/`: round 1 n=100, kappa 0.12; round 2 n=40 fresh blind records, kappa 0.20, in `round2/`) and the author full-text check of the 26 AI-excluded records it flagged (`review/fulltext_check_26/`: 4 studies added, 251 in total). Full texts of papers are not included (copyright). |
 
 No file is compressed. The gpt-4o-mini calendar log is larger than GitHub's 100 MB file limit, so it is stored
 as `experiment_r7_cal_m1.part1.jsonl` … `part3.jsonl` (whole lines); the analysis scripts read the parts automatically.

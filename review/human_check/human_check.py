@@ -12,14 +12,24 @@ HERE = Path(__file__).parent
 SR = HERE.parent
 SHEET, KEY = HERE / "HUMAN_CHECK_sheet.csv", HERE / "_key_do_not_open.csv"
 N_EACH, SEED = 50, 682
+# Round 2 (2026-12-20): fresh blind sample, 20 + 20, seed 683, none of the round-1 records (the author saw
+# round-1 AI labels in the unblinded recheck). Reported next to round 1, never instead of it.
+ROUND2 = "--round2" in sys.argv
+if ROUND2:
+    sys.argv.remove("--round2")
+    R1 = {r["rid"] for r in csv.DictReader(open(KEY, encoding="utf-8"))}
+    (HERE / "round2").mkdir(exist_ok=True)
+    SHEET, KEY = HERE / "round2" / "HUMAN_CHECK_sheet.csv", HERE / "round2" / "_key_do_not_open.csv"
+    N_EACH, SEED = 20, 683
 
 if sys.argv[1:] == ["make"]:
     assert not SHEET.exists(), "sheet exists - refusing to overwrite the human decisions"
     rec = {r["rid"]: r for r in map(json.loads, open(SR / "records.jsonl", encoding="utf-8"))}
     ai = {r["rid"]: r for r in csv.DictReader(open(SR / "screening" / "merged.csv", encoding="utf-8"))}
     rng = random.Random(SEED)
-    fwd = sorted(k for k, v in ai.items() if v["to_fulltext"] == "1")
-    exc = sorted(k for k, v in ai.items() if v["to_fulltext"] == "0")
+    seen = R1 if ROUND2 else set()
+    fwd = sorted(k for k, v in ai.items() if v["to_fulltext"] == "1" and k not in seen)
+    exc = sorted(k for k, v in ai.items() if v["to_fulltext"] == "0" and k not in seen)
     pick = rng.sample(fwd, N_EACH) + rng.sample(exc, N_EACH)
     rng.shuffle(pick)
     with open(SHEET, "w", newline="", encoding="utf-8-sig") as f:  # BOM so Excel shows Arabic/UTF-8 correctly
@@ -48,7 +58,16 @@ elif sys.argv[1:2] == ["score"]:  # optional 2nd arg: exported CSV from SCREEN-T
     kappa = (po - pe) / (1 - pe)
     tp = sum(x and y for x, y in zip(h, a))
     tn = sum(not x and not y for x, y in zip(h, a))
-    print(f"n={n} agreement={po:.1%} kappa={kappa:.3f}")
+    def kap(hh, aa):
+        m = len(hh); o = sum(x == y for x, y in zip(hh, aa)) / m
+        e = (sum(hh) / m) * (sum(aa) / m) + (1 - sum(hh) / m) * (1 - sum(aa) / m)
+        return (o - e) / (1 - e) if e < 1 else 1.0
+    rng = random.Random(682); bs = []
+    for _ in range(5000):  # record bootstrap for the kappa interval
+        idx = [rng.randrange(n) for _ in range(n)]
+        bs.append(kap([h[i] for i in idx], [a[i] for i in idx]))
+    bs.sort()
+    print(f"n={n} agreement={po:.1%} kappa={kappa:.3f} (95% bootstrap CI {bs[124]:.2f} to {bs[4874]:.2f})")
     print(f"AI recall of human-forwarded records = {tp}/{sum(h)}; AI specificity = {tn}/{n - sum(h)}")
     for r, x, y in zip(rows, h, a):
         if x != y:

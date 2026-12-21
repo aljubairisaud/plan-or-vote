@@ -5,18 +5,25 @@ import csv, html, json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-rows = list(csv.DictReader(open(HERE / "HUMAN_CHECK_sheet.csv", encoding="utf-8-sig")))
+import sys as _s
+R2 = _s.argv[1:] == ["round2"]  # round 2: fresh 40-record blind sample in round2/
+SRC = HERE / "round2" if R2 else HERE
+rows = list(csv.DictReader(open(SRC / "HUMAN_CHECK_sheet.csv", encoding="utf-8-sig")))
 items = [{"n": r["n"], "rid": r["rid"], "t": r["title"], "a": r["abstract"]} for r in rows]
 import sys
 RECHECK = sys.argv[1:] == ["recheck"]  # adjudication round: only the human-vs-AI disagreements, both first answers shown
 OUT, SKEY, DL = "SCREEN-TOOL.html", "screenchk", "HUMAN_CHECK_"
 if RECHECK:
     key = {r["rid"]: r["ai_to_fulltext"] == "1" for r in csv.DictReader(open(HERE / "_key_do_not_open.csv", encoding="utf-8"))}
-    first = {r["rid"]: r for r in csv.DictReader(open(HERE / "HUMAN_CHECK_the author.csv", encoding="utf-8-sig"))}
+    first = {r["rid"]: r for r in csv.DictReader(open(HERE / "HUMAN_CHECK_Saud.csv", encoding="utf-8-sig"))}
     dec = lambda r: r["decision (include/exclude/unsure)"]
     items = [dict(it, p=f"First round - you: {dec(first[it['rid']])} ({first[it['rid']]['code (I or E1-E5)']}) | AI: {'forward' if key[it['rid']] else 'exclude'}. Re-read the criteria and decide again.")
              for it in items if (dec(first[it["rid"]]) != "exclude") != key[it["rid"]]]
     OUT, SKEY, DL = "RECHECK-TOOL.html", "recheck", "HUMAN_RECHECK_"
+if R2:
+    OUT, SKEY, DL = "round2/SCREEN-TOOL-round2.html", "screenchk2", "HUMAN_CHECK2_"
+    _R = {json.loads(l)["rid"]: json.loads(l) for l in open(HERE.parent / "records.jsonl", encoding="utf-8")}
+    items = [dict(it, y=_R[it["rid"]].get("year", ""), src=_R[it["rid"]].get("source", ""), v=(_R[it["rid"]].get("venue") or "")[:90]) for it in items]
 crit = (HERE.parent / "screening" / "CRITERIA.txt").read_text(encoding="utf-8").split("OUTPUT:")[0]
 
 TPL = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -149,6 +156,70 @@ try{who=localStorage.getItem("__SKEY__|who")||""}catch(e){}
 $("#who").value=who;
 </script></body></html>"""
 
+# Round 2: same disk-saving layer as the full-text review tool (served by ../fulltext_26/review_server.py on 127.0.0.1:8628).
+DISK = {
+ """function load(){try{return JSON.parse(localStorage.getItem(key())||"{}")}catch(e){return {}}}""":
+ """const SRV=location.protocol.startsWith("http");let MEM={};const BUILD="__BUILD__";
+const nAns=d=>ITEMS.filter(x=>d[x.rid]&&d[x.rid].i!==undefined).length;
+function load(){if(SRV)return JSON.parse(JSON.stringify(MEM));try{return JSON.parse(localStorage.getItem(key())||"{}")}catch(e){return {}}}""",
+ """function store(d){try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){toast("⚠ cannot save in browser - export now")}}""":
+ """function store(d){MEM=d;try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){}
+ if(SRV){fetch("/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({who,data:d})})
+  .then(r=>r.json()).then(j=>{$("#saved").textContent="✔ saved to disk "+nAns(d)+"/"+ITEMS.length;$("#saved").style.color="";
+   if(j.build&&j.build!==BUILD&&!document.getElementById("stale"))document.body.insertAdjacentHTML("afterbegin",'<div id="stale" style="background:#8a5a00;color:#fff;padding:8px 16px;text-align:center;font-weight:600">A newer version exists - press F5 (answers are safe on disk)</div>')})
+  .catch(()=>{$("#saved").textContent="⚠ NOT saved - server stopped, press Export";$("#saved").style.color="var(--ex)"})}
+ else $("#saved").textContent="✔ saved in browser "+nAns(d)+"/"+ITEMS.length}""",
+ """function begin(){who=$("#who").value.trim();if(!who){$("#who").focus();toast("type your name");return}""":
+ """async function begin(){who=$("#who").value.trim();if(!who){$("#who").focus();toast("type your name");return}
+ if(SRV){try{MEM=await (await fetch("/load?who="+encodeURIComponent(who))).json()}catch(e){MEM={}}
+  let ls={};try{ls=JSON.parse(localStorage.getItem(key())||"{}")}catch(e){}
+  for(const k in ls)if(!MEM[k])MEM[k]=ls[k];$("#saved").textContent="✔ saved to disk "+nAns(MEM)+"/"+ITEMS.length}""",
+ """<button id="exp" class="primary">⬇ Export CSV</button></header>""":
+ """<span id="saved" style="color:var(--mute);font-size:13px"></span>
+<button id="exp" class="primary">⬇ Export CSV</button></header>""",
+ """$("#note").onchange=saveNote;""":
+ """$("#note").onchange=saveNote;
+let _nt;$("#note").addEventListener("input",()=>{clearTimeout(_nt);const rid=ITEMS[pos].rid,v=$("#note").value.trim();
+ _nt=setTimeout(()=>{const d=load();if(d[rid]&&(d[rid].note||"")!==v){d[rid].note=v;store(d)}},400)});""",
+ """try{who=localStorage.getItem("__SKEY__|who")||""}catch(e){}
+$("#who").value=who;""":
+ """if(location.protocol==="data:"||location.origin==="null"||location.protocol==="file:")document.body.insertAdjacentHTML("afterbegin",'<div style="background:#a0381b;color:#fff;padding:10px 16px;font-weight:600;text-align:center">Open this tool at http://localhost:8628 so every answer is saved to disk · افتح الأداة من الرابط</div>');
+try{who=localStorage.getItem("__SKEY__|who")||""}catch(e){}
+$("#who").value=who;
+if(who){begin().then(()=>toast("Welcome back "+who+" - progress restored · تم استرجاع التقدم"))}""",
+}
+CHECK = {
+ """ <div id="abs"></div>""":
+ """ <div id="meta" style="color:var(--mute);font-size:13.5px;margin:-4px 0 8px"></div>
+ <div id="abs"></div>
+ <div id="ck" style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px"></div>""",
+ """function show(){""":
+ """const CKQ=[["I1","Is an LLM the agent or the planner?","E2"],["I2","Are measured results reported (not a survey/position)?","E1"],
+ ["I3","Are 2+ planning strategies compared (or compute/sampling/reliability/length vs planning)?","E4"],
+ ["I4","Multi-step task in language / web / tool / travel / calendar / software / game / text setting?","E5"]];
+const ckGet=rid=>((load()._ck||{})[rid])||{};
+function ckSet(rid,q,v){const d=load();d._ck=d._ck||{};d._ck[rid]=Object.assign({},d._ck[rid],{[q]:v});store(d);drawCk()}
+function drawCk(){const it=ITEMS[pos],c=ckGet(it.rid);
+ const btn=(q,v,l)=>`<button data-q="${q}" data-v="${v}" style="padding:2px 9px;margin-left:4px;${c[q]===v?'background:var(--sel);border-color:var(--acc);font-weight:700':''}">${l}</button>`;
+ let h='<b>Quick check (optional) · فحص سريع</b>'+CKQ.map(([q,t])=>`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${q} ${t}</span><span style="white-space:nowrap">${btn(q,"y","Yes")}${btn(q,"n","No")}${btn(q,"u","?")}</span></div>`).join("");
+ const no=CKQ.find(([q])=>c[q]==="n"),all=CKQ.every(([q])=>c[q]==="y"),unk=CKQ.some(([q])=>c[q]==="u");
+ h+=`<div style="margin-top:6px;font-weight:600;color:${no?'var(--ex)':'var(--acc)'}">${no?`Suggests: exclude — ${no[0]} = No → ${no[0]==="I4"?"E5 (or E2 if robot/embodied)":no[2]}`:all?"Suggests: include (I)":unk?"Suggests: unsure (U) only if the abstract really does not tell":""}</div>`;
+ $("#ck").innerHTML=h;$("#ck").querySelectorAll("button").forEach(b=>b.onclick=()=>ckSet(it.rid,b.dataset.q,b.dataset.v))}
+function show(){""",
+ """$("#prior").textContent=it.p||"";""":
+ """$("#prior").textContent=it.p||"";$("#meta").textContent=[it.y,it.src,it.v].filter(Boolean).join(" · ");setTimeout(drawCk,0);""",
+ """const d=load(),n=ITEMS.filter(x=>d[x.rid]).length;""":
+ """const d=load(),n=ITEMS.filter(x=>d[x.rid]&&d[x.rid].i!==undefined).length;""",
+}
+if R2:
+    for a, b in CHECK.items():
+        assert TPL.count(a) == 1, a[:60]
+        TPL = TPL.replace(a, b)
+    import time
+    for a, b in DISK.items():
+        assert TPL.count(a) == 1, a[:60]
+        TPL = TPL.replace(a, b)
+    TPL = TPL.replace("__BUILD__", time.strftime("%Y%m%d-%H%M%S"))
 out = TPL.replace("__SKEY__", SKEY).replace("__DL__", DL).replace("__CRIT__", html.escape(crit.strip())).replace("__ITEMS__", json.dumps(items, ensure_ascii=False).replace("</", "<\\/"))
 (HERE / OUT).write_text(out, encoding="utf-8")
 print("wrote", OUT, len(items), "papers")

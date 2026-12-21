@@ -1,0 +1,32 @@
+rid,method,url,chars,status
+R0004,arxiv,https://arxiv.org/pdf/2611.24697,54835,ok
+R0091,arxiv,https://arxiv.org/pdf/2609.04544,32364,ok
+R0159,arxiv,https://arxiv.org/pdf/2606.29742,81806,ok
+R0271,arxiv,https://arxiv.org/pdf/2604.01212,56570,ok
+R0351,arxiv,https://arxiv.org/pdf/2601.21113,37664,ok
+R0388,arxiv,https://arxiv.org/pdf/2512.14244,97612,ok
+R0510,arxiv,https://arxiv.org/pdf/2508.02900,40986,ok
+R0522,arxiv,https://arxiv.org/pdf/2507.16196,98720,ok
+R0530,arxiv,https://arxiv.org/pdf/2507.07257,76565,ok
+R0543,arxiv,https://arxiv.org/pdf/2506.16411,75140,ok
+R0598,arxiv,https://arxiv.org/pdf/2504.14336,0,fail: HTTP Error 404: Not Found
+R0613,arxiv,https://arxiv.org/pdf/2503.17309,44825,ok
+R0804,arxiv,https://arxiv.org/pdf/2401.05268,74850,ok
+R0808,arxiv,https://arxiv.org/pdf/2312.10332,57387,ok
+R0941,none,,0,not retrieved
+R0962,s2_oa,https://aclanthology.org/2024.emnlp-industry.27.pdf,66315,ok
+R1061,none,,0,not retrieved
+R1081,none,,0,not retrieved
+R1132,arxiv,https://arxiv.org/pdf/2406.15609,66613,ok
+R1187,s2_oa,https://doi.org/10.3390/app16052447,0,fail: Stream has ended unexpectedly
+R1214,s2_oa,https://doi.org/10.1051/itmconf/20269302009,0,fail: HTTP Error 403: Forbidden
+R1220,s2_oa,https://pub.scientificirg.com/index.php/JSAA/article/download/185/49,65385,ok
+R1226,none,,0,not retrieved
+R1247,s2_oa,https://www.medrxiv.org/content/medrxiv/early/2026/10/05/2026.10.02.26364620.full.pdf,46263,ok
+R1297,none,,0,not retrieved
+R1346,none,,0,not retrieved
+R1061,ceur,https://ceur-ws.org/Vol-4104/paper2.pdf,50418,ok
+R0598,arxiv_v1,https://arxiv.org/pdf/2504.14336v1,85862,ok
+R1187,mdpi,https://www.mdpi.com/2076-3417/16/5/2447/pdf,108888,ok
+R1346,ceur,https://ceur-ws.org/Vol-3921/phd-paper1.pdf,23008,ok
+R1214,itm_pdf,https://www.itm-conferences.org/articles/itmconf/pdf/2026/13/itmconf_acaai2026_02009.pdf,0,fail: HTTP Error 403: Forbidden

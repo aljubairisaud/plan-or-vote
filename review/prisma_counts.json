@@ -166,5 +166,68 @@
       "S0245"
     ],
     "reader": "single AI reader (Claude Opus) for full-text eligibility, quality and extraction; no second reader, no agreement statistic"
+  },
+  "author_fulltext_check": {
+    "date": "2026-12-21",
+    "source": "records excluded by both AI screeners at title/abstract but forwarded by the blind human re-screen (human_check, n=100 sample)",
+    "records": 26,
+    "sought": 26,
+    "not_retrieved": 5,
+    "not_retrieved_rids": [
+      "R0941",
+      "R1081",
+      "R1214",
+      "R1226",
+      "R1297"
+    ],
+    "assessed_fulltext": 21,
+    "withdrawn_by_authors": 1,
+    "withdrawn_rids": [
+      "R0598"
+    ],
+    "excluded": 16,
+    "exclusion_codes": {
+      "E1": 1,
+      "E2": 2,
+      "E3": 1,
+      "E4": 9,
+      "E5": 3
+    },
+    "included": 4,
+    "included_rids": [
+      "R0510",
+      "R0530",
+      "R0804",
+      "R1247"
+    ],
+    "core_added": [
+      "R0510"
+    ],
+    "reader": "first author decided each record against the full-text criteria; AI-assisted evidence extraction (quotes located in the full text); decisions in fulltext_check_26/FULLTEXT_CHECK_26_FINAL.csv",
+    "totals_after": {
+      "included": 251,
+      "from_databases": 213,
+      "from_snowballing": 38,
+      "core": 79,
+      "planning_helps_all": {
+        "yes": 167,
+        "depends": 36,
+        "mixed": 36,
+        "no": 12
+      },
+      "missed_rate_estimate": {
+        "eligible_in_ai_excluded_sample": "4/50",
+        "rate": 0.08,
+        "wilson95": [
+          0.032,
+          0.188
+        ],
+        "implied_missed_of_1034": [
+          83,
+          33,
+          195
+        ]
+      }
+    }
   }
 }
